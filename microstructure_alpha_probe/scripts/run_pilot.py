@@ -22,6 +22,7 @@ from src.long_collection import collect_long, experiment_status, resolve_experim
 from src.long_pipeline import run_daily  # noqa: E402
 from src.long_report import analyze_long, render_long_report  # noqa: E402
 from src.move_ceiling import render_ceiling_report, run_ceiling  # noqa: E402
+from src import screening_analysis, screening_data  # noqa: E402
 import yaml
 
 
@@ -152,11 +153,60 @@ def main() -> None:
     report_ceiling = commands.add_parser("report-ceiling", help="rebuild Stage 3 plots/report from saved tables")
     report_ceiling.add_argument("--experiment-id")
     report_ceiling.add_argument("--analysis", type=Path)
+    screen_config = PROJECT / "configs" / "stage4_screening.yaml"
+    universe_cmd = commands.add_parser("screen-universe", help="Stage 4: snapshot the Bybit linear universe")
+    universe_cmd.add_argument("--screening-config", type=Path, default=screen_config)
+    klines_cmd = commands.add_parser("fetch-klines", help="Stage 4: download missing 1-minute klines (resume)")
+    klines_cmd.add_argument("--screening-config", type=Path, default=screen_config)
+    klines_cmd.add_argument("--universe", type=Path, help="universe.csv (default: latest snapshot)")
+    klines_cmd.add_argument("--symbols", nargs="+", help="subset (smoke)")
+    klines_cmd.add_argument("--days", type=_positive_float, help="only the last N days of the period (smoke)")
+    l1_cmd = commands.add_parser("record-l1", help="Stage 4: record 1 s best bid/ask and 50-level snapshots")
+    l1_cmd.add_argument("--screening-config", type=Path, default=screen_config)
+    l1_cmd.add_argument("--universe", type=Path)
+    l1_cmd.add_argument("--symbols", nargs="+", help="subset (smoke)")
+    l1_cmd.add_argument("--hours", type=_positive_float, help="default: l1_depth_sampling.duration_hours")
+    analyze_screen = commands.add_parser("screen-analyze", help="Stage 4: move/cost screening and finalists")
+    analyze_screen.add_argument("--screening-config", type=Path, default=screen_config)
+    analyze_screen.add_argument("--universe", type=Path)
+    analyze_screen.add_argument("--l1", type=Path, help="L1 recording directory (default: latest full one)")
+    analyze_screen.add_argument("--symbols", nargs="+", help="subset (smoke)")
+    analyze_screen.add_argument("--days", type=_positive_float, help="only the last N days (smoke)")
+    report_screen = commands.add_parser("report-screen", help="Stage 4: rebuild plots/report from saved tables")
+    report_screen.add_argument("--analysis", type=Path)
     everything = commands.add_parser("all", help="collect, build, and analyze")
     everything.add_argument("--hours", type=_positive_float, required=True)
     everything.add_argument("--progress-seconds", type=_positive_float, default=30, help="console update interval (default: 30)")
     args = parser.parse_args()
     config = load_config(args.config)
+
+    if args.command == "screen-analyze":
+        path = screening_analysis.run_screening(config_path=args.screening_config, universe_path=args.universe,
+                                                recording=args.l1, symbols=args.symbols, last_days=args.days,
+                                                progress=_progress)
+        print(path / "screening_report.md")
+        return
+    if args.command == "report-screen":
+        root = project_path(config, "runs_dir") / "screening"
+        print(screening_analysis.render_screening_report(
+            args.analysis or _latest_child(root, required="screening_manifest.json")))
+        return
+    if args.command in {"screen-universe", "fetch-klines", "record-l1"}:
+        import pandas as pd
+        section, hashes = screening_data.load_screening_config(args.screening_config)
+        if args.command == "screen-universe":
+            print(screening_data.screen_universe(section, hashes))
+            return
+        symbols = args.symbols or list(pd.read_csv(args.universe or screening_data.latest_universe())["symbol"])
+        if args.command == "fetch-klines":
+            result = screening_data.fetch_klines(section, symbols, last_days=args.days, progress=_progress)
+            failed = [s for s, item in result.items() if "error" in item]
+            print(f"klines: {len(result) - len(failed)} symbols ok, failed: {failed or 'none'}")
+            return
+        hours = args.hours or float(section["l1_depth_sampling"]["duration_hours"])
+        smoke = bool(args.symbols) or hours < float(section["l1_depth_sampling"]["duration_hours"])
+        print(screening_data.record_l1(section, hashes, symbols, hours=hours, smoke=smoke, progress=_progress))
+        return
 
     if args.command in {"status", "daily", "analyze-long", "report-long", "ceiling", "report-ceiling"}:
         manifest = resolve_experiment(args.experiment_id)
