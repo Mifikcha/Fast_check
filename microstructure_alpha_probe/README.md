@@ -265,3 +265,25 @@ Ridge@30s использует только прежний development для о
 Результат — новая папка `runs/long_<ID>/ceiling/<UTC timestamp>/` с таблицами,
 `regime_edges.json`, `sanity_checks.json`, `ceiling_manifest.json`, 6 PNG и
 `ceiling_report.md`. `--day YYYY-MM-DD` и `--include-partial` дают только SMOKE.
+
+## Stage 4: скрининг потолка по активам
+
+Широкий описательный скрининг без моделей: у каких USDT-перпетуалов Bybit отношение
+«размер движения / полные издержки» лучше, чем у BTC, и устойчиво ли это по половинам
+периода. План — `docs/stage4_multi_asset_screening_plan.md`, все параметры и правило
+отбора финалистов — `configs/stage4_screening.yaml`. Только публичные эндпоинты.
+
+```powershell
+..\.venv\Scripts\python.exe scripts\run_pilot.py screen-universe
+..\.venv\Scripts\python.exe scripts\run_pilot.py fetch-klines
+..\.venv\Scripts\python.exe scripts\run_pilot.py record-l1 --hours 48
+..\.venv\Scripts\python.exe scripts\run_pilot.py screen-analyze
+..\.venv\Scripts\python.exe scripts\run_pilot.py report-screen
+```
+
+`fetch-klines` и `record-l1` можно запускать параллельно; повторный `fetch-klines`
+докачивает только недостающие окна. Сырые ответы — в `data/screening/raw/`, L1 — в
+`data/screening/l1/<UTC>/` (`status.json` показывает ход записи). `screen-analyze`
+можно запустить до конца записи: отчёт явно пометит фактическую длительность L1.
+Результат — `runs/screening/<UTC>/` с таблицами, `finalists.json`, 5 PNG и
+`screening_report.md`. `--symbols ... --days N` дают только SMOKE.
