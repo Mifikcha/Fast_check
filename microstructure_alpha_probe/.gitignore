@@ -12,3 +12,4 @@ runs/*/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !runs/.gitkeep
+data/screening/

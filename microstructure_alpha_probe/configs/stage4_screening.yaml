@@ -1,0 +1,75 @@
+# Stage 4 — descriptive multi-asset screening. Frozen before any download; the SHA-256
+# of the section and of this file go to every manifest.
+stage4_screening:
+  exchange: bybit
+  category: linear
+  universe:
+    quote_coin: USDT
+    contract_type: LinearPerpetual
+    status: Trading
+    rank_by: turnover24h          # Bybit turnover, NOT market cap
+    top_n: 80
+    min_listing_days: 120         # cover the whole period plus margin
+    always_include: [BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT, DOGEUSDT]
+  period:
+    start_utc: "2026-07-14T00:00:00Z"   # 90 complete days
+    end_utc:   "2026-10-12T00:00:00Z"   # exclusive
+    halves_split_utc: "2026-08-28T00:00:00Z"
+  klines:
+    interval_min: 1
+    window_minutes: 1000          # one request = one immutable part
+  horizons_min: [5, 15, 30, 60, 120, 240]
+  move_quantiles: [0.5, 0.75, 0.9, 0.99]
+  max_phases: 60                  # all phases for h <= 60, otherwise <= 60 evenly spaced
+  fees_bps_per_side: {taker: 5.5, maker: 2.0}   # Bybit VIP0, confirmed by the user
+  cost_scenarios:                 # fee per round trip; spread/impact added per taker side
+    taker_taker: 11.0
+    maker_taker: 7.5
+    maker_maker: 4.0
+  taker_sides: {taker_taker: 2, maker_taker: 1, maker_maker: 0}
+  spread_fraction_per_taker_side: 0.5   # half spread per taker side (Stage 3 `s`); avoids double counting
+  notional_usd: [1000, 10000, 50000]
+  base_notional_usd: 10000
+  volatility_regime:
+    lookback_min: 60
+    quantiles: [0.333, 0.667]
+  l1_depth_sampling:
+    duration_hours: 48
+    orderbook_snapshot_every_s: 60
+    orderbook_limit: 50
+    insufficient_depth_max_share: 0.05   # flag if > 5% of snapshots cannot fill the notional
+    ws_url: wss://stream.bybit.com/v5/public/linear
+    ws_subscribe_batch: 10
+    sample_interval_s: 1
+    max_quote_age_s: 5            # older last values are not sampled
+    part_seconds: 900
+    heartbeat_s: 20
+    stale_s: 30
+  quality:
+    max_missing_minutes_pct: 1.0
+    max_zero_volume_minutes_pct: 5.0
+    min_nonoverlap_points: 100    # median non-overlapping points per phase per cell
+  finalists:
+    count: 6                       # plus mandatory benchmarks BTCUSDT and ETHUSDT
+    benchmarks: [BTCUSDT, ETHUSDT]
+    rank_metric: p_star_high_vol_taker_taker_at_base_notional
+    rank_horizons_min: [30, 60, 120]
+    require_both_halves: true      # finite metric in both halves and rank shift within limit
+    max_rank_shift_between_halves: 15
+    max_median_spread_bps: 3.0
+    max_impact_bps_at_base_notional: 3.0   # median impact vs mid, per side
+    p_star_threshold: 0.60
+  api:
+    rest_base: https://api.bybit.com
+    max_requests_per_s: 3.5        # klines; the L1 recorder adds ~1.3 req/s
+    timeout_s: 20
+    max_retries: 8
+    backoff_initial_s: 1.0
+    backoff_max_s: 60.0
+  calibration:
+    symbol: BTCUSDT
+    start_utc: "2026-10-06T00:00:00Z"
+    end_utc: "2026-10-13T00:00:00Z"
+    stage3_run: runs/long_20261005T104552Z-917948e9/ceiling/20261013T093454Z
+    horizons_min: [5, 15, 30, 60]
+    tolerance: 0.10
