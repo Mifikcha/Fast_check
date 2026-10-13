@@ -1,0 +1,187 @@
+{
+  "experiment_id": "20261005T104552Z-917948e9",
+  "mode": "full",
+  "started_utc": "2026-10-13T09:34:54.110257+00:00",
+  "finished_utc": "2026-10-13T09:35:43.818850+00:00",
+  "days": [
+    {
+      "day": "2026-10-06",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-07",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-08",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-09",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-10",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-11",
+      "complete_utc_day": true
+    },
+    {
+      "day": "2026-10-12",
+      "complete_utc_day": true
+    }
+  ],
+  "context_days": 1,
+  "grid_start": "2026-10-05T00:00:00+00:00",
+  "grid_end": "2026-10-13T23:59:59+00:00",
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\configs\\stage3_ceiling.yaml",
+  "config_file_sha256": "dd628c3b6525d2da28cb13bdde9ba5448a4c6ca0031068a6a5409ec0d8ee8dab",
+  "section_sha256": "0c0dc21897afa24050b3a6e68b64d6a0549aad9c5bcd3000337780734b2a7e14",
+  "stage3_ceiling": {
+    "horizons_s": [
+      30,
+      60,
+      120,
+      300,
+      600,
+      900,
+      1800,
+      3600
+    ],
+    "fees": {
+      "taker_bps_per_side": 5.5,
+      "maker_bps_per_side": 2.0
+    },
+    "round_trip_cost_scenarios_bps": [
+      0,
+      2,
+      4,
+      7.5,
+      11,
+      15,
+      20
+    ],
+    "base_cost_scenario_bps": 11,
+    "move_quantiles": [
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "regimes": {
+      "volatility_feature": "realized_vol_60s",
+      "volatility_lookback_s": [
+        60,
+        900
+      ],
+      "quantiles": [
+        0.333,
+        0.667
+      ],
+      "hour_of_day_utc": true,
+      "obi_feature": "obi_5",
+      "obi_abs_quantiles": [
+        0.5,
+        0.9,
+        0.99
+      ]
+    },
+    "required_accuracy_bands": [
+      0.55,
+      0.6
+    ],
+    "exclusion_before_s": 60,
+    "exclusion_after_s": 60,
+    "max_phases": 60,
+    "minimum_cell_n": 100,
+    "candidate_max_p_star": 0.6,
+    "candidate_minimum_days": 5,
+    "context_days": 1,
+    "sanity_move_tolerance": 0.2,
+    "stage2_reference_sign_accuracy": [
+      0.4,
+      0.52
+    ]
+  },
+  "params_lock_sha256": "c2b0fe04ae3d5228ee6ee4a4ef924793c4a01c8b5d6082cd7705d901396f75d7",
+  "inputs": [
+    {
+      "session_id": "20261005T104552.682789Z-1793e61fff41",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261005T104552.682789Z-1793e61fff41\\research_table.parquet",
+      "bytes": 27408509,
+      "sha256": "82bfc3e76cf6c1f6e98901599c82c6345678777f82172e5d3165fbe94d75c41e"
+    },
+    {
+      "session_id": "20261006T000000.914966Z-93fd9e7a7729",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261006T000000.914966Z-93fd9e7a7729\\research_table.parquet",
+      "bytes": 47239315,
+      "sha256": "9b2885ce68a4710af6fd8deca6edc2f346cfd054eb96f81ef7bebe77907c10c8"
+    },
+    {
+      "session_id": "20261007T000000.477402Z-c3d0d3ff6bf2",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261007T000000.477402Z-c3d0d3ff6bf2\\research_table.parquet",
+      "bytes": 49014109,
+      "sha256": "34ff5ab8c2cba85c3532adc5818b4230766bb96fb7dea6595ab1c948614fada1"
+    },
+    {
+      "session_id": "20261008T000000.803130Z-5cc83415c97a",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261008T000000.803130Z-5cc83415c97a\\research_table.parquet",
+      "bytes": 53890084,
+      "sha256": "247514f057c71e55d898acd6ff25a16a9ad4c08805b10a79369d84078ffe6ed8"
+    },
+    {
+      "session_id": "20261009T000000.819992Z-3493cb45c40a",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261009T000000.819992Z-3493cb45c40a\\research_table.parquet",
+      "bytes": 48463155,
+      "sha256": "4508f93a880bd27545c526653ec906c7e18fba0c7f073bddbb58d0fd01d5b115"
+    },
+    {
+      "session_id": "20261010T000000.791922Z-96575063f738",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261010T000000.791922Z-96575063f738\\research_table.parquet",
+      "bytes": 34392521,
+      "sha256": "11a372d912eeac7d8ecb7579131f975650045b73f635f7bc5d94749250014544"
+    },
+    {
+      "session_id": "20261011T000000.611103Z-7a7e48ee9dd5",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261011T000000.611103Z-7a7e48ee9dd5\\research_table.parquet",
+      "bytes": 37473867,
+      "sha256": "c9b43935addd6542f6a0cb678f0484437993c85275b3ac3cabb78e15008917e8"
+    },
+    {
+      "session_id": "20261012T000000.539277Z-b26a21e48b61",
+      "path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\processed\\20261012T000000.539277Z-b26a21e48b61\\research_table.parquet",
+      "bytes": 49424853,
+      "sha256": "80b60c6c0aecd466063b7e90dc2b583fff38fb7bd090106ea4af3741b1a78d15"
+    }
+  ],
+  "stage2_reference": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\runs\\long_20261005T104552Z-917948e9\\analyses\\20261013T080332Z-3b54cbcf",
+  "stage2_reference_horizon_comparison_sha256": "4b7d1745f2591794a3b68cb0d769839488f67458d46f0a203fc9d6bdbe393de6",
+  "git_commit": "02cff80872833ebe9fb268508eba1305e9fffd0a",
+  "code_sha256": "b533d8afe7446edc848ea23088d19bf61c43f96b3cf92b6c179c4a3b63fec23f",
+  "environment": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\All\\Acheba\\Hope_2\\Fast_test\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "matplotlib": "3.11.1"
+    }
+  },
+  "tables": [
+    "move_distribution.csv",
+    "oracle_ceiling.csv",
+    "required_accuracy.csv",
+    "regime_volatility.csv",
+    "regime_hour.csv",
+    "regime_obi_tails.csv",
+    "excluded_intervals.csv",
+    "exclusion_by_day.csv",
+    "prereg_candidates.csv"
+  ],
+  "regime_edges_scope": "fitted on the analysed week (descriptive, not out-of-sample)"
+}

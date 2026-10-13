@@ -1,0 +1,397 @@
+{
+  "warnings": [
+    "no eligible path crosses UTC midnight for h = 30s, 60s, 120s, 300s, 600s, 900s, 1800s, 3600s: the collector rotates sessions at 00:00 UTC and the new book is invalid for ~2 s, so the Stage 2 rule (clean [t, t+h] with ±buffers) excludes every crossing path; late-evening entries are missing for long horizons (data property, not a merge error)",
+    "buffered exclusion differs from Stage 2 on 2026-10-06 (+59 s), 2026-10-07 (+59 s), 2026-10-08 (+59 s), 2026-10-09 (+59 s), 2026-10-10 (+59 s), 2026-10-11 (+59 s), 2026-10-12 (+59 s): Stage 3 buffers cross UTC midnight on one continuous grid"
+  ],
+  "stage2_reference": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\runs\\long_20261005T104552Z-917948e9\\analyses\\20261013T080332Z-3b54cbcf",
+  "oracle_lower_bound": {
+    "rule": "oracle_gross >= -(spread_entry + spread_exit) for every eligible point",
+    "points_checked": 4713043,
+    "violations": 0,
+    "passed": true
+  },
+  "midnight_crossing": {
+    "30": {
+      "eligible_entries": 602290,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "60": {
+      "eligible_entries": 601810,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "120": {
+      "eligible_entries": 600850,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "300": {
+      "eligible_entries": 597970,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "600": {
+      "eligible_entries": 593170,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "900": {
+      "eligible_entries": 588576,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "1800": {
+      "eligible_entries": 575612,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    },
+    "3600": {
+      "eligible_entries": 552765,
+      "eligible_entries_crossing_midnight": 0,
+      "nights_with_crossing_paths": 0
+    }
+  },
+  "move_vs_stage2": {
+    "status": "passed",
+    "tolerance": 0.2,
+    "rows": [
+      {
+        "day": "2026-10-06",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 1.9295942965166617,
+        "stage2_absolute_expected_move_bps": 1.9373126259440456,
+        "relative_difference": -0.003984039191208396,
+        "warning": false
+      },
+      {
+        "day": "2026-10-07",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 2.2244979211434974,
+        "stage2_absolute_expected_move_bps": 2.227771892082593,
+        "relative_difference": -0.0014696167730327246,
+        "warning": false
+      },
+      {
+        "day": "2026-10-08",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 3.0064104086118215,
+        "stage2_absolute_expected_move_bps": 3.0062305490781003,
+        "relative_difference": 5.982892222833494e-05,
+        "warning": false
+      },
+      {
+        "day": "2026-10-09",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 1.9917990896119844,
+        "stage2_absolute_expected_move_bps": 1.9919735092931727,
+        "relative_difference": -8.756124535524339e-05,
+        "warning": false
+      },
+      {
+        "day": "2026-10-10",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 0.6947915613046576,
+        "stage2_absolute_expected_move_bps": 0.6947886184476225,
+        "relative_difference": 4.23561491498678e-06,
+        "warning": false
+      },
+      {
+        "day": "2026-10-11",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 0.9895182965872082,
+        "stage2_absolute_expected_move_bps": 0.9874387091929504,
+        "relative_difference": 0.002106042000275159,
+        "warning": false
+      },
+      {
+        "day": "2026-10-12",
+        "horizon_s": 30,
+        "stage3_abs_move_mean_bps": 2.163531642593828,
+        "stage2_absolute_expected_move_bps": 2.1664276639792224,
+        "relative_difference": -0.00133677271276866,
+        "warning": false
+      },
+      {
+        "day": "2026-10-06",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 2.8151585902358445,
+        "stage2_absolute_expected_move_bps": 2.824242426051526,
+        "relative_difference": -0.00321637963224754,
+        "warning": false
+      },
+      {
+        "day": "2026-10-07",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 3.1629384167128176,
+        "stage2_absolute_expected_move_bps": 3.176789088498338,
+        "relative_difference": -0.004359959506177801,
+        "warning": false
+      },
+      {
+        "day": "2026-10-08",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 4.222471094278781,
+        "stage2_absolute_expected_move_bps": 4.222994614902164,
+        "relative_difference": -0.00012396904829939715,
+        "warning": false
+      },
+      {
+        "day": "2026-10-09",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 2.8390471930372154,
+        "stage2_absolute_expected_move_bps": 2.836286857993497,
+        "relative_difference": 0.0009732213918838915,
+        "warning": false
+      },
+      {
+        "day": "2026-10-10",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 1.101260866946013,
+        "stage2_absolute_expected_move_bps": 1.102115875320074,
+        "relative_difference": -0.0007757880937995914,
+        "warning": false
+      },
+      {
+        "day": "2026-10-11",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 1.5071987373774598,
+        "stage2_absolute_expected_move_bps": 1.5155353041192217,
+        "relative_difference": -0.005500740707988189,
+        "warning": false
+      },
+      {
+        "day": "2026-10-12",
+        "horizon_s": 60,
+        "stage3_abs_move_mean_bps": 3.12350759944338,
+        "stage2_absolute_expected_move_bps": 3.127783642503712,
+        "relative_difference": -0.0013671159994011832,
+        "warning": false
+      },
+      {
+        "day": "2026-10-06",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 4.08729636666246,
+        "stage2_absolute_expected_move_bps": 4.077747933651112,
+        "relative_difference": 0.00234159471519808,
+        "warning": false
+      },
+      {
+        "day": "2026-10-07",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 4.509464469508283,
+        "stage2_absolute_expected_move_bps": 4.508250117966627,
+        "relative_difference": 0.00026936206064005855,
+        "warning": false
+      },
+      {
+        "day": "2026-10-08",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 5.884682753820645,
+        "stage2_absolute_expected_move_bps": 5.906517121553588,
+        "relative_difference": -0.003696656977978896,
+        "warning": false
+      },
+      {
+        "day": "2026-10-09",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 4.0065253807150984,
+        "stage2_absolute_expected_move_bps": 3.992929035037801,
+        "relative_difference": 0.0034051057652140066,
+        "warning": false
+      },
+      {
+        "day": "2026-10-10",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 1.6596475504604,
+        "stage2_absolute_expected_move_bps": 1.65460537445185,
+        "relative_difference": 0.0030473586550632094,
+        "warning": false
+      },
+      {
+        "day": "2026-10-11",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 2.242597195686413,
+        "stage2_absolute_expected_move_bps": 2.2377269202555805,
+        "relative_difference": 0.0021764386828201712,
+        "warning": false
+      },
+      {
+        "day": "2026-10-12",
+        "horizon_s": 120,
+        "stage3_abs_move_mean_bps": 4.434860337988582,
+        "stage2_absolute_expected_move_bps": 4.435778799527233,
+        "relative_difference": -0.00020705756083895838,
+        "warning": false
+      },
+      {
+        "day": "2026-10-06",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 6.063957963913037,
+        "stage2_absolute_expected_move_bps": 6.084551310254863,
+        "relative_difference": -0.003384529982863042,
+        "warning": false
+      },
+      {
+        "day": "2026-10-07",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 7.123897321664492,
+        "stage2_absolute_expected_move_bps": 7.087981402081664,
+        "relative_difference": 0.005067157706181295,
+        "warning": false
+      },
+      {
+        "day": "2026-10-08",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 9.427706304685676,
+        "stage2_absolute_expected_move_bps": 9.44563362379048,
+        "relative_difference": -0.0018979477522450359,
+        "warning": false
+      },
+      {
+        "day": "2026-10-09",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 6.245062802014454,
+        "stage2_absolute_expected_move_bps": 6.099790474473532,
+        "relative_difference": 0.023815953703468826,
+        "warning": false
+      },
+      {
+        "day": "2026-10-10",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 2.584919312879345,
+        "stage2_absolute_expected_move_bps": 2.599697205924364,
+        "relative_difference": -0.005684467026137681,
+        "warning": false
+      },
+      {
+        "day": "2026-10-11",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 3.605055709832572,
+        "stage2_absolute_expected_move_bps": 3.608278240618517,
+        "relative_difference": -0.0008930937613593343,
+        "warning": false
+      },
+      {
+        "day": "2026-10-12",
+        "horizon_s": 300,
+        "stage3_abs_move_mean_bps": 6.98627089316717,
+        "stage2_absolute_expected_move_bps": 6.953752564372404,
+        "relative_difference": 0.004676371282086452,
+        "warning": false
+      },
+      {
+        "day": "2026-10-06",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 10.259490203643677,
+        "stage2_absolute_expected_move_bps": 10.189341607561206,
+        "relative_difference": 0.006884507241411628,
+        "warning": false
+      },
+      {
+        "day": "2026-10-07",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 11.552816161010096,
+        "stage2_absolute_expected_move_bps": 11.505632098446553,
+        "relative_difference": 0.004100953529525246,
+        "warning": false
+      },
+      {
+        "day": "2026-10-08",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 16.202288296675697,
+        "stage2_absolute_expected_move_bps": 16.485755351999753,
+        "relative_difference": -0.01719466589619573,
+        "warning": false
+      },
+      {
+        "day": "2026-10-09",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 10.488913166116467,
+        "stage2_absolute_expected_move_bps": 10.469959263792788,
+        "relative_difference": 0.001810312900569255,
+        "warning": false
+      },
+      {
+        "day": "2026-10-10",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 4.167148983810555,
+        "stage2_absolute_expected_move_bps": 4.183710008299317,
+        "relative_difference": -0.003958454208324653,
+        "warning": false
+      },
+      {
+        "day": "2026-10-11",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 6.277293621131937,
+        "stage2_absolute_expected_move_bps": 6.339758526831132,
+        "relative_difference": -0.009852884054626216,
+        "warning": false
+      },
+      {
+        "day": "2026-10-12",
+        "horizon_s": 900,
+        "stage3_abs_move_mean_bps": 12.732868358049693,
+        "stage2_absolute_expected_move_bps": 12.822179797781196,
+        "relative_difference": -0.006965386630045381,
+        "warning": false
+      }
+    ],
+    "max_abs_relative_difference": 0.023815953703468826
+  },
+  "exclusion_vs_stage2": {
+    "status": "passed",
+    "days_with_buffer_difference": [
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12"
+    ]
+  },
+  "stage2_ridge_sign_accuracy": {
+    "configured_reference": [
+      0.4,
+      0.52
+    ],
+    "horizons_s": [
+      30,
+      60,
+      120,
+      300,
+      900
+    ],
+    "observed_min": 0.3422897331618524,
+    "observed_max": 0.5268314794797587,
+    "by_horizon": {
+      "30": [
+        0.3422897331618524,
+        0.5085389436406421
+      ],
+      "60": [
+        0.4224996233063273,
+        0.516448519633233
+      ],
+      "120": [
+        0.4853799134741408,
+        0.5158746870686226
+      ],
+      "300": [
+        0.4941362437091019,
+        0.5268314794797587
+      ],
+      "900": [
+        0.4765265634327048,
+        0.5236607090604773
+      ]
+    }
+  },
+  "volatility_feature_recomputation": {
+    "feature": "realized_vol_60s",
+    "points": 567815,
+    "median_relative_difference": 0.0,
+    "share_within_1pct": 1.0
+  }
+}
