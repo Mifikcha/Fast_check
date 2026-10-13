@@ -1,0 +1,141 @@
+{
+  "stage4_screening": {
+    "exchange": "bybit",
+    "category": "linear",
+    "universe": {
+      "quote_coin": "USDT",
+      "contract_type": "LinearPerpetual",
+      "status": "Trading",
+      "rank_by": "turnover24h",
+      "top_n": 80,
+      "min_listing_days": 120,
+      "always_include": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "DOGEUSDT"
+      ]
+    },
+    "period": {
+      "start_utc": "2026-07-14T00:00:00Z",
+      "end_utc": "2026-10-12T00:00:00Z",
+      "halves_split_utc": "2026-08-28T00:00:00Z"
+    },
+    "klines": {
+      "interval_min": 1,
+      "window_minutes": 1000
+    },
+    "horizons_min": [
+      5,
+      15,
+      30,
+      60,
+      120,
+      240
+    ],
+    "move_quantiles": [
+      0.5,
+      0.75,
+      0.9,
+      0.99
+    ],
+    "max_phases": 60,
+    "fees_bps_per_side": {
+      "taker": 5.5,
+      "maker": 2.0
+    },
+    "cost_scenarios": {
+      "taker_taker": 11.0,
+      "maker_taker": 7.5,
+      "maker_maker": 4.0
+    },
+    "taker_sides": {
+      "taker_taker": 2,
+      "maker_taker": 1,
+      "maker_maker": 0
+    },
+    "spread_fraction_per_taker_side": 0.5,
+    "notional_usd": [
+      1000,
+      10000,
+      50000
+    ],
+    "base_notional_usd": 10000,
+    "volatility_regime": {
+      "lookback_min": 60,
+      "quantiles": [
+        0.333,
+        0.667
+      ]
+    },
+    "l1_depth_sampling": {
+      "duration_hours": 48,
+      "orderbook_snapshot_every_s": 60,
+      "orderbook_limit": 50,
+      "insufficient_depth_max_share": 0.05,
+      "ws_url": "wss://stream.bybit.com/v5/public/linear",
+      "ws_subscribe_batch": 10,
+      "sample_interval_s": 1,
+      "max_quote_age_s": 5,
+      "part_seconds": 900,
+      "heartbeat_s": 20,
+      "stale_s": 30
+    },
+    "quality": {
+      "max_missing_minutes_pct": 1.0,
+      "max_zero_volume_minutes_pct": 5.0,
+      "min_nonoverlap_points": 100
+    },
+    "finalists": {
+      "count": 6,
+      "benchmarks": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "rank_metric": "p_star_high_vol_taker_taker_at_base_notional",
+      "rank_horizons_min": [
+        30,
+        60,
+        120
+      ],
+      "require_both_halves": true,
+      "max_rank_shift_between_halves": 15,
+      "max_median_spread_bps": 3.0,
+      "max_impact_bps_at_base_notional": 3.0,
+      "p_star_threshold": 0.6
+    },
+    "api": {
+      "rest_base": "https://api.bybit.com",
+      "max_requests_per_s": 3.5,
+      "timeout_s": 20,
+      "max_retries": 8,
+      "backoff_initial_s": 1.0,
+      "backoff_max_s": 60.0
+    },
+    "calibration": {
+      "symbol": "BTCUSDT",
+      "start_utc": "2026-10-06T00:00:00Z",
+      "end_utc": "2026-10-13T00:00:00Z",
+      "stage3_run": "runs/long_20261005T104552Z-917948e9/ceiling/20261013T093454Z",
+      "horizons_min": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "tolerance": 0.1
+    }
+  },
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\configs\\stage4_screening.yaml",
+  "config_file_sha256": "e5fdea4640aaa6a4b23b45c68211c98e143241ae22a7582f704cc7645259efb4",
+  "section_sha256": "aa638c350f690a66ee98671b06c0784f603689a4c8fe14957b85434e8a445733",
+  "mode": "full",
+  "universe": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\screening\\universe\\20261013T100150Z\\universe.csv",
+  "universe_sha256": "f80d6867a75ad8adddce7196dcf333a7c2fe4809868a720d5a57984f1448862c",
+  "l1_recording": "data\\screening\\l1\\20261013T101754Z",
+  "analysis_start_utc": "2026-07-14T00:00:00+00:00",
+  "analysis_end_utc": "2026-10-12T00:00:00+00:00",
+  "halves_split_utc": "2026-08-28T00:00:00+00:00",
+  "locked_utc": "2026-10-13T11:27:03.706512+00:00"
+}

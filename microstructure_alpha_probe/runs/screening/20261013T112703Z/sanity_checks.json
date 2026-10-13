@@ -1,0 +1,77 @@
+{
+  "warnings": [
+    "L1 recording covers only 1.0 h of the planned 48 h; spread/impact are interim"
+  ],
+  "btc_calibration": {
+    "window": [
+      "2026-10-06T00:00:00Z",
+      "2026-10-13T00:00:00Z"
+    ],
+    "stage3_run": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\runs\\long_20261005T104552Z-917948e9\\ceiling\\20261013T093454Z",
+    "tolerance": 0.1,
+    "rows": [
+      {
+        "horizon_min": 5,
+        "kline_close_abs_move_bps": 5.972345098400325,
+        "stage3_mid_abs_move_bps": 6.010108097738909,
+        "relative_difference": -0.006283247942377472,
+        "within_tolerance": true,
+        "screen_p_star_full_period": 1.3082659043167166,
+        "stage3_p_star_week": 1.4161231313240004,
+        "p_star_ratio": 0.9238362649253227
+      },
+      {
+        "horizon_min": 15,
+        "kline_close_abs_move_bps": 10.253591863485067,
+        "stage3_mid_abs_move_bps": 10.232969767236064,
+        "relative_difference": 0.002015260155954996,
+        "within_tolerance": true,
+        "screen_p_star_full_period": 0.975328388738157,
+        "stage3_p_star_week": 1.038069184028913,
+        "p_star_ratio": 0.9395601022975667
+      },
+      {
+        "horizon_min": 30,
+        "kline_close_abs_move_bps": 14.735234181336104,
+        "stage3_mid_abs_move_bps": 14.967896851096906,
+        "relative_difference": -0.01554411231419946,
+        "within_tolerance": true,
+        "screen_p_star_full_period": 0.8350309347982408,
+        "stage3_p_star_week": 0.8678545454806428,
+        "p_star_ratio": 0.9621784423975986
+      },
+      {
+        "horizon_min": 60,
+        "kline_close_abs_move_bps": 21.05347811887139,
+        "stage3_mid_abs_move_bps": 21.46524423864801,
+        "relative_difference": -0.019182922644562186,
+        "within_tolerance": true,
+        "screen_p_star_full_period": 0.7373217536418539,
+        "stage3_p_star_week": 0.7565082333102393,
+        "p_star_ratio": 0.9746381085841836
+      }
+    ],
+    "passed": true,
+    "p_star_same_order_of_magnitude": true
+  },
+  "impact_monotone": {
+    "symbols_checked": 67,
+    "violations": [],
+    "passed": true
+  },
+  "spread_at_least_one_tick": {
+    "violations": [],
+    "passed": true,
+    "min_median_spread_ticks": 0.9999999999990905
+  },
+  "l1_duration": {
+    "actual_hours": 1.0002777777777778,
+    "planned_hours": 48.0,
+    "complete": false
+  },
+  "stage1_3_hashes": {
+    "files": 706,
+    "changed": [],
+    "passed": true
+  }
+}
