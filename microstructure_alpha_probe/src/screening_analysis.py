@@ -224,8 +224,8 @@ def select_finalists(metrics: pd.DataFrame, quality: pd.DataFrame, spread_depth:
             items.append("impact_above_limit")
         if pd.isna(row["metric_full"]):
             items.append("no_sufficient_high_vol_cell")
-        if not row["halves_ok"]:
-            items.append("halves_unstable_or_missing")
+        if row["eligible"] and pd.notna(row["metric_full"]) and not row["halves_ok"]:
+            items.append("halves_unstable_or_missing")   # halves are ranked only among eligible symbols
         return items
 
     table["rejection_reasons"] = [";".join(reasons(s)) for s in table.index]
@@ -599,15 +599,15 @@ def _plots(analysis: Path, data: dict[str, pd.DataFrame], section: dict[str, Any
     matrix = matrix.reindex([s for s in order["symbol"] if s in matrix.index])
     if not matrix.empty:
         fig, ax = plt.subplots(figsize=(8, max(6, 0.22 * len(matrix) + 1.5)))
-        shown = np.minimum(matrix.replace(np.inf, 1.5).to_numpy(float), 1.5)
-        image = ax.imshow(shown, aspect="auto", cmap="Blues_r", vmin=0.5, vmax=1.5)
+        shown = np.minimum(matrix.replace(np.inf, 1.0).to_numpy(float), 1.0)
+        image = ax.imshow(shown, aspect="auto", cmap="Blues_r", vmin=0.5, vmax=1.0)
         for (r, c), value in np.ndenumerate(matrix.to_numpy(float)):
             text = "∞" if np.isinf(value) else ("" if not np.isfinite(value) else f"{value:.2f}")
-            ax.text(c, r, text, ha="center", va="center", fontsize=6, color=INK if not shown[r, c] < 0.9 else "white")
+            ax.text(c, r, text, ha="center", va="center", fontsize=6, color=INK if not shown[r, c] < 0.7 else "white")
         ax.set_xticks(range(matrix.shape[1]), [str(int(h)) for h in matrix.columns])
         ax.set_yticks(range(matrix.shape[0]), [s.replace("USDT", "") for s in matrix.index], fontsize=7)
         ax.set_title("p* taker_taker, высокая RV, база: символ × горизонт (мин)", loc="left", fontsize=11, color=INK)
-        fig.colorbar(image, ax=ax, label="p* (срезано на 1,5)")
+        fig.colorbar(image, ax=ax, label="p* (цвет срезан на 1,0)")
         fig.tight_layout(); fig.savefig(figs / "3_p_star_heatmap.png", dpi=140); plt.close(fig)
         names.append("3_p_star_heatmap.png")
 
@@ -619,7 +619,8 @@ def _plots(analysis: Path, data: dict[str, pd.DataFrame], section: dict[str, Any
     for sx, sy, s in zip(x, y, both["symbol"]):
         if s in marks:
             ax.annotate(s.replace("USDT", ""), (sx, sy), fontsize=7, xytext=(3, 3), textcoords="offset points")
-    lims = [0.45, 1.55]
+    values = np.r_[x, y]
+    lims = [max(0.45, float(np.nanmin(values)) - 0.02), min(1.55, float(np.nanmax(values)) + 0.02)] if len(values) else [0.45, 1.55]
     ax.plot(lims, lims, color=MUTED, lw=1, ls="--")
     ax.set_xlim(lims); ax.set_ylim(lims)
     rho = finalists.get("halves_spearman_eligible")
@@ -707,7 +708,8 @@ def render_screening_report(analysis: Path) -> Path:
     btc = ranked.index[ranked["symbol"] == "BTCUSDT"]
     if len(btc):
         r = ranked.loc[btc[0]]
-        lines += ["", f"**BTCUSDT:** место {btc[0] + 1} из {ranked['metric_full'].notna().sum()} символов с метрикой; "
+        lines += ["", f"**BTCUSDT:** место {btc[0] + 1} из {ranked['metric_full'].notna().sum()} символов с метрикой "
+                  f"(среди допущенных — {_f(r['rank_full'], 0)} из {int(ranked['rank_full'].notna().sum())}); "
                   f"p* метрика {_pct(r['metric_full'])} (h = {_f(r['best_horizon_full'], 0)} мин), спред {_f(r['median_spread_bps'], 3)} б.п."]
     lines += ["", "## Есть ли символы с p* ≤ 60%", ""]
     for scenario in section["cost_scenarios"]:
@@ -723,8 +725,15 @@ def render_screening_report(analysis: Path) -> Path:
             stable_hits = stable.loc[(stable[f"metric_{scenario}_H1"] <= limit) & (stable[f"metric_{scenario}_H2"] <= limit), "symbol"].tolist()
         best = elig[col].min() if len(elig) else np.nan
         lines.append(f"- {scenario} (высокая RV, h 30–120 мин): допущенных символов с p* ≤ {limit:.0%}: {len(hits)}"
-                     f"{' (' + ', '.join(hits[:15]) + ')' if hits else ''}; из них ≤ {limit:.0%} в обеих половинах: "
+                     f"{' (' + ', '.join(hits) + ')' if hits else ''}; из них ≤ {limit:.0%} в обеих половинах: "
                      f"{len(stable_hits)}; лучший p*: {_pct(best)}.")
+    longest = max(int(h) for h in section["finalists"]["rank_horizons_min"])
+    with_metric = table.loc[table["metric_full"].notna()]
+    if len(with_metric):
+        share = float((with_metric["best_horizon_full"] == longest).mean())
+        lines.append(f"- У {100 * share:.0f}% символов лучший горизонт метрики — самый длинный из разрешённых ({longest} мин): "
+                     "E|m| растёт с h быстрее, чем фиксированные издержки, поэтому p* почти монотонно падает с горизонтом "
+                     "(на 240 мин он ещё ниже — см. тепловую карту, но этот горизонт не входит в правило отбора).")
     all_reg = table.loc[table["eligible"].astype(bool), "best_p_star_all_regimes"]
     lines.append(f"- taker_taker без разреза по режиму (любой h): допущенных с p* ≤ {limit:.0%}: "
                  f"{int((all_reg <= limit).sum())}; лучший {_pct(all_reg.min())}.")
