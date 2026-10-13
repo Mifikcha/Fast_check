@@ -1,0 +1,29 @@
+# Stage 3 — descriptive "economic ceiling" analysis. Frozen before the first run;
+# the SHA-256 of the `stage3_ceiling` section and of this file go to the manifest.
+stage3_ceiling:
+  horizons_s: [30, 60, 120, 300, 600, 900, 1800, 3600]
+  # Fees are an ASSUMPTION (Bybit base tier) to be checked against the real account.
+  fees:
+    taker_bps_per_side: 5.5
+    maker_bps_per_side: 2.0
+  round_trip_cost_scenarios_bps: [0, 2, 4, 7.5, 11, 15, 20]   # over the crossed bid/ask
+  base_cost_scenario_bps: 11                                   # taker + taker, base tier
+  move_quantiles: [0.5, 0.75, 0.9, 0.95, 0.99]
+  regimes:
+    volatility_feature: realized_vol_60s     # past only
+    volatility_lookback_s: [60, 900]         # 900 s: causal rolling over 1 s log-mid returns
+    quantiles: [0.333, 0.667]                # terciles, fitted on the analysed week (descriptive)
+    hour_of_day_utc: true
+    obi_feature: obi_5                       # exploratory: move size in |OBI| tails
+    obi_abs_quantiles: [0.5, 0.9, 0.99]
+  required_accuracy_bands: [0.55, 0.60]      # <=55% realistic, 55-60% hard, >60% practically unreachable
+  exclusion_before_s: 60
+  exclusion_after_s: 60
+  # Fixed reporting rules (not tuned on results).
+  max_phases: 60                             # all phases for h <= 60, otherwise <= 60 evenly spaced
+  minimum_cell_n: 100                        # median non-overlapping points per phase
+  candidate_max_p_star: 0.60
+  candidate_minimum_days: 5
+  context_days: 1                            # extra history/future days, never reported
+  sanity_move_tolerance: 0.20
+  stage2_reference_sign_accuracy: [0.40, 0.52]

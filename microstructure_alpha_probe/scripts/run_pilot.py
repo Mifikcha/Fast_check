@@ -21,6 +21,7 @@ from src.report import render_report  # noqa: E402
 from src.long_collection import collect_long, experiment_status, resolve_experiment  # noqa: E402
 from src.long_pipeline import run_daily  # noqa: E402
 from src.long_report import analyze_long, render_long_report  # noqa: E402
+from src.move_ceiling import render_ceiling_report, run_ceiling  # noqa: E402
 import yaml
 
 
@@ -143,14 +144,31 @@ def main() -> None:
     long_report = commands.add_parser("report-long", help="regenerate plots and report from saved tables")
     long_report.add_argument("--experiment-id")
     long_report.add_argument("--analysis", type=Path)
+    ceiling = commands.add_parser("ceiling", help="Stage 3: descriptive move/cost ceiling (no models)")
+    ceiling.add_argument("--experiment-id")
+    ceiling.add_argument("--ceiling-config", type=Path, default=PROJECT / "configs" / "stage3_ceiling.yaml")
+    ceiling.add_argument("--include-partial", action="store_true", help="smoke only; partial days are labelled")
+    ceiling.add_argument("--day", action="append", help="restrict to UTC day(s) YYYY-MM-DD (smoke only)")
+    report_ceiling = commands.add_parser("report-ceiling", help="rebuild Stage 3 plots/report from saved tables")
+    report_ceiling.add_argument("--experiment-id")
+    report_ceiling.add_argument("--analysis", type=Path)
     everything = commands.add_parser("all", help="collect, build, and analyze")
     everything.add_argument("--hours", type=_positive_float, required=True)
     everything.add_argument("--progress-seconds", type=_positive_float, default=30, help="console update interval (default: 30)")
     args = parser.parse_args()
     config = load_config(args.config)
 
-    if args.command in {"status", "daily", "analyze-long", "report-long"}:
+    if args.command in {"status", "daily", "analyze-long", "report-long", "ceiling", "report-ceiling"}:
         manifest = resolve_experiment(args.experiment_id)
+        if args.command == "ceiling":
+            path = run_ceiling(config, manifest, ceiling_config=args.ceiling_config,
+                               include_partial=args.include_partial, days=args.day, progress=_progress)
+            print(path / "ceiling_report.md")
+            return
+        if args.command == "report-ceiling":
+            root = project_path(config, "runs_dir") / f"long_{manifest.parent.name}" / "ceiling"
+            print(render_ceiling_report(args.analysis or _latest_child(root, required="ceiling_manifest.json")))
+            return
         if args.command == "status":
             item = experiment_status(manifest, project_path(config, "raw_dir"))
             for key, value in item.items():

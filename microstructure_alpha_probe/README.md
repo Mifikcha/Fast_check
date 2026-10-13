@@ -249,3 +249,19 @@ Ridge@30s использует только прежний development для о
 можно использовать `collect --days 7 --smoke-minutes 5`, затем
 `collect --days 7 --resume --smoke-minutes 5` и
 `analyze-long --include-partial`.
+
+## Stage 3: экономический потолок движений
+
+Описательный анализ без моделей: на каких горизонтах и в каких причинных режимах
+движение mid достаточно велико, чтобы даже хороший прогноз направления окупал
+вход и выход по рынку. План — `docs/stage3_move_ceiling_plan.md`, все параметры —
+`configs/stage3_ceiling.yaml` (комиссии в нём — предположение, сверить с аккаунтом).
+
+```powershell
+..\.venv\Scripts\python.exe scripts\run_pilot.py ceiling --experiment-id <ID>
+..\.venv\Scripts\python.exe scripts\run_pilot.py report-ceiling --experiment-id <ID>
+```
+
+Результат — новая папка `runs/long_<ID>/ceiling/<UTC timestamp>/` с таблицами,
+`regime_edges.json`, `sanity_checks.json`, `ceiling_manifest.json`, 6 PNG и
+`ceiling_report.md`. `--day YYYY-MM-DD` и `--include-partial` дают только SMOKE.
