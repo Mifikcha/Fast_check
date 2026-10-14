@@ -592,7 +592,8 @@ def plan_resume(recording: Path) -> dict[str, Any]:
     status_path = recording / "status.json"
     previous = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     planned = float(manifest["planned_hours"])
-    return {"segment": max(1, len(segments)), "planned_hours": planned, "covered_h": coverage["covered_h"],
+    used = [int(p.stem.split("_")[1]) for p in segments]   # recordings made before segment files have no segment_00
+    return {"segment": max(used, default=0) + 1, "planned_hours": planned, "covered_h": coverage["covered_h"],
             "remaining_h": max(0.0, planned - coverage["covered_h"]), "symbols": manifest["symbols"],
             "smoke": bool(manifest.get("smoke")), "previous_status": previous.get("status"),
             "previous_updated_utc": previous.get("updated_utc") or previous.get("ended_utc"), "coverage": coverage}

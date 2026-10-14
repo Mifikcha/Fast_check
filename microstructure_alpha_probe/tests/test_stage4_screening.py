@@ -367,3 +367,11 @@ def test_l1_duration_is_covered_time_not_span(tmp_path) -> None:
     _, _, info = l1_metrics(rec, universe, SECTION)
     assert info["ticker_duration_h"] == pytest.approx(1.0) and info["ticker_span_h"] > 2
     assert len(info["ticker_gaps"]) == 1
+
+
+def test_resume_numbers_segments_after_the_highest_existing_one(tmp_path) -> None:
+    from src.screening_data import plan_resume
+    rec = _fake_recording(tmp_path, to_ms("2026-01-01T00:00:00Z") + np.arange(60) * 1000)
+    (rec / "segments" / "segment_00.json").unlink()            # recording created before segment files existed
+    (rec / "segments" / "segment_01.json").write_text("{}", encoding="utf-8")
+    assert plan_resume(rec)["segment"] == 2
