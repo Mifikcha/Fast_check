@@ -298,6 +298,8 @@ def write_immutable_parquet(frame: pd.DataFrame, path: Path, metadata: dict[str,
     temporary = path.parent / f".{path.name}.tmp-{uuid.uuid4().hex}"
     try:
         pq.write_table(table, temporary, compression="zstd")
+        with temporary.open("rb+") as handle:   # survive a sudden power loss / forced reboot
+            os.fsync(handle.fileno())
         os.rename(temporary, path)   # refuses an existing target on Windows
     finally:
         temporary.unlink(missing_ok=True)
@@ -452,10 +454,12 @@ def l1_metrics(recording: Path, universe: pd.DataFrame, section: dict[str, Any])
         ticks["mid"] = (ticks["bid"] + ticks["ask"]) / 2
         ticks["spread_bps"] = 1e4 * (ticks["ask"] - ticks["bid"]) / ticks["mid"]
         ticks["hour_utc"] = pd.to_datetime(ticks["second_utc_ms"], unit="ms", utc=True).dt.hour
-        first, last = int(ticks["second_utc_ms"].min()), int(ticks["second_utc_ms"].max())
-        info.update({"ticker_first_utc": pd.Timestamp(first, unit="ms", tz="UTC").isoformat(),
-                     "ticker_last_utc": pd.Timestamp(last, unit="ms", tz="UTC").isoformat(),
-                     "ticker_duration_h": (last - first) / 3.6e6})
+        coverage = coverage_from_seconds(ticks["second_utc_ms"].to_numpy(np.int64))
+        segments = sorted((recording / "segments").glob("segment_*.json")) if (recording / "segments").exists() else []
+        # Duration = seconds actually covered (resumed segments leave gaps); span is reported separately.
+        info.update({"ticker_first_utc": coverage["first_utc"], "ticker_last_utc": coverage["last_utc"],
+                     "ticker_duration_h": coverage["covered_h"], "ticker_span_h": coverage["span_h"],
+                     "ticker_gaps": coverage["gaps"], "segments": max(1, len(segments))})
     groups = dict(tuple(ticks.groupby("symbol", sort=False))) if len(ticks) else {}
     rows = []
     for symbol in universe["symbol"]:
@@ -494,6 +498,8 @@ def l1_metrics(recording: Path, universe: pd.DataFrame, section: dict[str, Any])
             continue
     impacts = pd.DataFrame(impact_rows, columns=["symbol", "notional_usd", "book_ts_ms", "spread_bps",
                                                  "impact_vs_mid_bps", "impact_beyond_touch_bps", "insufficient"])
+    impacts = impacts.astype({"notional_usd": float, "spread_bps": float, "impact_vs_mid_bps": float,
+                              "impact_beyond_touch_bps": float, "insufficient": bool})
     max_share = float(sampling["insufficient_depth_max_share"])
     for notional in notionals:
         label = f"{int(notional)}"
@@ -520,9 +526,11 @@ def l1_metrics(recording: Path, universe: pd.DataFrame, section: dict[str, Any])
 class PartWriter:
     """Buffer rows; publish each Parquet part once (temp + rename, never replace)."""
 
-    def __init__(self, directory: Path, max_seconds: float) -> None:
+    def __init__(self, directory: Path, max_seconds: float, *, prefix: str = "part",
+                 allow_existing: bool = False) -> None:
         self.directory = Path(directory)
-        self.directory.mkdir(parents=True, exist_ok=False)
+        self.directory.mkdir(parents=True, exist_ok=allow_existing)
+        self.prefix = prefix
         self.max_seconds = max_seconds
         self.rows: list[dict[str, Any]] = []
         self.index = 0
@@ -541,11 +549,60 @@ class PartWriter:
         if not self.rows:
             return
         frame = pd.DataFrame(self.rows)
-        path = self.directory / f"part-{self.index:06d}-{uuid.uuid4().hex[:8]}.parquet"
+        path = self.directory / f"{self.prefix}-{self.index:06d}-{uuid.uuid4().hex[:8]}.parquet"
         write_immutable_parquet(frame, path, {"rows": len(frame)})
         self.index += 1
         self.rows_written += len(frame)
         self.rows = []
+
+
+CHECKPOINT_INTERVAL_S = 3600.0   # hourly forced flush + checkpoint.json (parts also rotate every part_seconds)
+GAP_REPORT_S = 120               # coverage gaps longer than this are listed
+
+
+def recording_coverage(recording: Path) -> dict[str, Any]:
+    """Seconds actually covered by published ticker parts (all segments), and gaps between them."""
+    parts = sorted((Path(recording) / "ticker_samples").glob("part-*.parquet"))
+    seconds = np.concatenate([pd.read_parquet(p, columns=["second_utc_ms"])["second_utc_ms"].to_numpy(np.int64)
+                              for p in parts]) if parts else np.array([], dtype=np.int64)
+    return coverage_from_seconds(seconds) | {"ticker_parts": len(parts)}
+
+
+def coverage_from_seconds(seconds: np.ndarray) -> dict[str, Any]:
+    seconds = np.unique(np.asarray(seconds, dtype=np.int64))
+    if not len(seconds):
+        return {"covered_h": 0.0, "span_h": 0.0, "first_utc": None, "last_utc": None, "gaps": []}
+    jumps = np.flatnonzero(np.diff(seconds) > GAP_REPORT_S * 1000)
+
+    def stamp(ms: int) -> str:
+        return pd.Timestamp(int(ms), unit="ms", tz="UTC").isoformat()
+
+    return {"covered_h": len(seconds) / 3600.0, "span_h": (seconds[-1] - seconds[0]) / 3.6e6,
+            "first_utc": stamp(seconds[0]), "last_utc": stamp(seconds[-1]),
+            "gaps": [{"from_utc": stamp(seconds[i]), "to_utc": stamp(seconds[i + 1]),
+                      "duration_h": (seconds[i + 1] - seconds[i]) / 3.6e6} for i in jumps]}
+
+
+def plan_resume(recording: Path) -> dict[str, Any]:
+    """Next segment number and remaining hours to reach the planned coverage."""
+    recording = Path(recording)
+    manifest = json.loads((recording / "recording_manifest.json").read_text(encoding="utf-8"))
+    coverage = recording_coverage(recording)
+    segments = sorted((recording / "segments").glob("segment_*.json")) if (recording / "segments").exists() else []
+    status_path = recording / "status.json"
+    previous = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+    planned = float(manifest["planned_hours"])
+    return {"segment": max(1, len(segments)), "planned_hours": planned, "covered_h": coverage["covered_h"],
+            "remaining_h": max(0.0, planned - coverage["covered_h"]), "symbols": manifest["symbols"],
+            "smoke": bool(manifest.get("smoke")), "previous_status": previous.get("status"),
+            "previous_updated_utc": previous.get("updated_utc") or previous.get("ended_utc"), "coverage": coverage}
+
+
+def write_checkpoint(out: Path, writers: Iterable["PartWriter"], payload: dict[str, Any]) -> None:
+    """Force-publish buffered rows and record progress; called hourly and at shutdown."""
+    for writer in writers:
+        writer.flush()
+    _write_status(Path(out) / "checkpoint.json", {"checkpoint_utc": datetime.now(timezone.utc).isoformat(), **payload})
 
 
 def apply_ticker_message(state: dict[str, dict[str, Any]], message: dict[str, Any], recv_ns: int) -> str | None:
@@ -660,42 +717,69 @@ def _write_status(path: Path, payload: dict[str, Any]) -> None:
 
 
 async def record_l1_async(section: dict[str, Any], hashes: dict[str, str], symbols: list[str], *, hours: float,
-                          root: Path = SCREENING_ROOT, smoke: bool = False,
+                          root: Path = SCREENING_ROOT, smoke: bool = False, resume_dir: Path | None = None,
                           progress: Callable[[dict[str, Any]], None] | None = None) -> Path:
+    """Record a new L1 run, or with `resume_dir` append a new segment until planned coverage is reached."""
     sampling = section["l1_depth_sampling"]
-    stamp = utc_stamp()
-    out = root / "l1" / stamp
-    out.mkdir(parents=True, exist_ok=False)
-    events = EventLog(out / "events.jsonl")
     started = datetime.now(timezone.utc)
-    atomic_write_json({"started_utc": started.isoformat(), "planned_hours": hours, "symbols": symbols, "smoke": smoke,
-                       **hashes, "l1_depth_sampling": sampling}, out / "recording_manifest.json")
-    ticks = PartWriter(out / "ticker_samples", float(sampling["part_seconds"]))
-    books = PartWriter(out / "orderbook", float(sampling["part_seconds"]))
+    if resume_dir is not None:
+        out = Path(resume_dir)
+        plan = plan_resume(out)
+        if plan["remaining_h"] <= 0:
+            return out
+        symbols, hours, segment = plan["symbols"], plan["remaining_h"], plan["segment"]
+        prefix = f"part-s{segment:02d}"
+        events = EventLog(out / "events.jsonl")
+        atomic_write_json({"segment": segment, "started_utc": started.isoformat(), "covered_before_h": plan["covered_h"],
+                           "remaining_h": hours, "previous_status": plan["previous_status"],
+                           "previous_updated_utc": plan["previous_updated_utc"], "gaps_so_far": plan["coverage"]["gaps"],
+                           **hashes}, out / "segments" / f"segment_{segment:02d}.json")
+        events.write("resume", segment=segment, covered_before_h=plan["covered_h"], remaining_h=hours)
+    else:
+        out = root / "l1" / utc_stamp(started)
+        out.mkdir(parents=True, exist_ok=False)
+        events = EventLog(out / "events.jsonl")
+        atomic_write_json({"started_utc": started.isoformat(), "planned_hours": hours, "symbols": symbols, "smoke": smoke,
+                           **hashes, "l1_depth_sampling": sampling}, out / "recording_manifest.json")
+        atomic_write_json({"segment": 0, "started_utc": started.isoformat(), "covered_before_h": 0.0, "remaining_h": hours},
+                          out / "segments" / "segment_00.json")
+        segment, prefix, plan = 0, "part", {"covered_h": 0.0}
+    ticks = PartWriter(out / "ticker_samples", float(sampling["part_seconds"]), prefix=prefix, allow_existing=segment > 0)
+    books = PartWriter(out / "orderbook", float(sampling["part_seconds"]), prefix=prefix, allow_existing=segment > 0)
     client = BybitRest(section["api"], events, max_per_s=2.0)
     state: dict[str, dict[str, Any]] = {}
     counters = {"connections": 0, "reconnects": 0, "messages": 0, "snapshots": 0, "snapshot_errors": 0}
     stop = asyncio.Event()
     deadline = time.monotonic() + hours * 3600
+    next_checkpoint = time.monotonic() + CHECKPOINT_INTERVAL_S
     tasks = [asyncio.create_task(_ws_loop(symbols, sampling, state, events, stop, counters)),
              asyncio.create_task(_sampler(symbols, sampling, state, ticks, stop)),
              asyncio.create_task(_orderbook_loop(symbols, section, client, books, events, stop, counters))]
     status = "complete"
+
+    def snapshot(state_name: str) -> dict[str, Any]:
+        elapsed = (datetime.now(timezone.utc) - started).total_seconds() / 3600
+        return {"status": state_name, "segment": segment, "started_utc": started.isoformat(),
+                "updated_utc": datetime.now(timezone.utc).isoformat(), "elapsed_h": elapsed,
+                "covered_before_segment_h": plan["covered_h"], "approx_covered_h": plan["covered_h"] + elapsed,
+                "segment_target_h": hours, "ticker_rows_published": ticks.rows_written,
+                "orderbook_rows_published": books.rows_written, "symbols_with_quote": len(state), **counters}
+
     try:
         while time.monotonic() < deadline:
             await asyncio.sleep(min(30.0, max(0.1, deadline - time.monotonic())))
             for task in tasks:
                 if task.done() and task.exception():
                     raise task.exception()
-            snapshot = {"status": "recording", "started_utc": started.isoformat(),
-                        "updated_utc": datetime.now(timezone.utc).isoformat(),
-                        "elapsed_h": (datetime.now(timezone.utc) - started).total_seconds() / 3600,
-                        "ticker_rows_published": ticks.rows_written, "orderbook_rows_published": books.rows_written,
-                        "symbols_with_quote": len(state), **counters}
-            _write_status(out / "status.json", snapshot)
+            item = snapshot("recording")
+            _write_status(out / "status.json", item)
+            if time.monotonic() >= next_checkpoint:
+                write_checkpoint(out, (ticks, books), item)
+                events.write("checkpoint", segment=segment, elapsed_h=item["elapsed_h"])
+                next_checkpoint += CHECKPOINT_INTERVAL_S
             if progress:
-                progress({"phase": "l1", "step": "-", "total": "-", "message": json.dumps(snapshot, default=str),
-                          "elapsed_s": snapshot["elapsed_h"] * 3600})
+                progress({"phase": "l1", "step": "-", "total": "-", "message": json.dumps(item, default=str),
+                          "elapsed_s": item["elapsed_h"] * 3600})
     except (KeyboardInterrupt, asyncio.CancelledError):
         status = "interrupted"
     finally:
@@ -703,21 +787,20 @@ async def record_l1_async(section: dict[str, Any], hashes: dict[str, str], symbo
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
-        ticks.flush()
-        books.flush()
-        _write_status(out / "status.json", {"status": status, "started_utc": started.isoformat(),
-                                            "ended_utc": datetime.now(timezone.utc).isoformat(),
-                                            "ticker_rows_published": ticks.rows_written,
-                                            "orderbook_rows_published": books.rows_written, **counters})
-        events.write("recording_end", status=status, **counters)
+        final = snapshot(status)
+        final["ended_utc"] = final.pop("updated_utc")
+        write_checkpoint(out, (ticks, books), final)
+        _write_status(out / "status.json", final)
+        events.write("recording_end", status=status, segment=segment, **counters)
     return out
 
 
 def record_l1(section: dict[str, Any], hashes: dict[str, str], symbols: list[str], *, hours: float,
-              root: Path = SCREENING_ROOT, smoke: bool = False,
+              root: Path = SCREENING_ROOT, smoke: bool = False, resume_dir: Path | None = None,
               progress: Callable[[dict[str, Any]], None] | None = None) -> Path:
     try:
-        return asyncio.run(record_l1_async(section, hashes, symbols, hours=hours, root=root, smoke=smoke, progress=progress))
+        return asyncio.run(record_l1_async(section, hashes, symbols, hours=hours, root=root, smoke=smoke,
+                                           resume_dir=resume_dir, progress=progress))
     except KeyboardInterrupt:
         latest = latest_recording(root, prefer_full=False)
         return latest if latest is not None else root / "l1"

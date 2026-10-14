@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -166,6 +167,9 @@ def main() -> None:
     l1_cmd.add_argument("--universe", type=Path)
     l1_cmd.add_argument("--symbols", nargs="+", help="subset (smoke)")
     l1_cmd.add_argument("--hours", type=_positive_float, help="default: l1_depth_sampling.duration_hours")
+    l1_cmd.add_argument("--resume", action="store_true", help="append a segment to an interrupted recording")
+    l1_cmd.add_argument("--l1", type=Path, help="recording to resume (default: latest full one)")
+    l1_cmd.add_argument("--analyze-after", action="store_true", help="run screen-analyze once coverage is complete")
     analyze_screen = commands.add_parser("screen-analyze", help="Stage 4: move/cost screening and finalists")
     analyze_screen.add_argument("--screening-config", type=Path, default=screen_config)
     analyze_screen.add_argument("--universe", type=Path)
@@ -205,7 +209,26 @@ def main() -> None:
             return
         hours = args.hours or float(section["l1_depth_sampling"]["duration_hours"])
         smoke = bool(args.symbols) or hours < float(section["l1_depth_sampling"]["duration_hours"])
-        print(screening_data.record_l1(section, hashes, symbols, hours=hours, smoke=smoke, progress=_progress))
+        resume_dir = None
+        if args.resume:
+            resume_dir = args.l1 or screening_data.latest_recording()
+            if resume_dir is None:
+                parser.error("--resume: no L1 recording found")
+            plan = screening_data.plan_resume(resume_dir)
+            print(f"Resuming {resume_dir}: covered {plan['covered_h']:.2f} h of {plan['planned_hours']:g} h, "
+                  f"remaining {plan['remaining_h']:.2f} h, segment {plan['segment']}", flush=True)
+        path = screening_data.record_l1(section, hashes, symbols, hours=hours, smoke=smoke, resume_dir=resume_dir,
+                                        progress=_progress)
+        print(path)
+        status = json.loads((Path(path) / "status.json").read_text(encoding="utf-8")) if (Path(path) / "status.json").exists() else {}
+        if args.analyze_after and status.get("status") == "complete":
+            remaining = screening_data.plan_resume(path)["remaining_h"]
+            if remaining <= 0.05:
+                report = screening_analysis.run_screening(config_path=args.screening_config, recording=Path(path),
+                                                          progress=_progress)
+                print(report / "screening_report.md")
+            else:
+                print(f"coverage still {remaining:.2f} h short; run record-l1 --resume again")
         return
 
     if args.command in {"status", "daily", "analyze-long", "report-long", "ceiling", "report-ceiling"}:

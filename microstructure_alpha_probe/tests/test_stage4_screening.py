@@ -312,3 +312,58 @@ def test_end_to_end_run_leaves_stage1_3_files_untouched(tmp_path) -> None:
     assert [b["symbol"] for b in finalists["benchmarks"]] == ["BTCUSDT", "ETHUSDT"]
     report = (output / "screening_report.md").read_text(encoding="utf-8")
     assert "не найденная стратегия" in report and "Survivorship" in report
+
+
+def _fake_recording(tmp_path: Path, seconds: np.ndarray) -> Path:
+    from src.screening_data import PartWriter
+    rec = tmp_path / "l1" / "rec"
+    rec.mkdir(parents=True)
+    (rec / "recording_manifest.json").write_text(json.dumps({"planned_hours": 1.0, "symbols": ["BTCUSDT"], "smoke": False}),
+                                                 encoding="utf-8")
+    (rec / "segments").mkdir()
+    (rec / "segments" / "segment_00.json").write_text("{}", encoding="utf-8")
+    writer = PartWriter(rec / "ticker_samples", 900)
+    for ms in seconds:
+        writer.append({"second_utc_ms": int(ms), "symbol": "BTCUSDT", "bid": 100.0, "ask": 100.1})
+    writer.flush()
+    (rec / "status.json").write_text(json.dumps({"status": "recording", "updated_utc": "x"}), encoding="utf-8")
+    return rec
+
+
+def test_coverage_counts_recorded_seconds_and_lists_gaps() -> None:
+    from src.screening_data import coverage_from_seconds
+    start = to_ms("2026-01-01T00:00:00Z")
+    seconds = np.r_[start + np.arange(1800) * 1000, start + 7200_000 + np.arange(900) * 1000]
+    coverage = coverage_from_seconds(np.r_[seconds, seconds[:10]])   # duplicates do not add coverage
+    assert coverage["covered_h"] == pytest.approx(0.75)
+    assert coverage["span_h"] == pytest.approx((7200 + 899) / 3600)
+    assert len(coverage["gaps"]) == 1 and coverage["gaps"][0]["duration_h"] == pytest.approx((7200 - 1799) / 3600)
+
+
+def test_resume_plans_remaining_coverage_and_appends_without_rewriting(tmp_path) -> None:
+    from src.screening_data import PartWriter, plan_resume, write_checkpoint
+    start = to_ms("2026-01-01T00:00:00Z")
+    rec = _fake_recording(tmp_path, start + np.arange(1800) * 1000)
+    plan = plan_resume(rec)
+    assert plan["segment"] == 1 and plan["covered_h"] == pytest.approx(0.5) and plan["remaining_h"] == pytest.approx(0.5)
+    assert plan["previous_status"] == "recording"
+    original = {p.name: p.read_bytes() for p in (rec / "ticker_samples").glob("*.parquet")}
+    writer = PartWriter(rec / "ticker_samples", 900, prefix="part-s01", allow_existing=True)
+    for ms in start + 3600_000 + np.arange(900) * 1000:
+        writer.append({"second_utc_ms": int(ms), "symbol": "BTCUSDT", "bid": 100.0, "ask": 100.1})
+    write_checkpoint(rec, [writer], {"segment": 1})   # hourly checkpoint publishes buffered rows
+    assert not writer.rows and (rec / "checkpoint.json").exists()
+    assert {p.name: p.read_bytes() for p in (rec / "ticker_samples").glob("*.parquet") if p.name in original} == original
+    assert any(p.name.startswith("part-s01-") for p in (rec / "ticker_samples").glob("*.parquet"))
+    assert plan_resume(rec)["covered_h"] == pytest.approx(0.75)
+
+
+def test_l1_duration_is_covered_time_not_span(tmp_path) -> None:
+    from src.screening_data import l1_metrics
+    start = to_ms("2026-01-01T00:00:00Z")
+    rec = _fake_recording(tmp_path, np.r_[start + np.arange(1800) * 1000, start + 7200_000 + np.arange(1800) * 1000])
+    (rec / "orderbook").mkdir()
+    universe = pd.DataFrame({"symbol": ["BTCUSDT"], "tick_size": [0.1]})
+    _, _, info = l1_metrics(rec, universe, SECTION)
+    assert info["ticker_duration_h"] == pytest.approx(1.0) and info["ticker_span_h"] > 2
+    assert len(info["ticker_gaps"]) == 1

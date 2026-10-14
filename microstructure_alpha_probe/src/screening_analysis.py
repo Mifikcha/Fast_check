@@ -676,7 +676,10 @@ def render_screening_report(analysis: Path) -> Path:
     lines += [
         f"Период свечей: {manifest['analysis_start_utc']} — {manifest['analysis_end_utc']} (конец исключительно), "
         f"половины разделены в {manifest['halves_split_utc']}. Символов: {len(manifest['symbols'])}, прошли качество свечей: {passed}. "
-        f"L1: {duration:.1f} ч ({l1.get('ticker_first_utc', 'n/a')} — {l1.get('ticker_last_utc', 'n/a')}), "
+        f"L1: {duration:.1f} ч фактического покрытия в {l1.get('segments', 1)} сегм. "
+        f"({l1.get('ticker_first_utc', 'n/a')} — {l1.get('ticker_last_utc', 'n/a')}"
+        + "".join(f"; разрыв {g['from_utc'][:16]} — {g['to_utc'][:16]} ({g['duration_h']:.1f} ч)" for g in l1.get('ticker_gaps') or [])
+        + "), "
         f"снимков стакана: {l1.get('orderbook_snapshots', 0)}. Код `{(manifest.get('git_commit') or 'n/a')[:10]}`, "
         f"хэш параметров `{manifest['section_sha256'][:16]}…`.", "",
         "## Что измерялось", "",
