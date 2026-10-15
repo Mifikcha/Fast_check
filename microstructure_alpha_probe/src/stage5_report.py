@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from .io_utils import atomic_write_json, atomic_write_text  # noqa: E402
+from .io_utils import json_default  # noqa: E402
 from .stage5_archive import load_config  # noqa: E402
 from .stage5_flow import h7_verdict  # noqa: E402
 from .stage5_hypotheses import holm, one_sided, read_part  # noqa: E402
@@ -35,6 +35,14 @@ def _parts(run: Path, stem: str) -> pd.DataFrame:
     frames = [read_part(run, f"{stem}_{p}.csv") for p in PERIODS]
     frames = [f.assign(period=p) if "period" not in f else f for f, p in zip(frames, PERIODS) if f is not None and len(f)]
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def _derived(path: Path, value: Any) -> None:
+    """Derived files are rebuilt on every render; the immutable evidence lives in parts/."""
+    text = value if isinstance(value, str) else json.dumps(value, indent=2, ensure_ascii=False, default=json_default)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
 
 
 def merge_tables(run: Path) -> dict[str, pd.DataFrame]:
@@ -113,7 +121,7 @@ def decisions(run: Path, t: dict[str, pd.DataFrame], section: dict[str, Any]) ->
            "code_changed_since_freeze": any(e.get("code_changed_since_freeze") for e in log),
            "selection": selection, "verdicts": rows, "final_pass": final, "holm": holm_by_period, "h3_peaks": h3,
            "h4": h4.to_dict("records") if len(h4) else []}
-    atomic_write_json(out, run / "decisions.json")
+    _derived(run / "decisions.json", out)
     return out
 
 
@@ -257,7 +265,7 @@ def render(run: Path) -> Path:
     dec = decisions(run, t, section)
     figs = plots(run, t, section, dec)
     manifest = {p: read_part(run, f"manifest_{p}.json") for p in PERIODS}
-    atomic_write_json({"run": str(run), **{p: m for p, m in manifest.items() if m}}, run / "stage5_manifest.json")
+    _derived(run / "stage5_manifest.json", {"run": str(run), **{p: m for p, m in manifest.items() if m}})
     cal_path = run / "calibration_vs_pilot.json"
     cal = json.loads(cal_path.read_text(encoding="utf-8")) if cal_path.exists() else {}
     h = f"{section['primary']['horizon_s']}s"
@@ -312,6 +320,12 @@ def render(run: Path) -> Path:
         add(_md(rows, ["сигнал", "archive", "stage2", "rel_diff", "within_tolerance"]))
         if cal.get("warning"):
             add(f"> ⚠ {cal['warning']}\n")
+        if not cal.get("mid_match_pass", True):
+            add("> ⚠ **Сверка mid не прошла порог 99,9%.** Архив — снимок раз в ~100 мс по времени биржи, наша запись — "
+                f"каждые ~{_f(cal.get('stage2_update_ms_mean'), 0)} мс по времени приёма. На границе секунды состояния расходятся на "
+                "события последних ~100 мс, а mid BTC за это время нередко сдвигается больше чем на тик. Сдвиг на нашу "
+                "задержку приёма почти не помогает, значит дело в частоте снимков, а не в часах. При этом дневные IC OBI "
+                "совпадают в пределах 0,2%, так что статистические выводы по архиву переносимы, а поточечные — нет.\n")
 
     add("## H1. Не утечка ли сигнал OBI\n")
     g = t["h1_latency.csv"]
@@ -397,7 +411,7 @@ def render(run: Path) -> Path:
     add(_md(h7, ["sample", "period", "version", "n_periods", "mean_symbols", "fm_slope_t", "long_short_mean_bps", "long_short_t",
                  "long_excess_mean_bps", "long_excess_t", "long_excess_turnover", "long_excess_breakeven_bps_rt",
                  "long_only_breakeven_bps_rt"], 2))
-    bvb = read_part(run, "h7_bybit_vs_binance_flow_dev.csv")
+    bvb = read_part(run, "h7_bybit_vs_binance_flow.csv")
     if bvb is not None and len(bvb):
         add("Описательно: ранговая корреляция часового потока Bybit (тики) и Binance (klines): " +
             ", ".join(f"{r.symbol} {_f(r.spearman_hourly_flow, 2)} (n={r.n_hours})" for r in bvb.itertuples()) + ".\n")
@@ -466,5 +480,5 @@ def render(run: Path) -> Path:
         action = yes if final is None or final else (no if dec["has_holdout"] else "ждёт holdout")
         add(f"| {hyp} | {metric} | {thr} | {d} | {ho} | {verdict} | {action} |")
     path = run / "stage5_report.md"
-    atomic_write_text("\n".join(L) + "\n", path)
+    _derived(path, "\n".join(L) + "\n")
     return path

@@ -179,11 +179,14 @@ def run_h7(section: dict[str, Any], run: Path, period_name: str) -> pd.DataFrame
     table = pd.DataFrame(rows).assign(sample=period_name, n_symbols=len(hourly))
     write_part(run, f"h7_flow_long_horizon_{period_name}.csv", table)
     write_part(run, f"h7_series_{period_name}.parquet", pd.concat(series, ignore_index=True) if series else pd.DataFrame())
-    if period_name == "dev":
+    if period_name == "holdout":   # Binance klines of 2026 belong to the H7 holdout; order-book days are Jun-Oct 2026
         from .stage5_hypotheses import read_part, included
-        quality = read_part(run, "archive_quality_dev.csv")
-        days = included(quality) if quality is not None else {}
-        write_part(run, "h7_bybit_vs_binance_flow_dev.csv", bybit_vs_binance(section, hourly, days))
+        days: dict[str, list[str]] = {}
+        for p in ("dev", "holdout"):
+            quality = read_part(run, f"archive_quality_{p}.csv")
+            for s, d in (included(quality) if quality is not None else {}).items():
+                days.setdefault(s, []).extend(d)
+        write_part(run, "h7_bybit_vs_binance_flow.csv", bybit_vs_binance(section, hourly, days))
     return table
 
 

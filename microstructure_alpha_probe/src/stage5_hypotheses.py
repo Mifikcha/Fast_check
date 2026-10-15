@@ -65,7 +65,7 @@ def read_part(run: Path, name: str) -> Any:
     if name.endswith(".parquet"):
         return pd.read_parquet(path)
     if name.endswith(".csv"):
-        return pd.read_csv(path)
+        return pd.read_csv(path) if path.stat().st_size > 2 else pd.DataFrame()
     return json.loads(path.read_text(encoding="utf-8"))
 
 
