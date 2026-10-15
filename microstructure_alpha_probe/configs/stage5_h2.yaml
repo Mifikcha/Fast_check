@@ -1,0 +1,33 @@
+# Stage 5 / H2 — preregistered kline test of non-microstructure 1–2 h signals.
+# Frozen before the evaluation period exists; SHA-256 goes to the run manifest.
+stage5_h2:
+  period:
+    start_utc: "2026-10-16T00:00:00Z"   # first day after the Stage 4 L1 recording
+    end_utc:   "2026-10-30T00:00:00Z"   # exclusive, 14 complete UTC days
+    halves_split_utc: "2026-10-23T00:00:00Z"
+  history_min: 1440                     # klines fetched before start for causal look-backs
+  stage4_run: runs/screening/20261015T140624Z   # finalists, frozen RV edges, frozen p* and costs
+  symbols_from: finalists.json          # 6 finalists + BTCUSDT, ETHUSDT
+  horizons_min: [60, 120]
+  regime: high                          # top tercile of causal 60-min RV, Stage 4 edges (frozen)
+  max_phases: 60
+  scenario: taker_taker
+  notional_usd: 10000
+  # Each signal is a fixed rule returning +1 / -1 / 0 (0 = no trade). No parameters are fitted.
+  signals:
+    mom_60:   "sign(r[t-60,t])"
+    mom_240:  "sign(r[t-240,t])"
+    rev_60:   "-sign(r[t-60,t])"
+    rev_240:  "-sign(r[t-240,t])"
+    btc_lead_60: "sign(BTC r[t-60,t]); not applied to BTCUSDT"
+    funding_contrarian: "-sign(last settled funding rate at or before t)"
+    oi_confirmed_mom_60: "sign(r[t-60,t]) if OI(t-5m) > OI(t-65m) else 0"
+  oi_interval: 5min
+  oi_lag_min: 5                         # use OI stamped <= t - 5 min (bucket may close later)
+  success:
+    accuracy_margin_over_p_star: 0.01   # accuracy >= frozen Stage 4 p* + 1 p.p. in BOTH halves
+    min_trades_per_half: 30             # median non-overlapping trades per phase per half
+    fdr_alpha: 0.05                     # Benjamini–Hochberg over all symbol x signal x horizon
+    pvalue: one-sided t-test of daily mean net taker PnL > 0 (days are the units)
+  kill:
+    rule: "no pair passes -> H2 rejected for this period; do not tune and retest on the same data"
