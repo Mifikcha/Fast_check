@@ -1,0 +1,972 @@
+{
+  "has_holdout": true,
+  "holdout_openings": 1,
+  "protocol_violation": false,
+  "code_changed_since_freeze": false,
+  "selection": {
+    "baselines": {
+      "BTCUSDT": "obi_l1",
+      "ENAUSDT": "obi_l1",
+      "ETHUSDT": "obi_l5",
+      "NEARUSDT": "obi_l1",
+      "SKHYNIXUSDT": "obi_l1",
+      "SOXLUSDT": "obi_l1",
+      "UNIUSDT": "obi_l1",
+      "ZECUSDT": "obi_l1"
+    },
+    "best": {
+      "variant": "ofi_l1_w1_orth",
+      "dev_significant": false,
+      "dev_t": -7.79881813572648,
+      "best_ic_variant": "ofi_l1_w5_orth"
+    },
+    "hypers": {
+      "BTCUSDT|both": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "BTCUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 10.0
+      },
+      "BTCUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "ENAUSDT|both": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "ENAUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 10.0
+      },
+      "ENAUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "ETHUSDT|both": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "ETHUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "ETHUSDT|ofi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "NEARUSDT|both": {
+        "gbm": 100.0,
+        "ridge": 10.0
+      },
+      "NEARUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "NEARUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "SKHYNIXUSDT|both": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "SKHYNIXUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "SKHYNIXUSDT|ofi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "SOXLUSDT|both": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "SOXLUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "SOXLUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "UNIUSDT|both": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "UNIUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "UNIUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "ZECUSDT|both": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "ZECUSDT|obi": {
+        "gbm": 100.0,
+        "ridge": 100.0
+      },
+      "ZECUSDT|ofi": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "LOSO|BTCUSDT": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "LOSO|ENAUSDT": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "LOSO|ETHUSDT": {
+        "gbm": 300.0,
+        "ridge": 0.1
+      },
+      "LOSO|NEARUSDT": {
+        "gbm": 300.0,
+        "ridge": 0.1
+      },
+      "LOSO|SKHYNIXUSDT": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "LOSO|SOXLUSDT": {
+        "gbm": 300.0,
+        "ridge": 100.0
+      },
+      "LOSO|UNIUSDT": {
+        "gbm": 300.0,
+        "ridge": 0.1
+      },
+      "LOSO|ZECUSDT": {
+        "gbm": 300.0,
+        "ridge": 0.1
+      }
+    }
+  },
+  "verdicts": {
+    "h1": {
+      "dev": {
+        "pass": true,
+        "cells": [
+          {
+            "symbol": "BTCUSDT",
+            "feature": "obi_l1",
+            "mean_ic": 0.1819700790563879,
+            "ratio": 0.8533811122161269,
+            "share_pos": 1.0,
+            "t": 9.512552290521533,
+            "pass": true
+          },
+          {
+            "symbol": "BTCUSDT",
+            "feature": "obi_l5",
+            "mean_ic": 0.17809087024834017,
+            "ratio": 0.8526600672503062,
+            "share_pos": 1.0,
+            "t": 9.72004998533798,
+            "pass": true
+          }
+        ],
+        "p_one_sided": 9.302047258830732e-22
+      },
+      "holdout": {
+        "pass": true,
+        "cells": [
+          {
+            "symbol": "BTCUSDT",
+            "feature": "obi_l1",
+            "mean_ic": 0.2138849858573738,
+            "ratio": 0.8792592825622648,
+            "share_pos": 1.0,
+            "t": 21.00637422425482,
+            "pass": true
+          },
+          {
+            "symbol": "BTCUSDT",
+            "feature": "obi_l5",
+            "mean_ic": 0.21121946259257285,
+            "ratio": 0.8787756977216216,
+            "share_pos": 1.0,
+            "t": 21.224790786440263,
+            "pass": true
+          }
+        ],
+        "p_one_sided": 2.8675044716935325e-98
+      }
+    },
+    "h5": {
+      "dev": {
+        "pass": true,
+        "ratio_loso_vs_own": 0.9539033971707067,
+        "loso_share_pos": 1.0,
+        "p_one_sided": 1.642387644195209e-30,
+        "per_symbol": [
+          {
+            "symbol": "BTCUSDT",
+            "loso": 0.19907455960286893,
+            "own": 0.2017022733824829
+          },
+          {
+            "symbol": "ENAUSDT",
+            "loso": 0.14180783791066048,
+            "own": 0.14771577512978298
+          },
+          {
+            "symbol": "ETHUSDT",
+            "loso": 0.13894236638302887,
+            "own": 0.14263474818021737
+          },
+          {
+            "symbol": "NEARUSDT",
+            "loso": 0.16239809584043455,
+            "own": 0.1737593615513396
+          },
+          {
+            "symbol": "SKHYNIXUSDT",
+            "loso": 0.04789240370850846,
+            "own": 0.05423926610927419
+          },
+          {
+            "symbol": "SOXLUSDT",
+            "loso": 0.06305281149596888,
+            "own": 0.06531487454937873
+          },
+          {
+            "symbol": "UNIUSDT",
+            "loso": 0.17632988151854997,
+            "own": 0.18242231866207329
+          },
+          {
+            "symbol": "ZECUSDT",
+            "loso": 0.15364046704377074,
+            "own": 0.1616536759214293
+          }
+        ]
+      },
+      "holdout": {
+        "pass": true,
+        "ratio_loso_vs_own": 1.051581641522812,
+        "loso_share_pos": 1.0,
+        "p_one_sided": 1.858049960880118e-74,
+        "per_symbol": [
+          {
+            "symbol": "BTCUSDT",
+            "loso": 0.21758624705369597,
+            "own": 0.21614187922525246
+          },
+          {
+            "symbol": "ENAUSDT",
+            "loso": 0.11216023465043619,
+            "own": 0.11304881353462147
+          },
+          {
+            "symbol": "ETHUSDT",
+            "loso": 0.15657337275892677,
+            "own": 0.15591777424978404
+          },
+          {
+            "symbol": "NEARUSDT",
+            "loso": 0.14458479362979443,
+            "own": 0.10287602766238962
+          },
+          {
+            "symbol": "SKHYNIXUSDT",
+            "loso": 0.049850305162607814,
+            "own": 0.04907343869186369
+          },
+          {
+            "symbol": "SOXLUSDT",
+            "loso": 0.07053004246768677,
+            "own": 0.06959116528281155
+          },
+          {
+            "symbol": "UNIUSDT",
+            "loso": 0.09474906655987321,
+            "own": 0.09354433308122205
+          },
+          {
+            "symbol": "ZECUSDT",
+            "loso": 0.07857517621255584,
+            "own": 0.0790623502165133
+          }
+        ]
+      }
+    },
+    "h6": {
+      "dev": {
+        "pass": false,
+        "net_maker_maker_bps": -6.003190098326071,
+        "net_maker_taker_bps": -9.844217116970091,
+        "fill_rate": 0.7864406474171803,
+        "daily_t": -130.81523967579662,
+        "p_one_sided": 1.0
+      },
+      "holdout": {
+        "pass": false,
+        "net_maker_maker_bps": -5.864690853955549,
+        "net_maker_taker_bps": -9.622689810431964,
+        "fill_rate": 0.8122051833592585,
+        "daily_t": -232.85294255437876,
+        "p_one_sided": 1.0
+      }
+    },
+    "h8": {
+      "dev": {
+        "peak_lag_ms": 50,
+        "peak_hy_corr": 0.26273547409702913,
+        "llr_binance_leads": 1.0346872595597518,
+        "lag_resolvable": true,
+        "partial_ic_mean": 0.034216407994155935,
+        "partial_ic_t": 6.807033417750784,
+        "pass": true,
+        "p_one_sided": 4.981589753232203e-12
+      },
+      "holdout": {
+        "peak_lag_ms": 50,
+        "peak_hy_corr": 0.32321559695085766,
+        "llr_binance_leads": 1.3581626313507698,
+        "lag_resolvable": true,
+        "partial_ic_mean": 0.040659187962138174,
+        "partial_ic_t": 11.351994002865306,
+        "pass": true,
+        "p_one_sided": 3.6245208776301715e-30
+      }
+    },
+    "h2": {
+      "dev": {
+        "diff_mean": -0.070105436261305,
+        "diff_t": -7.79881813572648,
+        "diff_p_holm": 6.24896443418533e-15,
+        "share_pos": 0.0,
+        "p_one_sided": 0.9999999999999969
+      },
+      "holdout": {
+        "diff_mean": -0.0628084384487339,
+        "diff_t": -13.356639534756685,
+        "diff_p_holm": 1.1918064559933676e-39,
+        "share_pos": 0.0,
+        "p_one_sided": 1.0
+      },
+      "best_variant": "ofi_l1_w1_orth",
+      "dev_significant": false
+    },
+    "h7": {
+      "dev": {
+        "pass": false,
+        "breakeven_bps_rt": 1.109849876692044,
+        "required_bps_rt": 22.0,
+        "long_excess_mean_bps": 0.8458493390857439,
+        "t": 0.1767211956665077,
+        "raw_long_only_breakeven_bps_rt": 2.967725075935212,
+        "p_one_sided": 0.42986369558855897
+      },
+      "holdout": {
+        "pass": false,
+        "breakeven_bps_rt": 15.217964006692537,
+        "required_bps_rt": 22.0,
+        "long_excess_mean_bps": 11.643540294106655,
+        "t": 1.8040555720588685,
+        "raw_long_only_breakeven_bps_rt": 31.423523164958848,
+        "p_one_sided": 0.03561129778232409
+      }
+    }
+  },
+  "final_pass": {
+    "h1": true,
+    "h2": false,
+    "h5": true,
+    "h6": false,
+    "h7": false,
+    "h8": true
+  },
+  "holm": {
+    "dev": {
+      "raw": {
+        "h1": 9.302047258830732e-22,
+        "h2": 0.9999999999999969,
+        "h5": 1.642387644195209e-30,
+        "h6": 1.0,
+        "h7": 0.42986369558855897,
+        "h8": 4.981589753232203e-12
+      },
+      "holm": {
+        "h1": 4.651023629415366e-21,
+        "h2": 1.0,
+        "h5": 9.854325865171254e-30,
+        "h6": 1.0,
+        "h7": 1.0,
+        "h8": 1.992635901292881e-11
+      }
+    },
+    "holdout": {
+      "raw": {
+        "h1": 2.8675044716935325e-98,
+        "h2": 1.0,
+        "h5": 1.858049960880118e-74,
+        "h6": 1.0,
+        "h7": 0.03561129778232409,
+        "h8": 3.6245208776301715e-30
+      },
+      "holm": {
+        "h1": 1.7205026830161196e-97,
+        "h2": 1.0,
+        "h5": 9.29024980440059e-74,
+        "h6": 1.0,
+        "h7": 0.10683389334697227,
+        "h8": 1.4498083510520686e-29
+      }
+    }
+  },
+  "h3_peaks": {
+    "dev": [
+      {
+        "symbol": "BTCUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 3.078000068664551
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 3.078000068664551
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.7090001106262207
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.7090001106262207
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.5010000467300415
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.5010000467300415
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.858999967575073
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.858999967575073
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.4589999914169311
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.4589999914169311
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.4939999878406524
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "2ev",
+        "median_seconds_for_events": 1.093999981880188
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 5.777999877929688
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 5.777999877929688
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.8600000143051147
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.8600000143051147
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      }
+    ],
+    "holdout": [
+      {
+        "symbol": "BTCUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.680000066757202
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 2.680000066757202
+      },
+      {
+        "symbol": "BTCUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.0570000410079956
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.0570000410079956
+      },
+      {
+        "symbol": "ENAUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.781000018119812
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.781000018119812
+      },
+      {
+        "symbol": "ETHUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 3.2230000495910645
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 3.2230000495910645
+      },
+      {
+        "symbol": "NEARUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.4250000119209289
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.4250000119209289
+      },
+      {
+        "symbol": "SKHYNIXUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.7940000295639038
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "5s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.7940000295639038
+      },
+      {
+        "symbol": "SOXLUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.4780000448226929
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 1.4780000448226929
+      },
+      {
+        "symbol": "UNIUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "baseline_obi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.8579999804496765
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "baseline_obi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "best_ofi",
+        "kind": "events",
+        "peak_horizon": "1ev",
+        "median_seconds_for_events": 0.8579999804496765
+      },
+      {
+        "symbol": "ZECUSDT",
+        "role": "best_ofi",
+        "kind": "seconds",
+        "peak_horizon": "1s",
+        "median_seconds_for_events": NaN
+      }
+    ]
+  },
+  "h4": [
+    {
+      "driver": "updates_per_mid_change",
+      "rho_by_symbol": 0.5476190476190477,
+      "p_by_symbol": 0.1600256425388965,
+      "n_symbols": 8,
+      "rho_by_symbol_day": 0.8431738237684323,
+      "p_by_symbol_day": 5.278297230495578e-85,
+      "n_symbol_days": 310,
+      "rho_within_symbol_mean": 0.8388135098661414,
+      "period": "dev"
+    },
+    {
+      "driver": "spread_ticks_median",
+      "rho_by_symbol": -0.4761904761904762,
+      "p_by_symbol": 0.2329355346500979,
+      "n_symbols": 8,
+      "rho_by_symbol_day": -0.4583605238179679,
+      "p_by_symbol_day": 1.650326331943221e-17,
+      "n_symbol_days": 310,
+      "rho_within_symbol_mean": -0.2548749766477773,
+      "period": "dev"
+    },
+    {
+      "driver": "l1_over_trade_size",
+      "rho_by_symbol": 0.9523809523809524,
+      "p_by_symbol": 0.0002604000243872,
+      "n_symbols": 8,
+      "rho_by_symbol_day": 0.6851057830483281,
+      "p_by_symbol_day": 2.741134495075544e-44,
+      "n_symbol_days": 310,
+      "rho_within_symbol_mean": 0.5200575828865304,
+      "period": "dev"
+    },
+    {
+      "driver": "rv_daily_bps",
+      "rho_by_symbol": -0.6190476190476191,
+      "p_by_symbol": 0.1017330374542647,
+      "n_symbols": 8,
+      "rho_by_symbol_day": -0.7721281380189584,
+      "p_by_symbol_day": 1.3221953903210846e-62,
+      "n_symbol_days": 310,
+      "rho_within_symbol_mean": -0.8333620563883722,
+      "period": "dev"
+    },
+    {
+      "driver": "updates_per_mid_change",
+      "rho_by_symbol": 0.6666666666666669,
+      "p_by_symbol": 0.0709876543209875,
+      "n_symbols": 8,
+      "rho_by_symbol_day": 0.7693659281894575,
+      "p_by_symbol_day": 1.0237917569474609e-24,
+      "n_symbol_days": 120,
+      "rho_within_symbol_mean": 0.813392857142857,
+      "period": "holdout"
+    },
+    {
+      "driver": "spread_ticks_median",
+      "rho_by_symbol": 0.119047619047619,
+      "p_by_symbol": 0.7788857260523796,
+      "n_symbols": 8,
+      "rho_by_symbol_day": 0.2786147978922969,
+      "p_by_symbol_day": 0.0020604239115064,
+      "n_symbol_days": 120,
+      "rho_within_symbol_mean": -0.2857154606211659,
+      "period": "holdout"
+    },
+    {
+      "driver": "l1_over_trade_size",
+      "rho_by_symbol": 0.880952380952381,
+      "p_by_symbol": 0.0038503204637324,
+      "n_symbols": 8,
+      "rho_by_symbol_day": 0.7412875894159315,
+      "p_by_symbol_day": 3.6287047131271643e-22,
+      "n_symbol_days": 120,
+      "rho_within_symbol_mean": 0.2129464285714285,
+      "period": "holdout"
+    },
+    {
+      "driver": "rv_daily_bps",
+      "rho_by_symbol": -0.3571428571428572,
+      "p_by_symbol": 0.3851206435562561,
+      "n_symbols": 8,
+      "rho_by_symbol_day": -0.5292103618306826,
+      "p_by_symbol_day": 5.163516593579873e-10,
+      "n_symbol_days": 120,
+      "rho_within_symbol_mean": -0.8316964285714283,
+      "period": "holdout"
+    }
+  ]
+}
