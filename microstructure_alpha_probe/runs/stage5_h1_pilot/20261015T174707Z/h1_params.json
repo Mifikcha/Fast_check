@@ -1,0 +1,45 @@
+{
+  "stage5_h1_pilot": {
+    "recording": "data/screening/l1/20261013T101754Z",
+    "stage4_run": "runs/screening/20261015T140624Z",
+    "symbols_from": "finalists.json",
+    "entry_grid_s": 60,
+    "horizons_s": [
+      900,
+      1800
+    ],
+    "control_horizon_s": 10,
+    "min_path_coverage": 0.98,
+    "signals": {
+      "l1_imbalance": "(bid1_size - ask1_size) / (bid1_size + ask1_size) at t",
+      "l1_imbalance_60s": "mean of l1_imbalance over (t-60 s, t]",
+      "obi5": "(sum bid size L1-5 - sum ask size L1-5) / total, last 50-level snapshot received <= t (age <= 90 s)"
+    },
+    "metric": "rank IC (Spearman) of signal vs log mid change, per phase; median over phases",
+    "regimes": [
+      "all",
+      "high"
+    ],
+    "kill": {
+      "rule": "rank IC < 0.10 for every finalist, signal and tested horizon (regime all) -> close 'order book + taker'"
+    },
+    "promising": {
+      "rule": "rank IC >= 0.20 for >= 3 of 6 finalists on one signal and horizon (regime all) -> justify full order-book recording"
+    },
+    "between": "otherwise inconclusive: record more L1 before deciding",
+    "pnl_check": "mean net bps of sign(signal) trades after frozen Stage 4 taker_taker cost, reported only"
+  },
+  "config_file_sha256": "9dcdd77086ee7a4e7c9a836054190e070ef747db3f7f40583870ca953c6e6f8d",
+  "section_sha256": "0f2a0facbd1d792eed9e473a179e65b218762b94f561dba31f59d638b815b302",
+  "symbols": [
+    "SOXLUSDT",
+    "ENAUSDT",
+    "NEARUSDT",
+    "ZECUSDT",
+    "UNIUSDT",
+    "SKHYNIXUSDT",
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "locked_utc": "2026-10-15T17:47:07.481507+00:00"
+}
