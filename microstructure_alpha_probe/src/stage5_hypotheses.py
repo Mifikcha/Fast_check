@@ -32,6 +32,10 @@ from .statistics import hac_mean_inference
 
 # --------------------------------------------------------------------------- run folder and parts
 
+def log(message: str) -> None:
+    print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {message}", flush=True)
+
+
 def new_run(smoke: bool) -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run = STAGE5_RUNS / (stamp + ("_smoke" if smoke else ""))
@@ -282,7 +286,8 @@ def hyper_grid(section: dict[str, Any]) -> list[tuple[str, Any]]:
     return [("ridge", a) for a in m["ridge"]["alphas"]] + [("gbm", n) for n in m["gbm"]["n_estimators"]]
 
 
-def fit_predict(section: dict[str, Any], kind: str, hyper: Any, X: np.ndarray, z: np.ndarray, tests: list[np.ndarray]) -> tuple[list[np.ndarray], np.ndarray]:
+def fit_predict(section: dict[str, Any], kind: str, hyper: Any, X: np.ndarray, z: np.ndarray, tests: list[np.ndarray],
+                threads: int = 2) -> tuple[list[np.ndarray], np.ndarray]:
     m = section["models"]
     if kind == "ridge":
         from sklearn.linear_model import HuberRegressor
@@ -295,7 +300,7 @@ def fit_predict(section: dict[str, Any], kind: str, hyper: Any, X: np.ndarray, z
     g = m["gbm"]
     model = lgb.LGBMRegressor(objective="huber", alpha=m["huber_epsilon"], max_depth=g["max_depth"], num_leaves=2 ** g["max_depth"],
                               n_estimators=int(hyper), learning_rate=g["learning_rate"], random_state=m["seed"],
-                              n_jobs=2, verbose=-1, importance_type="gain").fit(X, z)
+                              n_jobs=threads, verbose=-1, importance_type="gain").fit(X, z)
     importance = model.feature_importances_.astype(float)
     return [model.predict(T) for T in tests], importance / max(importance.sum(), 1e-12)
 
@@ -314,7 +319,7 @@ def _frames(section: dict[str, Any], symbol: str, days: list[str]) -> pd.DataFra
 
 
 def run_fold_models(section: dict[str, Any], train: pd.DataFrame, val: pd.DataFrame, test: pd.DataFrame,
-                    set_name: str, frozen: dict[str, Any] | None) -> tuple[list[dict], list[dict]]:
+                    set_name: str, frozen: dict[str, Any] | None, threads: int = 2) -> tuple[list[dict], list[dict]]:
     """Fit every (kind, hyper) on train, pick by mean daily val IC (or use frozen), score test days."""
     cols = model_sets(section)[set_name]
     Xtr, ztr = train[cols].to_numpy(float), train["z"].to_numpy(float)
@@ -325,7 +330,7 @@ def run_fold_models(section: dict[str, Any], train: pd.DataFrame, val: pd.DataFr
             grid = [(kind, frozen[kind])]
         best = None
         for _, hyper in grid:
-            preds, imp = fit_predict(section, kind, hyper, Xtr, ztr, [val[cols].to_numpy(float), test[cols].to_numpy(float)])
+            preds, imp = fit_predict(section, kind, hyper, Xtr, ztr, [val[cols].to_numpy(float), test[cols].to_numpy(float)], threads)
             score = np.nanmean([r["ic"] for r in day_metrics(val, preds[0])]) if len(val) else 0.0
             if best is None or (np.isfinite(score) and score > best[0]):
                 best = (score if np.isfinite(score) else -np.inf, hyper, preds[1], imp)
@@ -390,7 +395,7 @@ def loso_models(section: dict[str, Any], sym_days: dict[str, list[str]], period_
             te = own[own["block"] == fold["test"]]
             if tr.empty or te.empty:
                 continue
-            r, _ = run_fold_models(section, tr, va, te, "both", (frozen or {}).get(f"LOSO|{symbol}"))
+            r, _ = run_fold_models(section, tr, va, te, "both", (frozen or {}).get(f"LOSO|{symbol}"), threads=8)
             rows += [{"symbol": symbol, "fold": fold["test"], **x} for x in r]
     return pd.DataFrame(rows)
 
@@ -830,7 +835,9 @@ def _analyse(section: dict[str, Any], run: Path, period: str, sym_days: dict[str
              workers: int, smoke: bool, selection: dict[str, Any] | None) -> dict[str, Any]:
     alpha = section["evaluation"]["alpha"]
     start = section["periods"]["dev"]["start"]
+    log(f"{period}: grids")
     build_grids(section, sym_days, prior, workers)
+    log(f"{period}: daily IC")
     ic, day_stats = ic_table(section, sym_days, workers)
     write_part(run, f"ic_daily_{period}.parquet", ic)
     write_part(run, f"day_stats_{period}.csv", day_stats)
@@ -847,7 +854,9 @@ def _analyse(section: dict[str, Any], run: Path, period: str, sym_days: dict[str
     smoke_days = sorted({d for days in sym_days.values() for d in days}) if smoke else None
     every = {s: sorted(set(prior.get(s, [])) | set(d)) for s, d in sym_days.items()}
     frozen = selection.get("hypers")
+    log(f"{period}: own models")
     own, imps = own_models(section, every, sym_days, start, smoke_days, frozen, workers)
+    log(f"{period}: LOSO models")
     loso = loso_models(section, every, sym_days, start, smoke_days, frozen)
     write_part(run, f"models_daily_{period}.csv", pd.concat([own.assign(scheme="own"), loso.assign(scheme="loso")], ignore_index=True))
     write_part(run, f"models_importance_{period}.csv", imps)
@@ -861,6 +870,7 @@ def _analyse(section: dict[str, Any], run: Path, period: str, sym_days: dict[str
     write_part(run, f"h4_predictability_drivers_{period}.csv", h4)
     write_part(run, f"h4_by_symbol_{period}.csv", h4s)
     write_part(run, f"h5_time_{period}.csv", h5_time(ic, [section["primary"]["h4_feature"], best], section, start, period))
+    log(f"{period}: H6 maker simulation")
     orders = h6_orders(section, sym_days, prior, workers)
     write_part(run, f"h6_orders_{period}.parquet", orders)
     h6 = h6_table(orders, section, period)
@@ -869,6 +879,7 @@ def _analyse(section: dict[str, Any], run: Path, period: str, sym_days: dict[str
                 "h6": h6_verdict(h6, orders, section)}
     if not smoke:
         h8_days = sym_days.get(section["h8"]["symbol"], [])
+        log(f"{period}: H8")
         curve, partial = h8_tables(section, h8_days, best, period)
         write_part(run, f"h8_lead_lag_{period}.csv", curve)
         write_part(run, f"h8_partial_ic_{period}.csv", partial)
