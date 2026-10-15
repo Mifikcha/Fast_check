@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 from .config import PROJECT_ROOT
-from .io_utils import sha256_file
 
 
 STAGE5_RUNS = PROJECT_ROOT / "runs" / "stage5"
@@ -28,7 +27,7 @@ def code_sha256(root: Path = PROJECT_ROOT, files: tuple[str, ...] = CODE_FILES) 
     for name in files:
         path = root / name
         digest.update(name.encode())
-        digest.update(sha256_file(path).encode() if path.exists() else b"absent")
+        digest.update(path.read_bytes().replace(b"\r\n", b"\n") if path.exists() else b"absent")   # CRLF-safe
     return digest.hexdigest()
 
 

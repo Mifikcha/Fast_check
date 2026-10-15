@@ -34,7 +34,7 @@ def test_open_holdout_requires_unchanged_frozen_config(tmp_path):
 def test_stage1_4_files_unchanged():
     recorded = json.loads((PROJECT / "tests" / "data" / "stage1_4_hashes.json").read_text(encoding="utf-8"))["files"]
     changed = [name for name, digest in recorded.items()
-               if hashlib.sha256((PROJECT / name).read_bytes()).hexdigest() != digest]
+               if hashlib.sha256((PROJECT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest]
     assert not changed, changed
 
 
