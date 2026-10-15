@@ -26,7 +26,7 @@ stage5_h2:
   oi_lag_min: 5                         # use OI stamped <= t - 5 min (bucket may close later)
   success:
     accuracy_margin_over_p_star: 0.01   # accuracy >= frozen Stage 4 p* + 1 p.p. in BOTH halves
-    min_trades_per_half: 30             # median non-overlapping trades per phase per half
+    min_trades_per_half: 20             # median non-overlapping trades per phase per half; amended from 30 on 2026-10-15 (before the period): 14 days give only ~28 high-vol 120-min windows per half
     fdr_alpha: 0.05                     # Benjamini–Hochberg over all symbol x signal x horizon
     pvalue: one-sided t-test of daily mean net taker PnL > 0 (days are the units)
   kill:
