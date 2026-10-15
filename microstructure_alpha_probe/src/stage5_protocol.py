@@ -59,7 +59,7 @@ def open_holdout(run: Path, hashes: dict[str, str], *, freeze_log: Path = FREEZE
     if not frozen:
         raise HoldoutLocked("config was never frozen: run freeze-config first")
     last = frozen[-1]
-    if last["config_file_sha256"] != hashes["config_file_sha256"]:
+    if last["section_sha256"] != hashes["section_sha256"]:      # parsed content: immune to CRLF/LF rewrites
         raise HoldoutLocked("config changed after the last freeze-config; holdout stays closed")
     code = code or code_sha256()
     previous = read_log(global_log)

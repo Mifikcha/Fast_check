@@ -21,7 +21,7 @@ def test_open_holdout_requires_unchanged_frozen_config(tmp_path):
         protocol.open_holdout(run, hashes, freeze_log=freeze_log, global_log=global_log, code="c")
     protocol.freeze(hashes, log=freeze_log, code="c")
     with pytest.raises(protocol.HoldoutLocked):
-        protocol.open_holdout(run, {**hashes, "config_file_sha256": "bbb"}, freeze_log=freeze_log, global_log=global_log, code="c")
+        protocol.open_holdout(run, {**hashes, "section_sha256": "s2"}, freeze_log=freeze_log, global_log=global_log, code="c")
     assert not global_log.exists()
     first = protocol.open_holdout(run, hashes, freeze_log=freeze_log, global_log=global_log, code="c")
     assert first["opening_number"] == 1 and not first["protocol_violation"] and not first["code_changed_since_freeze"]
