@@ -1,0 +1,287 @@
+{
+  "mode": "full",
+  "started_utc": "2026-10-15T14:06:24.804410+00:00",
+  "finished_utc": "2026-10-15T14:12:48.758340+00:00",
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\configs\\stage4_screening.yaml",
+  "config_file_sha256": "e5fdea4640aaa6a4b23b45c68211c98e143241ae22a7582f704cc7645259efb4",
+  "section_sha256": "aa638c350f690a66ee98671b06c0784f603689a4c8fe14957b85434e8a445733",
+  "params_lock_sha256": "61440b727478ffdc76752c9192c01aa11211e68981163ea478ff85b20a8f957b",
+  "stage4_screening": {
+    "exchange": "bybit",
+    "category": "linear",
+    "universe": {
+      "quote_coin": "USDT",
+      "contract_type": "LinearPerpetual",
+      "status": "Trading",
+      "rank_by": "turnover24h",
+      "top_n": 80,
+      "min_listing_days": 120,
+      "always_include": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "DOGEUSDT"
+      ]
+    },
+    "period": {
+      "start_utc": "2026-07-14T00:00:00Z",
+      "end_utc": "2026-10-12T00:00:00Z",
+      "halves_split_utc": "2026-08-28T00:00:00Z"
+    },
+    "klines": {
+      "interval_min": 1,
+      "window_minutes": 1000
+    },
+    "horizons_min": [
+      5,
+      15,
+      30,
+      60,
+      120,
+      240
+    ],
+    "move_quantiles": [
+      0.5,
+      0.75,
+      0.9,
+      0.99
+    ],
+    "max_phases": 60,
+    "fees_bps_per_side": {
+      "taker": 5.5,
+      "maker": 2.0
+    },
+    "cost_scenarios": {
+      "taker_taker": 11.0,
+      "maker_taker": 7.5,
+      "maker_maker": 4.0
+    },
+    "taker_sides": {
+      "taker_taker": 2,
+      "maker_taker": 1,
+      "maker_maker": 0
+    },
+    "spread_fraction_per_taker_side": 0.5,
+    "notional_usd": [
+      1000,
+      10000,
+      50000
+    ],
+    "base_notional_usd": 10000,
+    "volatility_regime": {
+      "lookback_min": 60,
+      "quantiles": [
+        0.333,
+        0.667
+      ]
+    },
+    "l1_depth_sampling": {
+      "duration_hours": 48,
+      "orderbook_snapshot_every_s": 60,
+      "orderbook_limit": 50,
+      "insufficient_depth_max_share": 0.05,
+      "ws_url": "wss://stream.bybit.com/v5/public/linear",
+      "ws_subscribe_batch": 10,
+      "sample_interval_s": 1,
+      "max_quote_age_s": 5,
+      "part_seconds": 900,
+      "heartbeat_s": 20,
+      "stale_s": 30
+    },
+    "quality": {
+      "max_missing_minutes_pct": 1.0,
+      "max_zero_volume_minutes_pct": 5.0,
+      "min_nonoverlap_points": 100
+    },
+    "finalists": {
+      "count": 6,
+      "benchmarks": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "rank_metric": "p_star_high_vol_taker_taker_at_base_notional",
+      "rank_horizons_min": [
+        30,
+        60,
+        120
+      ],
+      "require_both_halves": true,
+      "max_rank_shift_between_halves": 15,
+      "max_median_spread_bps": 3.0,
+      "max_impact_bps_at_base_notional": 3.0,
+      "p_star_threshold": 0.6
+    },
+    "api": {
+      "rest_base": "https://api.bybit.com",
+      "max_requests_per_s": 3.5,
+      "timeout_s": 20,
+      "max_retries": 8,
+      "backoff_initial_s": 1.0,
+      "backoff_max_s": 60.0
+    },
+    "calibration": {
+      "symbol": "BTCUSDT",
+      "start_utc": "2026-10-06T00:00:00Z",
+      "end_utc": "2026-10-13T00:00:00Z",
+      "stage3_run": "runs/long_20261005T104552Z-917948e9/ceiling/20261013T093454Z",
+      "horizons_min": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "tolerance": 0.1
+    }
+  },
+  "universe": "E:\\All\\Acheba\\Hope_2\\Fast_test\\microstructure_alpha_probe\\data\\screening\\universe\\20261013T100150Z\\universe.csv",
+  "universe_sha256": "f80d6867a75ad8adddce7196dcf333a7c2fe4809868a720d5a57984f1448862c",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "NEARUSDT",
+    "ZECUSDT",
+    "XRPUSDT",
+    "SOXLUSDT",
+    "STRKUSDT",
+    "HYPEUSDT",
+    "ENAUSDT",
+    "XAUUSDT",
+    "WUSDT",
+    "DOGEUSDT",
+    "WLDUSDT",
+    "SUIUSDT",
+    "RSRUSDT",
+    "ADAUSDT",
+    "ONDOUSDT",
+    "PUMPFUNUSDT",
+    "NVDAUSDT",
+    "CLUSDT",
+    "SNDKUSDT",
+    "SKHYNIXUSDT",
+    "1000PEPEUSDT",
+    "ZROUSDT",
+    "UNIUSDT",
+    "TIAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "OGNUSDT",
+    "TAOUSDT",
+    "INJUSDT",
+    "MSTRUSDT",
+    "STXUSDT",
+    "MUUSDT",
+    "ARBUSDT",
+    "HBARUSDT",
+    "AAVEUSDT",
+    "BNBUSDT",
+    "LITUSDT",
+    "PYTHUSDT",
+    "FILUSDT",
+    "BTWUSDT",
+    "LTCUSDT",
+    "APTUSDT",
+    "QNTUSDT",
+    "DOTUSDT",
+    "RENDERUSDT",
+    "XAGUSDT",
+    "TRUMPUSDT",
+    "GRASSUSDT",
+    "BZUSDT",
+    "ICPUSDT",
+    "OPUSDT",
+    "XPLUSDT",
+    "SUSDT",
+    "USUSDT",
+    "MAGICUSDT",
+    "XAUTUSDT",
+    "BCHUSDT",
+    "XLMUSDT",
+    "SANDUSDT",
+    "ATOMUSDT",
+    "FARTCOINUSDT",
+    "BATUSDT",
+    "CRVUSDT",
+    "BLURUSDT",
+    "USELESSUSDT",
+    "RLCUSDT",
+    "AEROUSDT",
+    "VVVUSDT",
+    "PENGUUSDT",
+    "XMRUSDT",
+    "MNTUSDT",
+    "ASTERUSDT",
+    "KAIAUSDT",
+    "CRCLUSDT",
+    "SAMSUNGUSDT",
+    "POLUSDT",
+    "DRAMUSDT"
+  ],
+  "analysis_start_utc": "2026-07-14T00:00:00+00:00",
+  "analysis_end_utc": "2026-10-12T00:00:00+00:00",
+  "halves_split_utc": "2026-08-28T00:00:00+00:00",
+  "kline_parts": 10402,
+  "kline_parts_sha256": "40e508fe9eeb7a9ffcae491a2d9dba6a2b1fa5345b7367178197d234dd0aac7c",
+  "l1": {
+    "recording": "data\\screening\\l1\\20261013T101754Z",
+    "ticker_rows": 13782517,
+    "ticker_first_utc": "2026-10-13T10:17:56+00:00",
+    "ticker_last_utc": "2026-10-15T14:06:12+00:00",
+    "ticker_duration_h": 47.99916666666667,
+    "ticker_span_h": 51.80444444444444,
+    "ticker_gaps": [
+      {
+        "from_utc": "2026-10-14T02:18:30+00:00",
+        "to_utc": "2026-10-14T05:52:14+00:00",
+        "duration_h": 3.562222222222222
+      },
+      {
+        "from_utc": "2026-10-14T11:07:16+00:00",
+        "to_utc": "2026-10-14T11:21:46+00:00",
+        "duration_h": 0.24166666666666667
+      }
+    ],
+    "segments": 2,
+    "orderbook_snapshots": 230338,
+    "orderbook_first_utc": "2026-10-13T10:17:54.660000+00:00",
+    "orderbook_last_utc": "2026-10-15T14:06:09.608000+00:00",
+    "status": {
+      "status": "complete",
+      "segment": 2,
+      "started_utc": "2026-10-14T11:21:43.993135+00:00",
+      "elapsed_h": 26.743940768888887,
+      "covered_before_segment_h": 21.25888888888889,
+      "approx_covered_h": 48.00282965777778,
+      "segment_target_h": 26.74111111111111,
+      "ticker_rows_published": 7618915,
+      "orderbook_rows_published": 127235,
+      "symbols_with_quote": 80,
+      "connections": 2,
+      "reconnects": 1,
+      "messages": 33294437,
+      "snapshots": 128296,
+      "snapshot_errors": 0,
+      "ended_utc": "2026-10-15T14:06:22.179923+00:00"
+    },
+    "planned_hours": 48.0
+  },
+  "git_commit": "63f97760e8bbbfadc5ef4db5d1d7c31481acbbde",
+  "code_sha256": {
+    "screening_analysis.py": "b5b3c198d10ab41d7b9f0487b787bfd489b4c4144c123f26f43193b0f05156cd",
+    "screening_data.py": "7672655a39095ef172508fc28c4c528665a4450325f8cbe69ac2d2bea0e1d1c6",
+    "move_ceiling.py": "b533d8afe7446edc848ea23088d19bf61c43f96b3cf92b6c179c4a3b63fec23f"
+  },
+  "environment": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\All\\Acheba\\Hope_2\\Fast_test\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "matplotlib": "3.11.1",
+      "websockets": "15.0.1"
+    }
+  }
+}
