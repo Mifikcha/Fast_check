@@ -23,7 +23,7 @@ from src.long_collection import collect_long, experiment_status, resolve_experim
 from src.long_pipeline import run_daily  # noqa: E402
 from src.long_report import analyze_long, render_long_report  # noqa: E402
 from src.move_ceiling import render_ceiling_report, run_ceiling  # noqa: E402
-from src import screening_analysis, screening_data  # noqa: E402
+from src import h2_test, screening_analysis, screening_data  # noqa: E402
 import yaml
 
 
@@ -176,6 +176,9 @@ def main() -> None:
     analyze_screen.add_argument("--l1", type=Path, help="L1 recording directory (default: latest full one)")
     analyze_screen.add_argument("--symbols", nargs="+", help="subset (smoke)")
     analyze_screen.add_argument("--days", type=_positive_float, help="only the last N days (smoke)")
+    h2 = commands.add_parser("h2-test", help="Stage 5 H2: preregistered 1–2 h kline signals on the new period")
+    h2.add_argument("--h2-config", type=Path, default=PROJECT / "configs" / "stage5_h2.yaml")
+    h2.add_argument("--smoke-period", nargs=3, metavar=("START", "END", "SPLIT"), help="pipeline check on old data (SMOKE)")
     report_screen = commands.add_parser("report-screen", help="Stage 4: rebuild plots/report from saved tables")
     report_screen.add_argument("--analysis", type=Path)
     everything = commands.add_parser("all", help="collect, build, and analyze")
@@ -184,6 +187,11 @@ def main() -> None:
     args = parser.parse_args()
     config = load_config(args.config)
 
+    if args.command == "h2-test":
+        smoke = tuple(args.smoke_period) if args.smoke_period else None
+        print(h2_test.run_h2(config_path=args.h2_config, smoke_period=smoke,
+                             progress=lambda m: print(f"[{datetime.now():%H:%M:%S}] H2 {m}", flush=True)) / "h2_report.md")
+        return
     if args.command == "screen-analyze":
         path = screening_analysis.run_screening(config_path=args.screening_config, universe_path=args.universe,
                                                 recording=args.l1, symbols=args.symbols, last_days=args.days,
