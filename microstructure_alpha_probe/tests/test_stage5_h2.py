@@ -53,3 +53,27 @@ def test_refuses_to_run_before_the_period_is_complete(tmp_path) -> None:
         run_h2(root=tmp_path, runs_root=tmp_path / "runs", fetch=False,
                now=datetime(2026, 10, 29, 12, tzinfo=timezone.utc))
     assert not (tmp_path / "runs").exists()
+
+
+def test_h1_signals_are_causal_and_targets_need_clean_paths() -> None:
+    import json as _json
+    from src.h1_pilot import evaluate, symbol_frame
+    n = 40_000
+    rng = np.random.default_rng(1)
+    mid = 100 * np.exp(np.cumsum(rng.normal(0, 1e-4, n)))
+    ticks = pd.DataFrame({"second_utc_ms": np.arange(n) * 1000, "bid": mid - 0.01, "ask": mid + 0.01,
+                          "bid_size": rng.uniform(1, 3, n), "ask_size": rng.uniform(1, 3, n)})
+    book = _json.dumps({"result": {"b": [["99", "3"]] * 5, "a": [["101", "1"]] * 5}})
+    grid = symbol_frame(ticks, pd.DataFrame({"received_utc_ms": [500_500], "raw": [book]}), 0, n - 1)
+    assert np.isnan(grid.loc[500, "obi5"]) and grid.loc[501, "obi5"] == pytest.approx(0.5)   # received at 500.5 s
+    assert np.isnan(grid.loc[591, "obi5"])                                                    # older than 90 s
+    changed = symbol_frame(ticks.assign(bid_size=np.where(np.arange(n) > 20_000, 9.0, ticks["bid_size"])),
+                           pd.DataFrame(columns=["received_utc_ms", "raw"]), 0, n - 1)
+    pd.testing.assert_series_equal(grid["l1_imbalance_60s"].iloc[:20_001], changed["l1_imbalance_60s"].iloc[:20_001])
+    count = lambda g: sum(r["n_median"] for r in evaluate(g, 900, entry_grid_s=60, coverage=0.98,
+                                                          high=pd.Series(dtype=bool), cost_bps=0.0)
+                          if r["regime"] == "all" and r["signal"] == "l1_imbalance")
+    full = count(grid)
+    gap = grid.copy()
+    gap.iloc[10_000:10_600, gap.columns.get_loc("mid")] = np.nan   # 10 min hole removes every path through it
+    assert count(gap) < full

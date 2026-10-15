@@ -23,7 +23,7 @@ from src.long_collection import collect_long, experiment_status, resolve_experim
 from src.long_pipeline import run_daily  # noqa: E402
 from src.long_report import analyze_long, render_long_report  # noqa: E402
 from src.move_ceiling import render_ceiling_report, run_ceiling  # noqa: E402
-from src import h2_test, screening_analysis, screening_data  # noqa: E402
+from src import h1_pilot, h2_test, screening_analysis, screening_data  # noqa: E402
 import yaml
 
 
@@ -179,6 +179,7 @@ def main() -> None:
     h2 = commands.add_parser("h2-test", help="Stage 5 H2: preregistered 1–2 h kline signals on the new period")
     h2.add_argument("--h2-config", type=Path, default=PROJECT / "configs" / "stage5_h2.yaml")
     h2.add_argument("--smoke-period", nargs=3, metavar=("START", "END", "SPLIT"), help="pipeline check on old data (SMOKE)")
+    commands.add_parser("h1-pilot", help="Stage 5 H1 pilot: order-book kill-test on the 48 h L1 recording")
     report_screen = commands.add_parser("report-screen", help="Stage 4: rebuild plots/report from saved tables")
     report_screen.add_argument("--analysis", type=Path)
     everything = commands.add_parser("all", help="collect, build, and analyze")
@@ -187,6 +188,9 @@ def main() -> None:
     args = parser.parse_args()
     config = load_config(args.config)
 
+    if args.command == "h1-pilot":
+        print(h1_pilot.run_h1_pilot() / "h1_report.md")
+        return
     if args.command == "h2-test":
         smoke = tuple(args.smoke_period) if args.smoke_period else None
         print(h2_test.run_h2(config_path=args.h2_config, smoke_period=smoke,
