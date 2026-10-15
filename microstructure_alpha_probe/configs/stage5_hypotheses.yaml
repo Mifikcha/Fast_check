@@ -1,0 +1,92 @@
+# Stage 5 — literature hypotheses H0–H8 on the public Bybit archive.
+# Frozen before any metric is computed; every change after that is a protocol event
+# (see docs/stage5_literature_hypotheses_plan.md, section "Изменения конфига").
+stage5:
+  symbols:
+    core: [BTCUSDT, ETHUSDT]
+    from_stage4_finalists: true
+    stage4_run: runs/screening/20261015T140624Z
+    # copy of finalists.json (hashed with this file); max 8 symbols in total
+    finalists: [SOXLUSDT, ENAUSDT, NEARUSDT, ZECUSDT, UNIUSDT, SKHYNIXUSDT]
+  periods:                             # end exclusive, UTC
+    dev:      {start: "2026-06-01", end: "2026-09-01"}
+    holdout:  {start: "2026-09-01", end: "2026-10-05"}
+    pilot_calibration: {start: "2026-10-06", end: "2026-10-13"}
+    forward_from: "2026-10-13"
+  # Disk budget: all 8 symbols x every day = ~108 GB of ob200 ZIPs (808 MB/day measured).
+  # Fixed day sample instead: Tue, Thu, Sat of every week (Mon=0). Calibration: every day, BTCUSDT only.
+  day_sample:
+    weekdays: [1, 3, 5]
+    calibration_symbols: [BTCUSDT]
+  long_horizon_periods:
+    dev:     {start: "2024-07-01", end: "2026-01-01"}
+    holdout: {start: "2026-01-01", end: "2026-10-01"}
+  rolling: {train_weeks: 4, val_weeks: 1, test_weeks: 1, step_weeks: 1}
+  latency_buffers_ms: [0, 50, 100, 250, 500, 1000]
+  base_latency_buffer_ms: 250
+  horizons:
+    event_mid_changes: [1, 2, 3, 5, 10, 20]
+    clock_s: [1, 5, 10, 30, 60, 300]
+  primary:                             # one pre-declared cell per decision
+    horizon_s: 10                      # H1, H2, H4, H5 decisions (CKS autocorrelation scale, Stage 2 OBI peak)
+    h1_symbols: [BTCUSDT]              # H1 is about the Stage 2 signal (BTCUSDT); other symbols reported
+    h1_obi_levels: [1, 5]
+    h4_feature: obi_l5
+  grid_step_s: 1                       # evaluation points: every whole UTC second
+  max_book_age_s: 60                   # a second is covered if the last valid book message is <= 60 s old
+  features:
+    obi_levels: [1, 5, 10]
+    ofi_levels: [1, 5, 10]
+    ofi_windows_s: [1, 5, 30]
+    depth_norm_window_s: 300
+    vol_window_s: 300                  # causal rolling std of 1 s mid returns, scales the model target
+    orthogonalize_vs_past_return: true # expanding OLS on strictly earlier seconds (carried across sampled days)
+  models:
+    train_subsample_s: 5               # one training row every 5 s (less overlap, faster)
+    ridge: {alphas: [0.1, 1, 10, 100]} # sklearn HuberRegressor: Huber loss + L2 penalty alpha
+    gbm: {library: lightgbm, max_depth: 3, n_estimators: [100, 300], learning_rate: 0.05}
+    loss: huber
+    huber_epsilon: 1.35
+    seed: 20261016
+  evaluation:
+    unit: day
+    newey_west_lags: 5
+    multiple_testing: holm
+    alpha: 0.05
+    placebo_features: 5
+    placebo_flag_importance_share: 0.05
+  rules:
+    h1: {min_ratio_vs_zero_buffer: 0.5, min_positive_day_share: 0.8}
+    h2: {holdout_min_t: 2.0}
+    h5: {min_ic_ratio_vs_own: 0.7, min_positive_day_share: 0.7}
+    h6: {signal: obi_l5, signal_quantile: 0.9, order_lifetime_s: 60, markouts_s: [1, 10, 60], pnl_markout_s: 60}
+    h7: {primary_period: 1d, primary_version: raw, min_breakeven_multiple_of_taker_rt: 2.0}
+  fees_bps_per_side: {taker: 5.5, maker: 2.0}
+  quality:
+    max_seq_gap_pct: 0.1
+    max_crossed_book_pct: 0.01
+    min_coverage_pct: 98.0
+  calibration:
+    mid_match_ticks: 1
+    min_mid_match_share: 0.999
+    ic_rel_tolerance: 0.2
+    stage2_daily_dir: runs/long_20261005T104552Z-917948e9/daily
+  h7:
+    flow_source: binance_um_klines_1h  # taker_buy_quote_volume; Bybit ticks for 80 symbols x 27 months ~0.5 TB
+    returns_source: binance_um_klines_1h_close   # last-trade close, not mid
+    universe: stage4_universe_on_binance
+    periods: [1h, 4h, 1d]
+    standardize_lookback: 30
+    quintiles: 5
+    min_symbols_per_period: 20
+  h8:
+    symbol: BTCUSDT
+    lags_ms: {min: -500, max: 500, step: 10}
+    indistinguishable_lag_ms: 20
+  sources:
+    bybit_orderbook: "https://quote-saver.bycsi.com/orderbook/linear/{symbol}/{day}_{symbol}_ob200.data.zip"
+    bybit_trades: "https://public.bybit.com/trading/{symbol}/{symbol}{day}.csv.gz"
+    binance_klines_1h: "https://data.binance.vision/data/futures/um/monthly/klines/{symbol}/1h/{symbol}-1h-{month}.zip"
+    binance_aggtrades: "https://data.binance.vision/data/futures/um/daily/aggTrades/{symbol}/{symbol}-aggTrades-{day}.zip"
+  storage:
+    min_free_gb: 25
