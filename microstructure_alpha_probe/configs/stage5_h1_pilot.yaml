@@ -1,0 +1,24 @@
+# Stage 5 / H1 pilot — kill-test of order-book signals on alts, frozen before computing.
+# Data: the Stage 4 48 h L1 recording, so far used only for spread/impact, never for signals.
+stage5_h1_pilot:
+  recording: data/screening/l1/20261013T101754Z
+  stage4_run: runs/screening/20261015T140624Z   # finalists, frozen RV edges, p* and costs
+  symbols_from: finalists.json                   # 6 finalists + BTCUSDT, ETHUSDT
+  entry_grid_s: 60                               # entries at whole UTC minutes; phase = minute mod h
+  horizons_s: [900, 1800]                        # tested horizons (15, 30 min)
+  control_horizon_s: 10                          # positive control only (Stage 2 BTC OBI rank IC ~0.23); not in the rule
+  min_path_coverage: 0.98                        # share of seconds in [t, t+h] with a quote; both endpoints required
+  # Fixed signals at t, only data at or before t. No fitted parameters.
+  signals:
+    l1_imbalance: "(bid1_size - ask1_size) / (bid1_size + ask1_size) at t"
+    l1_imbalance_60s: "mean of l1_imbalance over (t-60 s, t]"
+    obi5: "(sum bid size L1-5 - sum ask size L1-5) / total, last 50-level snapshot received <= t (age <= 90 s)"
+  # Not testable here: OFI needs the full update stream, which was not recorded.
+  metric: rank IC (Spearman) of signal vs log mid change, per phase; median over phases
+  regimes: [all, high]                           # high = top tercile of 60-min RV of 1-min mid, Stage 4 edges
+  kill:
+    rule: "rank IC < 0.10 for every finalist, signal and tested horizon (regime all) -> close 'order book + taker'"
+  promising:
+    rule: "rank IC >= 0.20 for >= 3 of 6 finalists on one signal and horizon (regime all) -> justify full order-book recording"
+  between: "otherwise inconclusive: record more L1 before deciding"
+  pnl_check: "mean net bps of sign(signal) trades after frozen Stage 4 taker_taker cost, reported only"
