@@ -1,0 +1,76 @@
+# Stage F1 — funding: history reconstruction and carry ceiling.
+# Frozen before any download or result. Hash of the parsed section -> logs/frozen_hash.txt.
+# Any change after results = a new file version (stageF1_frozen_v2.yaml) and a note in the reports.
+stageF1:
+  exchange: bybit
+  universe:
+    stage4_universe_csv: ../microstructure_alpha_probe/runs/screening/20261015T140624Z/universe.csv   # read only
+    fallback: {quote_coin: USDT, min_listing_days: 180, top_n: 80}   # only if the Stage 4 file is missing
+    spot_multiplier_prefixes: [1000000, 10000, 1000, 100, 10]        # 1000PEPE perp <-> PEPE spot (price x1000)
+    spot_multiplier_max_rel_dev: 0.02     # sanity: |perp / (mult x spot) - 1| on one recent minute
+  period:
+    minute_start_utc: "2025-04-01T00:00:00Z"   # start of minute data and of every analysis
+    data_end_utc:     "2026-10-24T00:00:00Z"   # exclusive; "last available data" frozen at this date
+    holdout_days: 90                           # [data_end - 90d, data_end)
+    embargo_days: 3                            # the 3 days before the holdout are never used
+    funding_history: full                      # page back to the empty answer (cheap)
+  api:
+    rest_base: https://api.bybit.com
+    max_requests_per_s: 18        # docs: 600 req / 5 s per IP; we stay at ~15% of it
+    threads: 12
+    timeout_s: 20
+    max_retries: 8
+    backoff_initial_s: 1.0
+    backoff_max_s: 60.0
+    kline_limit: 1000
+    funding_limit: 200
+  kline_series: [premium, index, mark, last, spot]
+  reconstruction:
+    interest_rate_per_day: 0.0003       # docs: I = 0.03% / (24 / interval_h)
+    clamp: 0.0005                       # docs: clamp(I - P, -0.05%, +0.05%)
+    variants:                           # every variant goes to attempts.csv
+      v1_linear_close: {weights: linear, price: close}   # main, as in the docs (1..N weights)
+      v2_linear_open:  {weights: linear, price: open}
+      v3_flat_close:   {weights: flat,   price: close}
+    main_variant: v1_linear_close
+    gate:
+      max_median_abs_err_bp: 0.2
+      min_corr: 0.95
+      min_share_symbols: 0.70
+      tight_err_bp: 0.1                 # reported: share of settlements with |err| <= 0.1 bp
+  fees_bp:
+    perp_taker: 5.5                     # confirmed by the author
+    perp_maker: 2.0                     # confirmed by the author
+  grid:                                 # NOT confirmed by the author
+    spot_fee_bp: [10, 5, 2]
+    slip_bp: [0, 1, 2]                  # per side and leg, taker legs only
+    L_perp: [1, 2, 3]
+    alt_yield_apr_pct: [0, 5, 10]
+  defaults: {spot_fee_bp: 10, slip_bp: 1, L_perp: 2, alt_yield_apr_pct: 5}
+  # Scenario legs: which of the 4 trades are taker. Maker legs pay maker fee and no slippage.
+  # Spot maker fee = spot_fee_bp (Bybit VIP0 spot maker = taker, see doc_check.md).
+  scenarios:
+    S0: {free: true}
+    S1: {perp_entry: taker, perp_exit: taker, spot_entry: taker, spot_exit: taker}
+    S2: {perp_entry: maker, perp_exit: taker, spot_entry: taker, spot_exit: taker}   # optimistic: fills not simulated
+    S3: {perp_entry: maker, perp_exit: maker, spot_entry: maker, spot_exit: maker}   # reference only
+  decision_scenario: S1
+  breakeven_days: [1, 3, 7, 14, 30]
+  rule_c:
+    k: [3, 9, 21]
+    theta_mult_of_fstar_7d: [1.0, 1.5, 2.0]
+    select_metric: dev_net_apr_on_capital_S1    # one of 9, chosen on dev only, then frozen
+  timing:
+    entry_min_before_settlement: 1     # oracle enters at the open of the bar t-1min
+    exec_delay_min: 1                  # rules: decision at t (data <= t), execution at bar t+1min
+  liquidation_leverage: [1, 2, 3]      # adverse mark move >= 1/L (no maintenance margin: simplification)
+  predictability:
+    horizons_frac: [0.0, 0.5, 0.875]
+    k: [3, 9, 21]
+    ridge_alpha: 1.0
+    train_window_settlements: 500       # walk-forward, no shuffling
+  decision:
+    C1: {min_months: 12, min_symbols: 30}
+    C2: {oracle_apr_over_alt_pp: 10, median_symbol_share_above_fstar7: 0.20}
+    C3: {apr_over_alt_pp: 3, min_share_positive_months: 0.70, positive_without_top3: true, max_liquidations_at_L2: 0}
+    C4: {min_r2_gain: 0.02, min_share_symbols_better: 0.70, horizons_frac: [0.0, 0.5]}
