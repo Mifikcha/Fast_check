@@ -1,0 +1,13 @@
+{
+ "selected_utc": "2026-10-24T14:29:47+00:00",
+ "config_sha256": "14cdbc5286bae7d2081e5e91d0183dae4ea816f1141874660ea719950854723c",
+ "name": "C_k21_x1.0",
+ "k": 21,
+ "theta_mult": 1.0,
+ "theta_bp_h": 0.20833333333333334,
+ "apr_pct": 0.013499217877354298,
+ "sharpe": 1.3262768991487535,
+ "trades": 10,
+ "chosen_by": "max dev net APR on capital, S1",
+ "grid_size": 9
+}

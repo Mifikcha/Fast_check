@@ -1,0 +1,38 @@
+{
+ "utc": "2026-10-24T14:31:57+00:00",
+ "config_section_sha256": "104956306dada06b1de65f94b37c3094e7e4536879537777fa710f67688ee291",
+ "rule_c": {
+  "selected_utc": "2026-10-24T14:29:47+00:00",
+  "config_sha256": "14cdbc5286bae7d2081e5e91d0183dae4ea816f1141874660ea719950854723c",
+  "name": "C_k21_x1.0",
+  "k": 21,
+  "theta_mult": 1.0,
+  "theta_bp_h": 0.20833333333333334,
+  "apr_pct": 0.013499217877354298,
+  "sharpe": 1.3262768991487535,
+  "trades": 10,
+  "chosen_by": "max dev net APR on capital, S1",
+  "grid_size": 9
+ },
+ "predict_selected": {
+  "utc": "2026-10-24T14:31:43+00:00",
+  "chosen": {
+   "0.0": "p_ma3",
+   "0.5": "p_ridge",
+   "0.875": "p_ridge"
+  }
+ },
+ "versions": {
+  "reconstruction": "v1_linear_close",
+  "rule_c": "C_k21_x1.0",
+  "code": {
+   "ceiling.py": "1205e232aedecfc3e515584af278f94e7ca90291c7cfa22c4c01b80eeae09fb1",
+   "clean.py": "7e8bbe8788e87d4434ab0e63e0e0cc19beb214eb6d3675a1fd5d8a847e805f14",
+   "common.py": "66093e89d82255019822257308eab018f04e2deda32b1b550f7aa71022972b0b",
+   "download.py": "31bdf58dbe4ac7f277bbb216e2fe9fd8b8ae0cf5291fa56cd02b6b52490f84d0",
+   "predict.py": "7779463ab2af6ec01b185964cd9f5b2dffcaa59632deecebb969fcdde6c8c095",
+   "reconstruct.py": "115691410d8a65a69ace5b89a9aef417afb8d139f81bd5364f2d222979fb1af6",
+   "verdict.py": "0271290ae47f8f408f5b2bf2cfd2d8c789a07cd5d5c557340472e10fbec68d6a"
+  }
+ }
+}
