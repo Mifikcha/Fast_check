@@ -1,0 +1,21 @@
+2026-10-27T15:51:23+00:00 deribit trades 200/4126 failed=0 requests=436
+2026-10-27T15:52:10+00:00 deribit trades 400/4126 failed=0 requests=668
+2026-10-27T15:53:04+00:00 deribit trades 600/4126 failed=0 requests=938
+2026-10-27T15:53:57+00:00 deribit trades 800/4126 failed=0 requests=1206
+2026-10-27T15:55:06+00:00 deribit trades 1000/4126 failed=0 requests=1551
+2026-10-27T15:56:25+00:00 deribit trades 1200/4126 failed=0 requests=1942
+2026-10-27T15:57:37+00:00 deribit trades 1400/4126 failed=0 requests=2297
+2026-10-27T15:58:51+00:00 deribit trades 1600/4126 failed=0 requests=2669
+2026-10-27T15:59:56+00:00 deribit trades 1800/4126 failed=0 requests=2994
+2026-10-27T16:01:13+00:00 deribit trades 2000/4126 failed=0 requests=3379
+2026-10-27T16:02:49+00:00 deribit trades 2200/4126 failed=0 requests=3851
+2026-10-27T16:04:17+00:00 deribit trades 2400/4126 failed=0 requests=4291
+2026-10-27T16:05:24+00:00 deribit trades 2600/4126 failed=0 requests=4626
+2026-10-27T16:06:40+00:00 deribit trades 2800/4126 failed=0 requests=5006
+2026-10-27T16:07:58+00:00 deribit trades 3000/4126 failed=0 requests=5396
+2026-10-27T16:09:13+00:00 deribit trades 3200/4126 failed=0 requests=5769
+2026-10-27T16:10:25+00:00 deribit trades 3400/4126 failed=0 requests=6131
+2026-10-27T16:11:28+00:00 deribit trades 3600/4126 failed=0 requests=6446
+2026-10-27T16:12:28+00:00 deribit trades 3800/4126 failed=0 requests=6746
+2026-10-27T16:13:22+00:00 deribit trades 4000/4126 failed=0 requests=7014
+deribit finished ok=4126 failed=0 requests=7163

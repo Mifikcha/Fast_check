@@ -1,0 +1,34 @@
+2026-10-27T16:31:28+00:00 compact skip 2026-03-13_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-07-03_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-08-07_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-09-04_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-10-02_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-05-01_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-04-03_BTC_USDT.ob25.zip
+2026-10-27T16:31:28+00:00 compact skip 2026-06-05_BTC_USDT.ob25.zip
+2026-10-27T16:35:57+00:00 compact 2026-10-14_BTC_USDT.ob25.zip {'members': 250, 'lines': 42802632, 'snapshots': 457, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:36:01+00:00 compact 2026-10-16_BTC_USDT.ob25.zip {'members': 256, 'lines': 43562778, 'snapshots': 453, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:36:13+00:00 compact 2026-10-13_BTC_USDT.ob25.zip {'members': 239, 'lines': 45110865, 'snapshots': 912, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:37:24+00:00 compact 2026-10-17_BTC_USDT.ob25.zip {'members': 201, 'lines': 13645774, 'snapshots': 364, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:37:31+00:00 compact 2026-10-15_BTC_USDT.ob25.zip {'members': 267, 'lines': 57157365, 'snapshots': 488, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:38:53+00:00 compact 2026-10-18_BTC_USDT.ob25.zip {'members': 214, 'lines': 27159148, 'snapshots': 390, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:38:53+00:00 compact skip 2026-03-13_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-04-03_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-05-01_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-06-05_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-07-03_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-08-07_ETH_USDT.ob25.zip
+2026-10-27T16:38:53+00:00 compact skip 2026-09-04_ETH_USDT.ob25.zip
+2026-10-27T16:40:20+00:00 compact 2026-10-19_BTC_USDT.ob25.zip {'members': 223, 'lines': 39106341, 'snapshots': 404, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:41:23+00:00 compact 2026-10-21_BTC_USDT.ob25.zip {'members': 211, 'lines': 36168962, 'snapshots': 381, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:41:47+00:00 compact 2026-10-20_BTC_USDT.ob25.zip {'members': 202, 'lines': 41920912, 'snapshots': 363, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:45:08+00:00 compact 2026-10-02_ETH_USDT.ob25.zip {'members': 279, 'lines': 58771716, 'snapshots': 501, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:45:52+00:00 compact 2026-10-13_ETH_USDT.ob25.zip {'members': 248, 'lines': 51810867, 'snapshots': 931, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:47:02+00:00 compact 2026-10-14_ETH_USDT.ob25.zip {'members': 244, 'lines': 52098839, 'snapshots': 441, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:48:37+00:00 compact 2026-10-17_ETH_USDT.ob25.zip {'members': 214, 'lines': 24831611, 'snapshots': 380, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:48:51+00:00 compact 2026-10-15_ETH_USDT.ob25.zip {'members': 270, 'lines': 64860911, 'snapshots': 487, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:50:47+00:00 compact 2026-10-16_ETH_USDT.ob25.zip {'members': 256, 'lines': 51616156, 'snapshots': 442, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:51:29+00:00 compact 2026-10-18_ETH_USDT.ob25.zip {'members': 223, 'lines': 41480454, 'snapshots': 400, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:53:20+00:00 compact 2026-10-19_ETH_USDT.ob25.zip {'members': 210, 'lines': 45582706, 'snapshots': 371, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:54:11+00:00 compact 2026-10-20_ETH_USDT.ob25.zip {'members': 200, 'lines': 51790577, 'snapshots': 358, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:55:12+00:00 compact 2026-10-21_ETH_USDT.ob25.zip {'members': 210, 'lines': 44274108, 'snapshots': 374, 'gaps': 0, 'crossed_samples': 0}

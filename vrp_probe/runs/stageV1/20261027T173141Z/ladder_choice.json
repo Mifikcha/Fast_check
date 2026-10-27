@@ -1,0 +1,41 @@
+{
+ "rule": {
+  "maximize": "mean_log_growth_w",
+  "max_prob_dd": 0.05,
+  "dd_level": 0.5
+ },
+ "candidates": [
+  {
+   "step": 0.05,
+   "mean_log_growth_w": -0.00048106547242190084,
+   "p_dd_gt_50": 0.0018
+  },
+  {
+   "step": 0.1,
+   "mean_log_growth_w": -0.0012509709708722295,
+   "p_dd_gt_50": 0.2044
+  },
+  {
+   "step": 0.15,
+   "mean_log_growth_w": -0.002408895058382455,
+   "p_dd_gt_50": 0.5728
+  },
+  {
+   "step": 0.2,
+   "mean_log_growth_w": -0.003958899085263561,
+   "p_dd_gt_50": 0.812
+  },
+  {
+   "step": 0.25,
+   "mean_log_growth_w": -0.005965049077667156,
+   "p_dd_gt_50": 0.931
+  },
+  {
+   "step": 0.3,
+   "mean_log_growth_w": -0.0085513593256369,
+   "p_dd_gt_50": 0.9785
+  }
+ ],
+ "chosen_step": 0.05,
+ "note": null
+}

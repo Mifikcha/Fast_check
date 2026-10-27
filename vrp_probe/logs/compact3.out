@@ -1,0 +1,44 @@
+2026-10-27T16:55:18+00:00 compact skip 2026-03-13_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-09-04_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-02_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-13_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-14_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-15_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-16_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-17_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-18_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-19_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-20_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-21_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-04-03_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-05-01_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-07-03_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-06-05_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-08-07_BTC_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-03-13_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-04-03_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-05-01_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-06-05_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-07-03_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-08-07_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-09-04_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-02_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-13_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-14_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-15_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-16_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-17_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-18_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-19_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-20_ETH_USDT.ob25.zip
+2026-10-27T16:55:18+00:00 compact skip 2026-10-21_ETH_USDT.ob25.zip
+2026-10-27T16:57:35+00:00 compact 2026-10-25_BTC_USDT.ob25.zip {'members': 209, 'lines': 20822596, 'snapshots': 375, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:57:59+00:00 compact 2026-10-24_BTC_USDT.ob25.zip {'members': 222, 'lines': 24744417, 'snapshots': 403, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T16:59:35+00:00 compact 2026-10-23_BTC_USDT.ob25.zip {'members': 243, 'lines': 39229730, 'snapshots': 429, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T17:00:02+00:00 compact 2026-10-22_BTC_USDT.ob25.zip {'members': 278, 'lines': 43900179, 'snapshots': 507, 'gaps': 0, 'crossed_samples': 0}
+compact FAILED BadZipFile('File is not a zip file')
+2026-10-27T17:00:50+00:00 compact 2026-10-26_BTC_USDT.ob25.zip {'members': 217, 'lines': 50047477, 'snapshots': 392, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T17:01:05+00:00 compact 2026-10-22_ETH_USDT.ob25.zip {'members': 258, 'lines': 52501315, 'snapshots': 469, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T17:01:45+00:00 compact 2026-10-24_ETH_USDT.ob25.zip {'members': 228, 'lines': 34118037, 'snapshots': 411, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T17:02:31+00:00 compact 2026-10-23_ETH_USDT.ob25.zip {'members': 234, 'lines': 45878127, 'snapshots': 399, 'gaps': 0, 'crossed_samples': 0}
+2026-10-27T17:02:58+00:00 compact 2026-10-25_ETH_USDT.ob25.zip {'members': 212, 'lines': 32210215, 'snapshots': 379, 'gaps': 0, 'crossed_samples': 0}

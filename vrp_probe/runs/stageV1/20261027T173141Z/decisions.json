@@ -1,0 +1,34 @@
+{
+ "G1": {
+  "mean_w": -0.0010894996336746,
+  "nw_t": -0.3491550562002602,
+  "pass": false
+ },
+ "G2": {
+  "apr_base": -0.3656683348109225,
+  "apr_stressed": -0.4129645405762964,
+  "stressed_scenario": "measured_x1.5",
+  "pass": false
+ },
+ "G3": {
+  "subperiod_total_returns": {
+   "S1": -0.3485558294297424,
+   "S2": -0.008632546226270743,
+   "S3": -0.49478691852038925
+  },
+  "total_ex_top3": -0.7020064434495231,
+  "max_dd_dev_holdout": 0.7211292680348429,
+  "pass": false
+ },
+ "G4": {
+  "share_days_both_with_10d": 1.0,
+  "days": 22,
+  "median_hs_15_35_by_coin": {
+   "BTC": 0.004784688995215311,
+   "ETH": 0.0028653295128940235
+  },
+  "share_margin_infeasible_ref": 0.0,
+  "pass": true
+ },
+ "decision": "NO-GO"
+}

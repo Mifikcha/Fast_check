@@ -1,0 +1,3 @@
+asset,trades,duplicates_dropped,iv_le_0,iv_gt_500,block_share,delivery_vs_bybit_median_abs_bp,delivery_vs_bybit_max_abs_bp,kline_index_missing_min,kline_index_jumps_gt_5pct,kline_mark_missing_min,kline_mark_jumps_gt_5pct,kline_last_missing_min,kline_last_jumps_gt_5pct
+BTC,2832778,2066,9574,4549,0.013466992471700924,8.799890780444297,254.98050681569185,0,0,0,1,0,7
+ETH,2187213,1255,9668,3649,0.00843539243777355,10.092105663129791,259.45477424980544,20160,16,20160,17,20160,24

@@ -1,0 +1,5 @@
+# Step B raw data from the official Bybit archive (downloaded now, analysed only in step B).
+# Latest archive days not used in step A (step A: 2026-10-13..10-26 and the first Friday of each month).
+stageB_archive:
+  first_day: "2026-09-13"
+  last_day: "2026-10-12"          # 2026-10-02 is a step-A day and is skipped -> 29 days, full order books (~105 GB)

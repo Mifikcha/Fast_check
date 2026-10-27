@@ -1,0 +1,16 @@
+utc,step,what,period,result
+2026-10-27T15:40:14+00:00,check-sources,endpoint availability and depth,all,22/22 ok -> E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T154014Z
+2026-10-27T16:28:52+00:00,clean,raw -> parquet,all,done
+2026-10-27T16:30:57+00:00,quality,"coverage, duplicates, smile RMSE, ATM30 vs DVOL, delivery vs index",all periods (no P&L),E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T162904Z
+2026-10-27T17:17:34+00:00,bybit-spreads,"archive half-spreads, depth, IV vs Deribit, parity; term structure",archive days,"{'BTC': {0.15: 0.0196078431372549, 0.35: 0.004784688995215311, 1.01: 0.004418262150220913}, 'ETH': {0.15: 0.008695652173913012, 0.35: 0.0028653295128940235, 1.01: 0.005046863734679184}} -> E:\All\Acheba\Hope_2\Fast_test\vrp_probe\data\clean\bybit_measure"
+2026-10-27T17:18:34+00:00,freeze,config + code hashes,-,90fed64ee83dd6c58e18114cf29af7fb966837a6b633252e46291ec13ce85a5b
+2026-10-27T17:19:56+00:00,freeze,config + code hashes,-,90fed64ee83dd6c58e18114cf29af7fb966837a6b633252e46291ec13ce85a5b
+2026-10-27T17:29:53+00:00,backtest-dev,"P, V1-V3 base + cost scenarios + ladders",dev,E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T171958Z
+2026-10-27T17:31:38+00:00,code-fix,"smile extrapolated beyond traded ln(K/F) range picked absurd strikes (e.g. ETH 2023-10-20 K_l=1000 @ IV 331%, negative credits in 16 dev cycles); fix: strikes only inside traded range, flat IV outside. Config unchanged; holdout closed","dev (seen: run 20261027T171958Z, P apr -13.4%)","refreeze after_pnl=true, rerun backtest-dev"
+2026-10-27T17:31:39+00:00,freeze,config + code hashes,-,90fed64ee83dd6c58e18114cf29af7fb966837a6b633252e46291ec13ce85a5b
+2026-10-27T17:33:42+00:00,quality,"coverage, duplicates, smile RMSE, ATM30 vs DVOL, delivery vs index",all periods (no P&L),E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T173144Z
+2026-10-27T17:39:52+00:00,download-archive-b,step B raw: selected option books + trades + mark klines,2026-09-13..2026-10-12,"downloaded, not analysed"
+2026-10-27T17:40:20+00:00,download-archive-b,step B raw: selected option books + trades + mark klines,2026-09-13..2026-10-12,"downloaded, not analysed"
+2026-10-27T17:41:40+00:00,backtest-dev,"P, V1-V3 base + cost scenarios + ladders",dev,E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T173141Z
+2026-10-27T17:42:10+00:00,open-holdout,control A opened,holdout,E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T173141Z
+2026-10-27T17:45:28+00:00,backtest-holdout,"P, V1-V3 base + cost scenarios + ladders",holdout,E:\All\Acheba\Hope_2\Fast_test\vrp_probe\runs\stageV1\20261027T173141Z

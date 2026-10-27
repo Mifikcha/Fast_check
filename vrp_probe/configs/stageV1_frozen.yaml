@@ -1,0 +1,114 @@
+# Stage V1 step A — volatility risk premium on BTC/ETH weekly puts (Deribit history, Bybit execution).
+# Frozen by `run_v1.py freeze` before the first P&L on any period; hash of the parsed section -> logs/frozen_hash_V1.txt.
+# `freeze` may be repeated only until the first P&L run (logs/pnl_started.json); after that a change = a new file version.
+stageV1:
+  segments:                                   # Friday entry dates, inclusive, UTC
+    dev:     ["2021-04-02", "2024-12-20"]
+    embargo: ["2024-12-27", "2024-12-27"]
+    holdout: ["2025-01-03", "2026-06-26"]     # opened once by open-holdout
+    reserve: ["2026-07-03", "2026-10-23"]     # closed in step A (open-reserve refuses)
+  subperiods:                                 # for G3 and the report
+    S1: ["2021-04-02", "2022-12-30"]
+    S2: ["2023-01-06", "2024-12-20"]
+    S3: ["2025-01-03", "2026-06-26"]
+
+  data:
+    start: "2021-03-01"
+    end:   "2026-10-24"                       # exclusive
+    deribit_history: https://history.deribit.com/api/v2/public
+    deribit_www:     https://www.deribit.com/api/v2/public
+    bybit_rest:      https://api.bybit.com
+    trade_window_utc_h: [7, 9]                # Deribit trades only in [07:00, 09:00) each day
+    max_requests_per_s: 5                     # per host
+    dvol_resolution_s: 3600
+    kline_series: [index, mark, last]
+    f1_local_from: "2025-04-01"               # F1 clean minute klines are read from there on, not re-downloaded
+    archive:                                  # Bybit official history-data (coverage starts 2026-03-10, see docs/source_check.md)
+      orderbook: "https://quote-saver.bycsi.com/orderbook/option/{coin}/{day}_{coin}_USDT.ob25.zip"
+      trades:    "https://public.bybit.com/trade/option/{coin}/{day}_{coin}_USDT.trades.csv.zip"
+      mark_kline: "https://public.bybit.com/mark_kline/option/{coin}/{day}_{coin}_USDT.OHLC.csv.zip"
+      first_day: "2026-03-10"
+      recent_last_day: "2026-10-26"
+      recent_days: 14
+      monthly_day: first_friday               # plus one Friday per month since first_day (capacity ladder)
+      book_sample_s: 60                       # top of book sampled every 60 s
+      depth_sample_s: 300                     # depth within 1x/2x/3x half-spread every 5 min
+      min_free_disk_gb: 25
+
+  assets:
+    BTC: {perp: BTCUSDT, index_name: btc_usd, lot: 0.01}
+    ETH: {perp: ETHUSDT, index_name: eth_usd, lot: 0.1}
+
+  strategy:
+    entry_weekday: 4                          # Friday
+    entry_hour_utc: 8
+    tenor_days: 7                             # expiry = next Friday 08:00 UTC
+    short_put_delta: -0.25
+    long_put_delta: -0.10
+    hedge_rebalance_band: 0.05                # trade only if |h_d - h_{d-1}| > 0.05 q
+    variants: [P, V1, V2, V3]
+
+  smile:
+    entry_window_min: 60                      # trades with t-60min < ts <= t (causal; stricter than +-60 min)
+    hedge_window_min: 60                      # daily hedge delta: past 60 min, else past 24 h of trades
+    hedge_fallback_window_min: 1440
+    min_trades: 8
+    min_strikes: 4
+    min_strikes_below_F: 2
+    iv_bounds_pct: [0, 500]                   # exclusive
+    huber_epsilon: 1.35
+    exclude_block_trades: true
+
+  costs:
+    half_spread_prior:                        # fraction of option price, by |delta| bucket (set before any measurement)
+      - {max_abs_delta: 0.15, hs: 0.08}
+      - {max_abs_delta: 0.35, hs: 0.05}
+      - {max_abs_delta: 1.01, hs: 0.03}
+    tick_size: {BTC: 5.0, ETH: 0.1}           # Bybit instruments-info (docs/contract_specs.md); hs >= 1 tick
+    taker_fee_rate: 0.0003                    # of index, per contract
+    maker_fee_rate: 0.0002
+    fee_cap_of_price: 0.07
+    delivery_fee_rate: 0.00015
+    delivery_cap_of_value: 0.125
+    perp_cost_bp: 6.5                         # taker 5.5 + 1 slippage
+    sensitivity_hs_mult: [1.5, 2.0]
+    measured_bucket_days_to_expiry: [5, 8]    # Bybit measured half-spread: same |delta| buckets, 5-8 days to expiry
+
+  capital:
+    reference: 100000
+    reference_step: 0.15
+    ladder_usd: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000]
+    ladder_steps: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
+    margin_headroom: 0.20                     # margin must fit into capital / (1 + 0.20)
+    naked_stress_move: 0.30                   # V1/V2 capital: +-30% price jump ...
+    naked_stress_iv_mult: 1.5                 # ... and IV x 1.5
+    hedge_margin_frac: 0.3333                 # perp hedge margin |h| S / 3
+    naked_reserve: 0.10
+    margin:                                   # Bybit docs 2026-05-22, see docs/margin_check.md
+      mm_factor: {BTC: 0.03, ETH: 0.05}
+      max_im_factor: {BTC: 0.10, ETH: 0.10}
+      min_im_factor: {BTC: 0.05, ETH: 0.05}
+      liq_fee_rate: 0.002
+      pm_price_moves: [-0.15, -0.12, -0.09, -0.06, -0.03, 0.0, 0.03, 0.06, 0.09, 0.12, 0.15]
+      pm_vol_moves: [-0.28, 0.0, 0.33]        # relative IV shifts
+      pm_risk_factor: 1.2
+
+  metrics:
+    nw_lag: 4
+    boot_block_weeks: 4
+    boot_reps: 10000
+    seed: 20261027
+    dd_horizon_weeks: 156
+    alt_return_apr: 0.05
+    cvar_q: 0.05
+    big_loss_frac_of_step: 0.8
+    step_choice_rule: {maximize: mean_log_growth_w, max_prob_dd: 0.05, dd_level: 0.50}   # dev only
+    smile_rmse_warn_pts: 5
+    dvol_check: {min_corr: 0.9, max_median_diff_pts: 3, target_days: 30}
+
+  go:
+    reference_variant: P
+    G1: {min_nw_t: 2.0}
+    G2: {min_apr: 0.10, min_apr_stressed: 0.05, stressed_hs_mult: 1.5}
+    G3: {max_drawdown: 0.30, drop_best_weeks: 3}
+    G4: {min_share_days_with_10d: 0.90, max_median_hs_15_35: 0.08, max_share_margin_infeasible: 0.10}

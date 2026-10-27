@@ -1,0 +1,257 @@
+[
+ {
+  "source": "deribit history trades 2021-03-01",
+  "ok": true,
+  "n": 335,
+  "has_more": false,
+  "first": "2021-03-01 07:00:14.251000",
+  "fields": [
+   "amount",
+   "direction",
+   "index_price",
+   "instrument_name",
+   "iv",
+   "mark_price",
+   "price",
+   "tick_direction",
+   "timestamp",
+   "trade_id",
+   "trade_seq"
+  ],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit history trades 2024-06-07",
+  "ok": true,
+  "n": 688,
+  "has_more": false,
+  "first": "2024-06-07 07:00:22.431000",
+  "fields": [
+   "amount",
+   "contracts",
+   "direction",
+   "index_price",
+   "instrument_name",
+   "iv",
+   "mark_price",
+   "price",
+   "tick_direction",
+   "timestamp",
+   "trade_id",
+   "trade_seq"
+  ],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit history trades 2026-10-23",
+  "ok": true,
+  "n": 255,
+  "has_more": false,
+  "first": "2026-10-23 07:00:49.288000",
+  "fields": [
+   "amount",
+   "contracts",
+   "direction",
+   "index_price",
+   "instrument_name",
+   "iv",
+   "mark_price",
+   "price",
+   "tick_direction",
+   "timestamp",
+   "trade_id",
+   "trade_seq"
+  ],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit www trades 2021-03-01",
+  "ok": true,
+  "n": 0,
+  "has_more": false,
+  "first": null,
+  "fields": [],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit DVOL BTC from 2021",
+  "ok": true,
+  "n": 1000,
+  "first": "2021-04-20 09:00:00",
+  "last": "2021-06-01 00:00:00",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit DVOL ETH from 2021",
+  "ok": true,
+  "n": 1000,
+  "first": "2021-04-20 09:00:00",
+  "last": "2021-06-01 00:00:00",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit delivery btc_usd",
+  "ok": true,
+  "records_total": 2651,
+  "last": "2026-10-27",
+  "first": "2016-03-18",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "deribit delivery eth_usd",
+  "ok": true,
+  "records_total": 2491,
+  "last": "2026-10-27",
+  "first": "2019-03-29",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit index kline BTCUSDT 2021-03",
+  "ok": true,
+  "retCode": 0,
+  "n": 5,
+  "first": "2021-03-01 00:00:00",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit mark kline ETHUSDT 2021-03",
+  "ok": true,
+  "retCode": 0,
+  "n": 5,
+  "first": "2021-03-15 00:00:00",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit last kline BTCUSDT 2021-03",
+  "ok": true,
+  "retCode": 0,
+  "n": 5,
+  "first": "2021-03-01 00:00:00",
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit option instruments BTC",
+  "ok": true,
+  "retCode": 0,
+  "n": 624,
+  "fields": [
+   "baseCoin",
+   "deliveryFeeRate",
+   "deliveryTime",
+   "displayName",
+   "launchTime",
+   "lotSizeFilter",
+   "optionsType",
+   "priceFilter",
+   "quoteCoin",
+   "settleCoin",
+   "status",
+   "symbol",
+   "symbolId"
+  ],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit option tickers ETH",
+  "ok": true,
+  "retCode": 0,
+  "n": 538,
+  "fields": [
+   "ask1Iv",
+   "ask1Price",
+   "ask1Size",
+   "bid1Iv",
+   "bid1Price",
+   "bid1Size",
+   "change24h",
+   "delta",
+   "gamma",
+   "highPrice24h",
+   "indexPrice",
+   "lastPrice",
+   "lowPrice24h",
+   "markIv",
+   "markPrice",
+   "openInterest",
+   "predictedDeliveryPrice",
+   "symbol",
+   "theta",
+   "totalTurnover",
+   "totalVolume",
+   "turnover24h",
+   "underlyingPrice",
+   "vega",
+   "volume24h"
+  ],
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive orderbook BTC 2026-03-10",
+  "ok": true,
+  "url": "https://quote-saver.bycsi.com/orderbook/option/BTC/2026-03-10_BTC_USDT.ob25.zip",
+  "status": 200,
+  "bytes": 1901865133,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive orderbook BTC 2026-03-09",
+  "ok": true,
+  "url": "https://quote-saver.bycsi.com/orderbook/option/BTC/2026-03-09_BTC_USDT.ob25.zip",
+  "status": 404,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive orderbook BTC 2026-10-26",
+  "ok": true,
+  "url": "https://quote-saver.bycsi.com/orderbook/option/BTC/2026-10-26_BTC_USDT.ob25.zip",
+  "status": 200,
+  "bytes": 2424346716,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive trades BTC 2026-03-10",
+  "ok": true,
+  "url": "https://public.bybit.com/trade/option/BTC/2026-03-10_BTC_USDT.trades.csv.zip",
+  "status": 200,
+  "bytes": 1534849,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive trades BTC 2026-03-09",
+  "ok": true,
+  "url": "https://public.bybit.com/trade/option/BTC/2026-03-09_BTC_USDT.trades.csv.zip",
+  "status": 404,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive trades BTC 2026-10-26",
+  "ok": true,
+  "url": "https://public.bybit.com/trade/option/BTC/2026-10-26_BTC_USDT.trades.csv.zip",
+  "status": 200,
+  "bytes": 2553251,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive mark_kline BTC 2026-03-10",
+  "ok": true,
+  "url": "https://public.bybit.com/mark_kline/option/BTC/2026-03-10_BTC_USDT.OHLC.csv.zip",
+  "status": 200,
+  "bytes": 34808389,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive mark_kline BTC 2026-03-09",
+  "ok": true,
+  "url": "https://public.bybit.com/mark_kline/option/BTC/2026-03-09_BTC_USDT.OHLC.csv.zip",
+  "status": 404,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ },
+ {
+  "source": "bybit archive mark_kline BTC 2026-10-26",
+  "ok": true,
+  "url": "https://public.bybit.com/mark_kline/option/BTC/2026-10-26_BTC_USDT.OHLC.csv.zip",
+  "status": 200,
+  "bytes": 39816913,
+  "checked_utc": "2026-10-27T15:40:14+00:00"
+ }
+]
