@@ -32,12 +32,12 @@ def compare(cfg: dict[str, Any], costs: pd.DataFrame, ceiling: pd.DataFrame, boo
     for scen, fee in rt.items():
         taker_sides = {"taker_taker": 2, "maker_taker": 1, "maker_maker": 0}[scen]
         b = fee + taker_sides * spread / 2
-        for broker in ("b0", "b_rub0.5", "b_pct0.025"):
+        for broker in ("b0", cfg["costs"]["base_broker"], "b_pct0.025"):
             part = costs[costs["broker"] == broker][scen]
             rows.append({"section": "costs_round_trip_bps", "key": f"{scen}|{broker}", "moex_median": part.median(),
                          "moex_min": part.min(), "moex_max": part.max(), "bybit_btc": b})
     by = bybit_ceiling(cfg)
-    moex = ceiling[(ceiling["regime"] == "all") & (ceiling["broker"] == "b_rub0.5") & ~ceiling["insufficient"]]
+    moex = ceiling[(ceiling["regime"] == "all") & (ceiling["broker"] == cfg["costs"]["base_broker"]) & ~ceiling["insufficient"]]
     for (h, scope, scen), part in moex.groupby(["horizon_min", "scope", "scenario"]):
         ref = by[(by["horizon_min"] == h) & (by["scope"] == ("full" if scope == "full" else scope)) & (by["scenario"] == scen)]
         best = part.loc[part["p_star"].idxmin()]

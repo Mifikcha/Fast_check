@@ -80,6 +80,23 @@ def cmd_fetch(cfg, hashes, http):
     log_attempt("fetch", "ISS/CBR/FRED research period", f"{http.requests} requests")
 
 
+def cmd_fetch_div(cfg, hashes, http):
+    """Dividend adjustment inputs (follow-up 2026-10-28): IMOEXDIV points and SBER/GAZP dividends per share."""
+    protocol.check_frozen(hashes)
+    for perp, spec in cfg["carry"]["dividend_adjustment"].items():
+        if spec["source"] == "index":
+            h = iss.history(http, spec["secid"], cfg["periods"]["research"][0], cfg["periods"]["research"][1], cfg,
+                            path="stock/markets/index", board=None)
+            d = h.rename(columns={"TRADEDATE": "date", "CLOSE": "value"})[["date", "value"]]
+            d = d[d["value"].astype(float) != 0]
+        else:
+            d = iss.pd.read_csv(ROOT / "configs" / "dividends_manual.csv", parse_dates=["date"])
+            d = d[(d["secid"] == spec["secid"]) & (d["date"] <= common.research_end(cfg))][["date", "value"]]
+        iss.save(d.astype({"value": float}), f"div_{perp}.parquet")
+        print(perp, len(d), "records", float(d["value"].sum()))
+    log_attempt("fetch-div", "IMOEXDIV + SBER/GAZP dividends (research period)", f"{http.requests} requests")
+
+
 def cmd_run(cfg, hashes, http, what):
     protocol.check_frozen(hashes)
     from src import report
@@ -91,7 +108,7 @@ def cmd_run(cfg, hashes, http, what):
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["check-sources", "freeze", "fetch", "quality", "run", "open-holdout"])
+    p.add_argument("command", choices=["check-sources", "freeze", "fetch", "fetch-div", "quality", "run", "open-holdout"])
     p.add_argument("--reason", default="")
     p.add_argument("--only", default="all")
     a = p.parse_args(argv)
@@ -103,6 +120,8 @@ def main(argv=None) -> None:
         cmd_freeze(cfg, hashes, http, a.reason)
     elif a.command == "fetch":
         cmd_fetch(cfg, hashes, http)
+    elif a.command == "fetch-div":
+        cmd_fetch_div(cfg, hashes, http)
     elif a.command == "quality":
         from src import quality
         protocol.check_frozen(hashes)

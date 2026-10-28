@@ -106,15 +106,30 @@ def implied_rates(name: str, spec: dict[str, Any], rates: pd.DataFrame) -> pd.Da
     return fq.reset_index(names="date").assign(instrument=name, units=m)
 
 
+def dividend_adjustment(perp: str, days: pd.DatetimeIndex) -> pd.Series:
+    """Per trading day: dividend adjustment in price units of the perpetual (long receives). A record date on a
+    non-trading day moves to the previous trading day (MOEX guide). Zero when the perpetual has none."""
+    try:
+        d = load(f"div_{perp}.parquet")
+    except FileNotFoundError:
+        return pd.Series(0.0, index=days)
+    i = days.searchsorted(pd.DatetimeIndex(d["date"]), side="right") - 1
+    ok = i >= 0
+    return pd.Series(d["value"].to_numpy(float)[ok], index=days[i[ok]]).groupby(level=0).sum().reindex(days, fill_value=0.0)
+
+
 def perp_vs_quarterly(perp: str, name: str, cfg: dict[str, Any], margins: dict[str, float], cost_bps: dict[str, float],
-                      rates: pd.DataFrame) -> pd.DataFrame:
+                      rates: pd.DataFrame, *, with_dividends: bool = True) -> pd.DataFrame:
     """Each research day: enter at the daily close, hold to the quarterly roll date, exit at the close there.
 
     Direction (fixed rule, not fitted): basis minus the expected funding to the roll (mean of the last 20 published
     values x funding days left) > 0 -> long perpetual / short quarterly, else the reverse.
+    Dividend adjustment: the position is open at 23:50 of every day in [t, te), so record dates in (t, te] count.
     """
     c = cfg["carry"]
     f = funding(perp).set_index("TRADEDATE")
+    div = dividend_adjustment(perp, f.index) if with_dividends else pd.Series(0.0, index=f.index)
+    cum_div = div.cumsum()
     fq = front_series(name).set_index("TRADEDATE")
     j = fq.join(f[["CLOSE", "f", "VALUE"]].rename(columns={"CLOSE": "perp", "VALUE": "perp_value"}), how="inner")
     m = units(j["CLOSE"] / j["perp"])
@@ -137,11 +152,12 @@ def perp_vs_quarterly(perp: str, name: str, cfg: dict[str, Any], margins: dict[s
         basis = r["CLOSE"] / (m * r["perp"]) - 1
         expected = lookback[t] * n_fund
         realized_f = cum_f[te] - cum_f[t]
-        long_perp = (x["perp"] - r["perp"]) / r["perp"] - realized_f - (x["CLOSE"] - r["CLOSE"]) / (m * r["perp"])
+        div_adj = (cum_div[te] - cum_div[t]) / r["perp"]
+        long_perp = (x["perp"] - r["perp"]) / r["perp"] - realized_f + div_adj - (x["CLOSE"] - r["CLOSE"]) / (m * r["perp"])
         d = 1.0 if basis - expected > 0 else -1.0
         capital = (margins[perp] + margins[name]) * (1 + c["reserve"])
         row = {"date": t, "pair": f"{perp}-{name}", "quarterly": r["SECID"], "exit": te, "days": days, "basis": basis,
-               "expected_funding": expected, "realized_funding": realized_f, "direction": d, "gross": d * long_perp,
+               "expected_funding": expected, "realized_funding": realized_f, "dividend_adj": div_adj, "direction": d, "gross": d * long_perp,
                "capital_per_notional": capital, "rusfar": rusfar.asof(t),
                "adv_min_rub": min(r["VALUE"], r["perp_value"])}
         for b, cost in cost_bps.items():

@@ -1,0 +1,45 @@
+{
+ "utc": "2026-10-28T10:16:03+00:00",
+ "run": "20261028T101154Z",
+ "freeze": {
+  "code_sha256": "4d09868067c159a067d9868c799a7cc11b39005ed1781853642b5a2bad907256",
+  "config_changed": true,
+  "config_file_sha256": "962331b06a714ef3618dac5db3757e223e10d3aff33854e8daf0722942f47b4e",
+  "event": "freeze",
+  "reason": "follow-up: ISS dividends endpoint returns no payouts; SBER/GAZP record dates from configs/dividends_manual.csv (source per row); discarded incomplete run 20261028T100647Z (SBERF/GAZPF dividends missing)",
+  "section_sha256": "3dbbacf81830854dceb4cc8441caae97023d1ddad5a0554571f168111bd894a5",
+  "utc": "2026-10-28T10:11:46+00:00"
+ },
+ "config": {
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM1_frozen.yaml",
+  "config_file_sha256": "962331b06a714ef3618dac5db3757e223e10d3aff33854e8daf0722942f47b4e",
+  "section_sha256": "3dbbacf81830854dceb4cc8441caae97023d1ddad5a0554571f168111bd894a5"
+ },
+ "code_sha256": "4d09868067c159a067d9868c799a7cc11b39005ed1781853642b5a2bad907256",
+ "git": "6c051e509e177b3f82d54f1f0d11b1db3c56e748",
+ "python": "3.14.7",
+ "plots": [
+  "plot_1_p_star_vs_bybit.png",
+  "plot_2_costs_vs_bybit.png",
+  "plot_3_carry_vs_rusfar.png",
+  "plot_4_ic_vs_bybit.png"
+ ],
+ "files": {
+  "book_economics.csv": "df5ed717b1cd523cc9ae837a1f3a5e675153897d44348929634dd3ee0e7c2737",
+  "book_ic.csv": "c420ac3d232ff13c488eb2e6b5ec8bd06a9dccd8898c17c6175f75aa952ab1e5",
+  "book_sanity.csv": "7a45d46dbe2885b294244830ece8fcac496f1bc6e8af22360cd310100329c06e",
+  "book_spread.csv": "6af42299618fcc00c1657878106756de11cf8271f5a37e06d97281f53722f866",
+  "carry_criterion.csv": "24b9bc1eecf72e31d54fb657e0ad1e758cb11229d0814a3f739252ff170c8997",
+  "carry_funding.csv": "00342b876737386879e9688f1e3cf7951fdf3642b4068f3a59c39fe90cc95999",
+  "carry_funding_daily.csv": "3eb294f55c15c202918abd0ad409d40d760e48776109a62a8b095958ccd9f134",
+  "carry_implied_rate.csv": "d1e819b0ca4738dc981de6e12e8b72ea050e210070bd7c668703975755e01657",
+  "carry_perp_vs_quarterly.csv": "c64c6b1e74664a6c87377db2832c840b0e7009c6a758c271b099775f459887dc",
+  "carry_perp_vs_quarterly_no_dividend_adj.csv": "51e33c2cb05cb1d098bafcbd401e3435495fdcfc6f446b491e694d2c533876dc",
+  "ceiling_by_instrument.csv": "b58bbaf3fc11f31a987bb918203e98dae9b8032d24ce2904d330ae75fa814e0a",
+  "ceiling_criterion.csv": "34463b05947e430be4149992cba0eb1fa27c9e27e253f6d8450532ace4701056",
+  "compare_bybit.csv": "c782fab5bd1e06e281f9d4312ff7a800d1fb3d131ca0eb7d6288478f7cdbdfab",
+  "cost_model.csv": "7f083476080c59d6082b3c328ec4c39bc4754a032027e54d80973b7c6302bbaf",
+  "instruments.csv": "7e78c7bcd824af232de86042985095333bff81a7bfc59d7f55777d157f456995",
+  "regime_edges.csv": "5e9f6634c1dedbcacfeedb3bd5e3fa9f53fbf079d2e9b8969082aa9df230c1e8"
+ }
+}

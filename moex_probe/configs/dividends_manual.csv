@@ -1,0 +1,5 @@
+secid,date,value,source
+SBER,2024-07-11,33.30,"dohod.ru/ik/analytics/dividend/sber, checked 2026-10-28"
+SBER,2025-07-18,34.84,"dohod.ru/ik/analytics/dividend/sber, checked 2026-10-28; date also in MOEX guide 04.2026 example"
+SBER,2026-07-20,37.64,"dohod.ru/ik/analytics/dividend/sber, checked 2026-10-28"
+GAZP,2022-10-11,51.03,"dohod.ru/ik/analytics/dividend/gazp, checked 2026-10-28; no payments 2023-2026"

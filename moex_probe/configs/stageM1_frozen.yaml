@@ -51,6 +51,14 @@ stageM1:
       b_pct0.01:  {pct: 0.01}
       b_pct0.025: {pct: 0.025}
       b_pct0.04:  {pct: 0.04}
+      # follow-up 2026-10-28 (user): Finam base + sensitivity, per contract per side
+      b_finam0.45: {rub: 0.45}   # Finam "Инвестор" 0.45 RUB + 200 RUB/month ("Единый дневной": 0.45 + 177)
+      b_rub0.65:  {rub: 0.65}    # KIT Finance, no monthly fee
+      b_rub0.9:   {rub: 0.9}     # SB-Broker
+      b_rub1.2:   {rub: 1.2}     # BCS, upper bound
+    base_broker: b_finam0.45
+    broker_source: "https://broker.finam.ru/landing/tariffs/, checked 2026-10-28"
+    broker_monthly_fee_rub: 200
     half_spread: "median quoted spread / 2 from the free orderlog sample 2024-10-01 (type B); 1 tick if absent"
     contract_value_window: ["2026-05-01", "2026-07-31"]   # median close x step value, RUB
     bybit_round_trip_bps: {taker_taker: 11.0, maker_taker: 7.5, maker_maker: 4.0}
@@ -62,7 +70,7 @@ stageM1:
     rv_min_periods: 30
     regime_quantiles: [0.333, 0.667]   # edges for month m from all earlier months only (causal)
     min_points_per_phase: 100
-    criterion: {p_star_max: 0.55, scenario: maker_taker, broker: b_rub0.5, max_horizon_min: 60, regime: all,
+    criterion: {p_star_max: 0.55, scenario: maker_taker, broker: b_finam0.45, max_horizon_min: 60, regime: all,
                 both_halves: true}
     bybit_run: microstructure_alpha_probe/runs/screening/20261015T140624Z
 
@@ -73,7 +81,7 @@ stageM1:
     second_horizons: [1, 5, 30]
     grid_step_ms: 1000
     signal_quantile: 0.9               # |OBI L1| top decile = a signal, non-overlapping
-    criterion: {ic_min: 0.05, buffer_ms: 250, share_days_pos: 0.8, broker: b_rub0.5, scenario: maker_taker}
+    criterion: {ic_min: 0.05, buffer_ms: 250, share_days_pos: 0.8, broker: b_finam0.45, scenario: maker_taker}
     bybit_run: microstructure_alpha_probe/runs/stage5/20261015T202130Z
 
   carry:
@@ -97,6 +105,14 @@ stageM1:
     foreign_rates_fred: {USD: SOFR, EUR: ECBESTRVOLWGTTRMDMNRT}
     funding_lookback_days: 20      # expected funding to the roll = mean of the last 20 published values
     reserve: 0.30
+    # follow-up 2026-10-28: dividend adjustment of perpetuals (longs receive, shorts pay; position open at 23:50 of the
+    # trading day before the record date). MOEX guide "Вечные фьючерсы" 04.2026, section 3; presentation fs.moex.com/f/23697
+    dividend_adjustment:
+      IMOEXF: {source: index, secid: IMOEXDIV}        # IMOEXDIV points, non-zero on record dates only
+      # dividend per share (price is per share); ISS securities/{secid}/dividends.json returns no payouts any more
+      # (checked 2026-10-28), so the record dates come from configs/dividends_manual.csv (source per row)
+      SBERF:  {source: manual, secid: SBER}
+      GAZPF:  {source: manual, secid: GAZP}
     capacity_rub: 10000000
     max_adv_share: 0.01
     criterion: {excess_pp: 3.0, share_months: 0.5}   # monthly net return on capital >= RUSFAR + 3 pp in >= 50% of months

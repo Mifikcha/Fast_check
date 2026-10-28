@@ -137,3 +137,17 @@ def test_other_stages_unchanged():
         items.sort()
         assert len(items) == want["n"], (d, len(items), want["n"])
         assert hashlib.sha256(json.dumps(items).encode()).hexdigest() == want["sha256"], d
+
+
+def test_dividend_adjustment_moves_to_previous_trading_day(monkeypatch):
+    days = pd.DatetimeIndex(["2025-07-17", "2025-07-18", "2025-07-21"])
+    d = pd.DataFrame({"date": pd.to_datetime(["2025-07-18", "2025-07-19", "2025-07-20"]), "value": [34.84, 1.0, 2.0]})
+    monkeypatch.setattr(carry, "load", lambda name: d)
+    adj = carry.dividend_adjustment("SBERF", days)
+    assert adj.tolist() == [0.0, 34.84 + 3.0, 0.0]      # Saturday/Sunday record dates count on Friday
+
+
+def test_costs_finam_base_broker():
+    c = CFG["costs"]
+    assert c["base_broker"] == "b_finam0.45" and c["broker_scenarios"]["b_finam0.45"] == {"rub": 0.45}
+    assert CFG["ceiling"]["criterion"]["broker"] == c["base_broker"] == CFG["book"]["criterion"]["broker"]

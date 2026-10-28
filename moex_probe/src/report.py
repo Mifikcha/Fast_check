@@ -84,7 +84,8 @@ def plots(run: Path, ceil: pd.DataFrame, cost: pd.DataFrame, fund_m: pd.DataFram
           cmp: pd.DataFrame, ic: pd.DataFrame | None, cfg: dict[str, Any]) -> list[str]:
     out = []
     # 1. p* by instrument vs Bybit BTC (maker-taker, broker 0.5 RUB, full period, regime all)
-    t = ceil[(ceil["scenario"] == "maker_taker") & (ceil["broker"] == "b_rub0.5") & (ceil["scope"] == "full") & (ceil["regime"] == "all")]
+    base = cfg["costs"]["base_broker"]
+    t = ceil[(ceil["scenario"] == "maker_taker") & (ceil["broker"] == base) & (ceil["scope"] == "full") & (ceil["regime"] == "all")]
     best = t[t["horizon_min"] == 60].nsmallest(4, "p_star")["instrument"].tolist()
     fig, ax = plt.subplots(figsize=(8, 4.8))
     for n, part in t.groupby("instrument"):
@@ -96,13 +97,13 @@ def plots(run: Path, ceil: pd.DataFrame, cost: pd.DataFrame, fund_m: pd.DataFram
     ax.plot(by["horizon_min"], np.minimum(by["p_star_median"], 1.5), color=INK, ls="--", lw=2, label="Bybit BTCUSDT (7,5 б.п.)")
     ax.axhline(0.55, color=PALETTE[7], lw=1, ls=":"), ax.axhline(1.0, color=MUTED, lw=0.8)
     ax.set_xscale("log"), ax.set_xticks(cfg["ceiling"]["horizons_min"], [str(h) for h in cfg["ceiling"]["horizons_min"]])
-    _style(ax, "Нужная точность p* (мейкер-тейкер, брокер 0,5 руб); серые — остальные MOEX", "горизонт, мин", "p* (обрезано на 1,5)")
+    _style(ax, "Нужная точность p* (мейкер-тейкер, брокер Финам 0,45 руб); серые — остальные MOEX", "горизонт, мин", "p* (обрезано на 1,5)")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout(), fig.savefig(run / "plot_1_p_star_vs_bybit.png", dpi=140), plt.close(fig)
     out.append("plot_1_p_star_vs_bybit.png")
 
     # 2. round-trip costs, broker 0.5 RUB
-    c = cost[cost["broker"] == "b_rub0.5"].sort_values("taker_taker")
+    c = cost[cost["broker"] == base].sort_values("taker_taker")
     fig, ax = plt.subplots(figsize=(8, 5.5))
     y = np.arange(len(c))
     ax.barh(y - 0.2, c["taker_taker"], 0.4, color=PALETTE[0], label="тейкер-тейкер")
@@ -110,7 +111,7 @@ def plots(run: Path, ceil: pd.DataFrame, cost: pd.DataFrame, fund_m: pd.DataFram
     for v, lab, col in ((11.0, "Bybit тейкер-тейкер 11", PALETTE[0]), (7.5, "Bybit мейкер-тейкер 7,5", PALETTE[2])):
         ax.axvline(v, color=col, ls="--", lw=1.2), ax.text(v, len(c) - 0.3, lab, fontsize=8, color=col, ha="right")
     ax.set_yticks(y, c["instrument"])
-    _style(ax, "Издержки за круг, б.п. от стоимости контракта (брокер 0,5 руб/контракт)", "б.п.", "")
+    _style(ax, "Издержки за круг, б.п. от стоимости контракта (брокер Финам 0,45 руб/контракт)", "б.п.", "")
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     fig.tight_layout(), fig.savefig(run / "plot_2_costs_vs_bybit.png", dpi=140), plt.close(fig)
     out.append("plot_2_costs_vs_bybit.png")
@@ -193,45 +194,49 @@ def run_all(cfg: dict[str, Any], hashes: dict[str, str], run: Path, what: str = 
     implied = pd.concat([carry.implied_rates(n, s, rates) for n, s in cfg["carry"]["spot"].items()], ignore_index=True)
     implied.to_csv(run / "carry_implied_rate.csv", index=False)
     margins = inst.set_index("name")["margin_frac"].to_dict()
-    pvq = []
+    pvq, pvq_nodiv = [], []
     for perp, q in cfg["carry"]["pairs"].items():
         cb = {br: float(cost[(cost["instrument"] == perp) & (cost["broker"] == br)]["taker_taker"].iloc[0] +
                         cost[(cost["instrument"] == q) & (cost["broker"] == br)]["taker_taker"].iloc[0])
               for br in cfg["costs"]["broker_scenarios"]}
         pvq.append(carry.perp_vs_quarterly(perp, q, cfg, margins, cb, rates))
-    pvq = pd.concat(pvq, ignore_index=True)
+        pvq_nodiv.append(carry.perp_vs_quarterly(perp, q, cfg, margins, cb, rates, with_dividends=False))
+    pvq, pvq_nodiv = pd.concat(pvq, ignore_index=True), pd.concat(pvq_nodiv, ignore_index=True)
     pvq.to_csv(run / "carry_perp_vs_quarterly.csv", index=False)
+    pvq_nodiv.to_csv(run / "carry_perp_vs_quarterly_no_dividend_adj.csv", index=False)
     crit3 = []
-    for pair, part in pvq.groupby("pair"):
-        for br in ("b0", "b_rub0.5"):
+    for (pair, with_div), part in pd.concat([pvq.assign(dividend_adj_in_pnl=True),
+                                             pvq_nodiv.assign(dividend_adj_in_pnl=False)]).groupby(["pair", "dividend_adj_in_pnl"]):
+        for br in (cfg["costs"]["base_broker"], "b0"):
             r = carry.criterion_months(part, f"ret_ann_pct_{br}", cfg, cfg["periods"]["halves_split"])
             adv = part["adv_min_rub"].median()
-            crit3.append({"test": "perp_vs_quarterly", "pair": pair, "broker": br, **r, "median_adv_min_rub": adv,
+            crit3.append({"test": "perp_vs_quarterly", "pair": pair, "dividend_adj_in_pnl": with_div, "broker": br, **r, "median_adv_min_rub": adv,
                           "capacity_rub": cfg["carry"]["max_adv_share"] * adv,
                           "capacity_ok": cfg["carry"]["max_adv_share"] * adv >= cfg["carry"]["capacity_rub"],
                           "mean_ret_ann_pct": float(part[f"ret_ann_pct_{br}"].mean()),
                           "median_ret_ann_pct": float(part[f"ret_ann_pct_{br}"].median())})
     crit3 = pd.DataFrame(crit3)
-    crit3["interesting"] = crit3["interesting_return"] & crit3["capacity_ok"]
+    crit3["interesting"] = crit3["interesting_return"] & crit3["capacity_ok"] & crit3["dividend_adj_in_pnl"]
     crit3.to_csv(run / "carry_criterion.csv", index=False)
 
     cmp = compare.compare(cfg, cost, ceil, b["book_ic"])
     cmp.to_csv(run / "compare_bybit.csv", index=False)
     figs = plots(run, ceil, cost, fund_m, implied, cmp, b["book_ic"], cfg)
 
-    k2 = cfg["book"]["criterion"]
+    k1, k2 = cfg["ceiling"]["criterion"], cfg["book"]["criterion"]
     ic250 = b["book_ic"][(b["book_ic"]["buffer_ms"] == k2["buffer_ms"]) & (b["book_ic"]["feature"] == "obi_l1")]
     e05 = econ[econ["broker"] == k2["broker"]]
     decisions = {
-        "H-M1": {"criterion": "p* <= 0.55, maker-taker, broker 0.5 RUB, h <= 60 min, regime all, H1 and H2",
+        "H-M1": {"criterion": f"p* <= 0.55, maker-taker, broker {k1['broker']}, h <= 60 min, regime all, H1 and H2",
                  "passing_cells": crit1[crit1["pass"]][["instrument", "horizon_min", "H1", "H2"]].to_dict("records"),
                  "interesting": bool(crit1["pass"].any())},
-        "H-M2": {"criterion": "IC >= 0.05 at 250 ms and > 0 in >= 80% days; net per trade > 0 (maker-taker, 0.5 RUB)",
+        "H-M2": {"criterion": f"IC >= 0.05 at 250 ms and > 0 in >= 80% days; net per trade > 0 (maker-taker, {k2['broker']})",
                  "days": 1, "ic_ge_005_instruments": sorted(ic250[ic250["ic"] >= k2["ic_min"]]["instrument"].unique().tolist()),
                  "share_days_testable": False,
                  "net_mt_positive": e05[e05["net_mt_bps"] > 0][["instrument", "horizon", "gross_bps", "net_mt_bps"]].to_dict("records"),
                  "interesting": "not testable on one day (share of days); economics shown descriptively"},
-        "H-M3": {"criterion": "monthly net return on capital >= RUSFAR + 3 pp in >= 50% of months, capacity >= 10 mn RUB",
+        "H-M3": {"criterion": "monthly net return on capital >= RUSFAR + 3 pp in >= 50% of months, capacity >= 10 mn RUB; "
+                           "only rows with the dividend adjustment in P&L count",
                  "rows": crit3.to_dict("records"), "interesting": bool(crit3["interesting"].any())},
     }
     (run / "decisions.json").write_text(json.dumps(decisions, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -243,12 +248,16 @@ def run_all(cfg: dict[str, Any], hashes: dict[str, str], run: Path, what: str = 
 
     (DOCS / "cost_model.md").write_text(
         "# Модель издержек MOEX (Stage M1)\n\n"
-        f"Источник тарифов: {cfg['costs']['tariff_source']}. Мейкер платит 0, тейкер — % от стоимости контракта по группе; "
+        f"Источник тарифов: {cfg['costs']['tariff_source']}. Брокер (базовый, `{cfg['costs']['base_broker']}`): Финам — "
+        f"0,45 руб. за контракт за сторону + {cfg['costs']['broker_monthly_fee_rub']} руб./мес. (тариф «Инвестор»; «Единый дневной» — "
+        f"0,45 руб. + 177 руб./мес.), {cfg['costs']['broker_source']}; абонплата не входит в б.п. за круг и учитывается в лесенке капитала. "
+        "Finam Trade API (api.finam.ru): REST/gRPC, свечи, стакан L2, заявки; доступ по токену из личного кабинета, "
+        "отдельная плата на странице не указана. Мейкер платит 0, тейкер — % от стоимости контракта по группе; "
         "брокер — сетка сценариев за сторону; полуспред — медиана котируемого спреда / 2 по бесплатному ордерлогу 01.10.2024, "
         "переведённая в тики и применённая к цене май–июль 2026; на мейкер-стороне спред не платится (как в Stage 4). "
         "Влияние на цену: медианная глубина лучшей котировки — в `book_spread.csv`; позиции до неё — без импакта. "
         "Сбор за исполнение на экспирации (`execution_fee_bps`) — только если позиция доживает до экспирации.\n\n"
-        f"Прогон `runs/stageM1/{run.name}`.\n\n" + md(cost[cost["broker"].isin(["b0", "b_rub0.5", "b_pct0.025"])][
+        f"Прогон `runs/stageM1/{run.name}`.\n\n" + md(cost[cost["broker"].isin(["b0", cfg["costs"]["base_broker"], "b_rub0.65", "b_rub0.9", "b_rub1.2", "b_pct0.025"])][
             ["instrument", "group", "broker", "value_rub", "taker_fee_bps", "broker_bps_side", "half_spread_bps",
              "taker_taker", "maker_taker", "maker_maker"]], 3) +
         "\n\nBybit BTCUSDT для сравнения: 11 / 7,5 / 4 б.п. за круг (VIP0) + спред 0,012 б.п. (Stage 4).\n", encoding="utf-8")

@@ -3,3 +3,9 @@ utc,step,what,result
 2026-10-28T09:33:39+00:00,fetch,ISS/CBR/FRED research period,26530 requests
 2026-10-28T09:35:07+00:00,run,M1 descriptive screening (all),started 20261028T093507Z
 2026-10-28T09:38:01+00:00,run,M1 descriptive screening (all),done 20261028T093507Z
+2026-10-28T10:06:47+00:00,run,M1 descriptive screening (all),started 20261028T100647Z
+2026-10-28T10:10:53+00:00,run,M1 descriptive screening (all),done 20261028T100647Z
+2026-10-28T10:11:47+00:00,fetch-div,IMOEXDIV + SBER/GAZP dividends (research period),0 requests
+2026-10-28T10:11:54+00:00,run,M1 descriptive screening (all),started 20261028T101154Z
+2026-10-28T10:16:03+00:00,run,M1 descriptive screening (all),done 20261028T101154Z
+2026-10-28T10:17:57+00:00,follow-up,Finam base broker 0.45 RUB + grid 0/0.65/0.9/1.2; dividend adjustment IMOEXF/SBERF/GAZPF in H-M3(c),"run 20261028T101154Z: H-M1 unchanged (11 cells); IMOEXF-MIX 0.50 -> 0.06 of months, H-M3 not interesting"
