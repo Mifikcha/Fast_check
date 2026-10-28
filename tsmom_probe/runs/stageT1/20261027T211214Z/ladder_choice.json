@@ -1,0 +1,15 @@
+{
+ "rule": {
+  "maximize": "mean_log_growth_w",
+  "max_prob_dd": 0.05,
+  "dd_level": 0.5,
+  "max_worst_week": 0.3
+ },
+ "chosen_target_vol": 0.25,
+ "eligible": [
+  0.1,
+  0.15,
+  0.2,
+  0.25
+ ]
+}

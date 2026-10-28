@@ -1,0 +1,178 @@
+{
+ "utc": "2026-10-27T18:48:46+00:00",
+ "rows": [
+  {
+   "source": "Binance archive klines 1d (USDT perps)",
+   "ok": true,
+   "detail": "900 symbols with files in 2019-09..2026-09; first month 2020-01; delisted (last file before 2026-09): 31"
+  },
+  {
+   "source": "Binance archive klines_1h BTCUSDT",
+   "ok": true,
+   "detail": "81 months 2020-01..2026-09"
+  },
+  {
+   "source": "Binance archive mark_1h BTCUSDT",
+   "ok": true,
+   "detail": "81 months 2020-01..2026-09"
+  },
+  {
+   "source": "Binance archive funding BTCUSDT",
+   "ok": true,
+   "detail": "81 months 2020-01..2026-09"
+  },
+  {
+   "source": "Binance archive klines_1h LUNAUSDT (delisted 2022)",
+   "ok": true,
+   "detail": "17 months 2021-01..2022-05"
+  },
+  {
+   "source": "Binance archive funding LUNAUSDT (delisted 2022)",
+   "ok": true,
+   "detail": "17 months 2021-01..2022-05"
+  },
+  {
+   "source": "Binance .CHECKSUM files",
+   "ok": true,
+   "detail": "512a1d725c8df97a1bbbee4f118e730e9628500a8f271c9e59d2a7fc5fbfcfcc  BTCUSDT-1h-202"
+  },
+  {
+   "source": "Binance REST fundingRate",
+   "ok": true,
+   "detail": "[{\"symbol\":\"BTCUSDT\",\"fundingTime\":1793088000001,\"fundingRate\":\"0.00008696\",\"markPrice\":\"79770.00000"
+  },
+  {
+   "source": "Binance REST klines",
+   "ok": true,
+   "detail": "[[1792972800000,\"80114.30\",\"80819.40\",\"79321.80\",\"80115.90\",\"131321.137\",1793059199999,\"10510536859."
+  },
+  {
+   "source": "Binance REST markPriceKlines",
+   "ok": true,
+   "detail": "[[1793120400000,\"80638.64838406\",\"80800.10000000\",\"80472.60000000\",\"80472.70000000\",\"0\",179312399999"
+  },
+  {
+   "source": "Bybit REST instruments-info",
+   "ok": true,
+   "detail": "lotSizeFilter present"
+  },
+  {
+   "source": "Bybit local F2 hourly klines (last)",
+   "ok": true,
+   "detail": "80 symbols, 2021-10-01..2026-10-23 23:00"
+  },
+  {
+   "source": "Bybit local F2 funding",
+   "ok": true,
+   "detail": "80 symbols, 2021-07-08..2026-10-23 20:00"
+  },
+  {
+   "source": "Stage 4 spread_depth.csv",
+   "ok": true,
+   "detail": "80 symbols"
+  }
+ ],
+ "delisted_examples": [
+  {
+   "symbol": "LENDUSDT",
+   "first": "2020-07",
+   "last": "2020-11",
+   "months": 5
+  },
+  {
+   "symbol": "DOTECOUSDT",
+   "first": "2021-01",
+   "last": "2021-02",
+   "months": 2
+  },
+  {
+   "symbol": "BZRXUSDT",
+   "first": "2020-09",
+   "last": "2021-12",
+   "months": 16
+  },
+  {
+   "symbol": "BTTUSDT",
+   "first": "2021-04",
+   "last": "2022-01",
+   "months": 10
+  },
+  {
+   "symbol": "NUUSDT",
+   "first": "2021-10",
+   "last": "2022-02",
+   "months": 5
+  },
+  {
+   "symbol": "KEEPUSDT",
+   "first": "2021-06",
+   "last": "2022-02",
+   "months": 9
+  },
+  {
+   "symbol": "1000BTTCUSDT",
+   "first": "2022-01",
+   "last": "2022-04",
+   "months": 4
+  },
+  {
+   "symbol": "YFIIUSDT",
+   "first": "2020-09",
+   "last": "2022-04",
+   "months": 20
+  },
+  {
+   "symbol": "LUNAUSDT",
+   "first": "2021-01",
+   "last": "2022-05",
+   "months": 17
+  },
+  {
+   "symbol": "AKROUSDT",
+   "first": "2021-01",
+   "last": "2022-05",
+   "months": 17
+  },
+  {
+   "symbol": "ANCUSDT",
+   "first": "2022-03",
+   "last": "2022-05",
+   "months": 3
+  },
+  {
+   "symbol": "DODOUSDT",
+   "first": "2021-02",
+   "last": "2022-05",
+   "months": 16
+  },
+  {
+   "symbol": "HNTUSDT",
+   "first": "2020-09",
+   "last": "2024-05",
+   "months": 45
+  },
+  {
+   "symbol": "BLUEBIRDUSDT",
+   "first": "2022-11",
+   "last": "2024-05",
+   "months": 19
+  },
+  {
+   "symbol": "MBLUSDT",
+   "first": "2023-11",
+   "last": "2024-05",
+   "months": 7
+  }
+ ],
+ "n_symbols": 900,
+ "n_delisted": 31,
+ "symbols_by_first_year": {
+  "2020": 81,
+  "2021": 59,
+  "2022": 26,
+  "2023": 99,
+  "2024": 131,
+  "2025": 242,
+  "2026": 262
+ }
+}

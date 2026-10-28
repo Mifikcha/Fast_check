@@ -1,0 +1,89 @@
+# Stage T1 step A — time-series momentum on USDT perpetuals with actual funding (docs/IMPLEMENTATION_PROMPT_TSMOM.md).
+# Frozen by `run_t1.py freeze` before the first P&L; hash of the parsed section -> logs/frozen_hash_T1.txt.
+# After the first P&L (logs/pnl_started.json) this section cannot change; open-holdout refuses a changed config or code.
+stageT1:
+  segments:                                   # Monday signal dates, inclusive
+    warmup:  ["2019-09-01", "2019-12-30"]     # windows and sigma only
+    dev:     ["2020-01-06", "2023-12-25"]
+    embargo: ["2024-01-01", "2024-01-08"]
+    holdout: ["2024-01-15", "2026-10-19"]     # opened once by open-holdout
+  bybit_period: ["2021-10-01", "2026-10-19"]  # G4: second exchange, same rule
+
+  data:
+    binance_archive: https://data.binance.vision
+    binance_listing: https://s3-ap-northeast-1.amazonaws.com/data.binance.vision
+    binance_rest: https://fapi.binance.com     # only for October 2026 (no monthly file yet) and gaps
+    bybit_rest: https://api.bybit.com
+    first_month: "2019-09"
+    last_month: "2026-09"                     # monthly archive; 2026-10-01 .. end_utc via REST
+    end_utc: "2026-10-26T02:00:00Z"           # exclusive; covers the last exit (2026-10-26 01:00) and the 24 h delay of the last week
+    quote: USDT
+    max_requests_per_s: 5
+    f2_clean: .worktrees/stageF2/target_choice_probe/data/clean    # Bybit hourly klines + funding, read only
+    stage4_spread_depth: microstructure_alpha_probe/runs/screening/20261015T140624Z/spread_depth.csv
+    stage4_universe: .worktrees/stageF2/target_choice_probe/data/universe_stage4.csv
+    jump_flag: 0.5                            # |daily simple return| > 50% -> flagged
+
+  universe:
+    top_n: 20
+    turnover_days: 30                         # mean daily quote volume over the past 30 days
+    min_listed_days: 90
+    always: [BTCUSDT, ETHUSDT]
+
+  strategy:
+    windows_days: [7, 28, 84]
+    vol_com_days: 60                          # EWMA centre of mass, sigma_i and covariance (no demeaning, as L11)
+    vol_lookback_days: 730                    # truncation of the EWMA sum; weight at 730 d is (60/61)^730 ~ 6e-6
+    target_vol: 0.20
+    max_gross: 3.0
+    max_abs_weight: 0.5
+    no_trade_frac: 0.25                       # trade i only if |w_t - w_cur| > 0.25 max(|w_t|, 0.02)
+    no_trade_floor: 0.02
+    signal_hour_utc: 0                        # Monday 00:00
+    exec_delay_h: 1                           # open of the 01:00 candle
+    variants:                                 # diagnostics; the decision is on T only
+      D1: {symbols: [BTCUSDT, ETHUSDT]}
+      D2-7: {windows_days: [7]}
+      D2-28: {windows_days: [28]}
+      D2-84: {windows_days: [84]}
+      D3: {long_only: true}
+      D4: {no_trade_frac: 0.0}
+      B1: {benchmark: btc}                    # long BTC perp, weight 1, funding and costs included
+      B2: {benchmark: equal_long}             # equal-weight long universe, same vol target, caps and zone
+
+  costs:
+    taker_bp: 5.5
+    maker_bp: 2.0
+    impact_notionals: [1000, 10000, 50000]    # Stage 4 columns; linear in N from (0,0), extrapolated beyond 50 000 from the 10k-50k slope (flag)
+    impact_col: impact_beyond_touch_median_bps   # beyond the touch: the half-spread is added separately
+    fallback: turnover_decile                 # symbols without a Stage 4 row: median of the Stage 4 decile by turnover
+    delist_cost_mult: 2                       # delisting: close at the last price with 2x taker cost
+    sensitivity: {cost_mult: [1.0, 2.0], delay_h: [1, 24]}
+
+  capital:
+    reference: 100000
+    ladder_usd: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000]
+    ladder_target_vol: [0.10, 0.15, 0.20, 0.25, 0.30, 0.40]
+    default_min_notional: 5.0                 # Bybit minNotionalValue for symbols not listed on Bybit now
+    big_capital_from: 250000
+    max_mean_impact_bp: 2.0
+    margin_headroom: 0.20                     # margin must stay below capital / 1.2 in the worst week
+    pm_shock: {BTCUSDT: 0.15, ETHUSDT: 0.15, other: 0.30}   # portfolio margin approximation: sum |notional| x shock, no netting (conservative)
+
+  metrics:
+    nw_lag: 4
+    boot_block_weeks: 8
+    boot_reps: 10000
+    seed: 20261027
+    dd_horizon_weeks: 156
+    alt_return_apr: 0.05
+    regime_weeks: 26                          # bull/bear = sign of BTC log return over the past 26 weeks, at the signal
+    drop_best: [3, 10]
+    step_choice_rule: {maximize: mean_log_growth_w, max_prob_dd: 0.05, dd_level: 0.50, max_worst_week: 0.30}   # dev only
+
+  go:                                         # T only, target_vol 0.20, capital 100 000, Binance
+    G1: {ci_level: 0.90, min_sharpe: 0.7}
+    G2: {min_apr: 0.10, min_apr_stressed: 0.05, stressed: {cost_mult: 2.0, delay_h: 24}}
+    G3: {min_positive_years: 4, years: [2020, 2021, 2022, 2023, 2024, 2025, 2026], drop_best: 10, max_drawdown: 0.35, loo_top: 3}
+    G4: {min_ratio: 0.5}
+    G5: {min_alpha_vs: B2}

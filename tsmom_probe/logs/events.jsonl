@@ -1,0 +1,25 @@
+{"utc": "2026-10-27T18:43:22+00:00", "kind": "retry", "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/futures/um/monthly/klines/LPTUSDT/1d/&marker=", "attempt": 0, "error": "URLError(ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))"}
+{"utc": "2026-10-27T20:03:53+00:00", "kind": "download", "series": "klines_1d", "symbols": 900, "files": 22252, "skip": 22252}
+{"utc": "2026-10-27T20:06:53+00:00", "kind": "download", "series": "klines_1d", "symbols": 900, "files": 22252, "skip": 22252}
+{"utc": "2026-10-27T20:06:54+00:00", "kind": "rest", "part": "tail", "series": "klines_1d", "symbols": 869, "skip": 864, "ok": 5}
+{"utc": "2026-10-27T20:06:57+00:00", "kind": "rest", "part": "warmup", "series": "klines_1d", "symbols": 11, "ok": 11}
+{"utc": "2026-10-27T20:26:25+00:00", "kind": "download", "series": "klines_1h", "symbols": 269, "files": 2548, "ok": 2548}
+{"utc": "2026-10-27T20:26:31+00:00", "kind": "rest", "part": "tail", "series": "klines_1h", "symbols": 27, "ok": 27}
+{"utc": "2026-10-27T20:44:26+00:00", "kind": "download", "series": "mark_1h", "symbols": 269, "files": 2544, "ok": 2544}
+{"utc": "2026-10-27T20:44:32+00:00", "kind": "rest", "part": "tail", "series": "mark_1h", "symbols": 27, "ok": 27}
+{"utc": "2026-10-27T21:02:24+00:00", "kind": "download", "series": "funding", "symbols": 269, "files": 2538, "ok": 2538}
+{"utc": "2026-10-27T21:02:30+00:00", "kind": "rest", "part": "tail", "series": "funding", "symbols": 27, "ok": 27}
+{"utc": "2026-10-27T21:08:54+00:00", "kind": "http_error", "url": "https://fapi.binance.com/fapi/v1/klines?symbol=AERGOUSDT&startTime=1744761600000&endTime=1744801199999&limit=1000&interval=1h", "code": 400}
+{"utc": "2026-10-27T21:08:54+00:00", "kind": "rest_error", "url": "https://fapi.binance.com/fapi/v1/klines?symbol=AERGOUSDT&startTime=1744761600000&endTime=1744801199999&limit=1000&interval=1h", "error": "<HTTPError 400: 'Bad Request'>"}
+{"utc": "2026-10-27T21:09:05+00:00", "kind": "rest", "part": "gap", "series": "klines_1h", "symbols": 18, "error": 1, "empty": 1, "ok": 23}
+{"utc": "2026-10-27T21:09:17+00:00", "kind": "rest", "part": "gap", "series": "mark_1h", "symbols": 18, "empty": 2, "ok": 23}
+{"utc": "2026-10-27T22:02:57+00:00", "kind": "download", "series": "klines_1h", "symbols": 269, "files": 9448, "skip": 2548, "ok": 6900}
+{"utc": "2026-10-27T22:03:43+00:00", "kind": "rest", "part": "tail", "series": "klines_1h", "symbols": 256, "skip": 27, "ok": 229}
+{"utc": "2026-10-27T22:03:43+00:00", "kind": "download", "series": "mark_1h", "symbols": 269, "files": 2544, "skip": 2544}
+{"utc": "2026-10-27T22:03:43+00:00", "kind": "rest", "part": "tail", "series": "mark_1h", "symbols": 27, "skip": 27}
+{"utc": "2026-10-27T22:47:31+00:00", "kind": "download", "series": "funding", "symbols": 269, "files": 9104, "skip": 2538, "ok": 6566}
+{"utc": "2026-10-27T22:48:17+00:00", "kind": "rest", "part": "tail", "series": "funding", "symbols": 256, "skip": 27, "ok": 229}
+{"utc": "2026-10-27T22:49:50+00:00", "kind": "http_error", "url": "https://fapi.binance.com/fapi/v1/klines?symbol=AERGOUSDT&startTime=1744761600000&endTime=1744801199999&limit=1000&interval=1h", "code": 400}
+{"utc": "2026-10-27T22:49:50+00:00", "kind": "rest_error", "url": "https://fapi.binance.com/fapi/v1/klines?symbol=AERGOUSDT&startTime=1744761600000&endTime=1744801199999&limit=1000&interval=1h", "error": "<HTTPError 400: 'Bad Request'>"}
+{"utc": "2026-10-27T22:50:09+00:00", "kind": "rest", "part": "gap", "series": "klines_1h", "symbols": 26, "ok": 32, "empty": 5, "error": 1}
+{"utc": "2026-10-27T22:50:28+00:00", "kind": "rest", "part": "gap", "series": "mark_1h", "symbols": 26, "ok": 36, "empty": 2}

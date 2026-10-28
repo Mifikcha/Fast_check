@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\All\Acheba\Hope_2\Fast_test\tsmom_probe\scripts\run_t1.py", line 81, in <module>
+    if src.exists():
+    ^^
+  File "E:\All\Acheba\Hope_2\Fast_test\tsmom_probe\scripts\run_t1.py", line 54, in main
+    a = binance.download(http, cfg, "klines_1d", syms)
+  File "E:\All\Acheba\Hope_2\Fast_test\tsmom_probe\src\binance.py", line 125, in download
+    log_event("download", kind=kind, symbols=len(syms), files=len(jobs), **counts)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: log_event() got multiple values for argument 'kind'

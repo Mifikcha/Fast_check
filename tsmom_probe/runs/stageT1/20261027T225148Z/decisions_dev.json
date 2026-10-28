@@ -1,0 +1,38 @@
+{
+ "mode": "dev",
+ "utc": "2026-10-27T22:56:39+00:00",
+ "ladder_choice": {
+  "rule": {
+   "maximize": "mean_log_growth_w",
+   "max_prob_dd": 0.05,
+   "dd_level": 0.5,
+   "max_worst_week": 0.3
+  },
+  "chosen_target_vol": 0.25,
+  "eligible": [
+   0.1,
+   0.15,
+   0.2,
+   0.25
+  ]
+ },
+ "gates": {
+  "G1": {
+   "ci90_mean_lo": -0.0003351600972940708,
+   "sharpe": 0.7928804505952436,
+   "pass": false
+  },
+  "G3_dev_part": {
+   "year_returns": {
+    "2020": 0.26779671637061186,
+    "2021": 0.3684230839050098,
+    "2022": -0.10255706827061883,
+    "2023": 0.09986255505795594
+   },
+   "positive_years": 3,
+   "apr_ex_top10": -0.02528329001872842,
+   "max_dd": 0.28212273495329687,
+   "note": "dev part only; full G3 after the holdout"
+  }
+ }
+}
