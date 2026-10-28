@@ -1,0 +1,35 @@
+{
+ "utc": "2026-10-28T10:31:53+00:00",
+ "run": "20261028T102955Z",
+ "freeze": {
+  "code_sha256": "0062bdc3acb9713176042dbac9441513dd326b90c13302cf01bef9424c96682a",
+  "config_changed": false,
+  "config_file_sha256": "9bec29611e1e13a890407a424135091b361c45cd77bca734313271492069a8af",
+  "event": "freeze",
+  "reason": "after dev run 20261028T102551Z: bugfix 1) S5 one trade a day was divided by h like phase averaging (annual S5 figures understated x h; per-trade and t, i.e. the candidate rule, unaffected); 2) ladder/risk step read NaN days of the union index. Config unchanged; dev rerun, old run kept",
+  "section_sha256": "a41e9b2313b9641e1f7cb29dcadecd8105e024740d84983831310626eb48a9d0",
+  "utc": "2026-10-28T10:29:53+00:00"
+ },
+ "config": {
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM2_frozen.yaml",
+  "config_file_sha256": "9bec29611e1e13a890407a424135091b361c45cd77bca734313271492069a8af",
+  "section_sha256": "a41e9b2313b9641e1f7cb29dcadecd8105e024740d84983831310626eb48a9d0"
+ },
+ "code_sha256": "0062bdc3acb9713176042dbac9441513dd326b90c13302cf01bef9424c96682a",
+ "git": "c3f33494924f3fe209ac4eb19e470c3ad551eadc",
+ "python": "3.14.7",
+ "plots": [
+  "plot_\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430_cells.png"
+ ],
+ "m1_inputs": {
+  "cost_model.csv": "7f083476080c59d6082b3c328ec4c39bc4754a032027e54d80973b7c6302bbaf",
+  "instruments.csv": "7e78c7bcd824af232de86042985095333bff81a7bfc59d7f55777d157f456995"
+ },
+ "files": {
+  "dev_capital_ladder.csv": "0f5ba5107972394d279b01b7849c9253427d097906cd4cb1bfd161486e1e0eeb",
+  "dev_cells.csv": "1be748e410cdcd658476ff2a909b06b32d2e2eb98af214a50bfd9647609093ba",
+  "dev_daily_net_on_capital.csv": "de05d20abdf85446521a94ea0e512e6d27b0356f4eb3ea9d4a0eb00669880237",
+  "dev_risk_steps.csv": "891bf7d902561d0b98debf6b83d66a67315be21055389e45c7a281188a13f41f",
+  "selected.json": "c9e9ec9c9e2a229224f550e5331ec52c045e2de7d4af4d27f9ee23c36109bccd"
+ }
+}

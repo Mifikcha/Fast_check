@@ -1,0 +1,35 @@
+{
+ "utc": "2026-10-28T10:27:43+00:00",
+ "run": "20261028T102551Z",
+ "freeze": {
+  "code_sha256": "71a513fce4a559e2c18a769ad4c4ac03ba999e8b7bb46eaecfd0aac0a7b862ac",
+  "config_changed": false,
+  "config_file_sha256": "9bec29611e1e13a890407a424135091b361c45cd77bca734313271492069a8af",
+  "event": "freeze",
+  "reason": "Stage M2 config and code before the first calculation; S1 relation checked on prices only (exp(e) ~ 31500, daily sd 5 bps)",
+  "section_sha256": "a41e9b2313b9641e1f7cb29dcadecd8105e024740d84983831310626eb48a9d0",
+  "utc": "2026-10-28T10:25:45+00:00"
+ },
+ "config": {
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM2_frozen.yaml",
+  "config_file_sha256": "9bec29611e1e13a890407a424135091b361c45cd77bca734313271492069a8af",
+  "section_sha256": "a41e9b2313b9641e1f7cb29dcadecd8105e024740d84983831310626eb48a9d0"
+ },
+ "code_sha256": "71a513fce4a559e2c18a769ad4c4ac03ba999e8b7bb46eaecfd0aac0a7b862ac",
+ "git": "c3f33494924f3fe209ac4eb19e470c3ad551eadc",
+ "python": "3.14.7",
+ "plots": [
+  "plot_\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430_cells.png"
+ ],
+ "m1_inputs": {
+  "cost_model.csv": "7f083476080c59d6082b3c328ec4c39bc4754a032027e54d80973b7c6302bbaf",
+  "instruments.csv": "7e78c7bcd824af232de86042985095333bff81a7bfc59d7f55777d157f456995"
+ },
+ "files": {
+  "dev_capital_ladder.csv": "8a7057a0a412aca3fb66a65f7a3b8d32c7e35c587d01ed5a32989e33cfd36520",
+  "dev_cells.csv": "cc02914550d0d8f21de0a3f1318445ee8c52ada21178c846e6c535fd6a09ea73",
+  "dev_daily_net_on_capital.csv": "fcd40d50f130fe15d1908bfa27c3e784eab18b4931751f822fbd18bc02c04a3d",
+  "dev_risk_steps.csv": "e605ebdc5e304096aa1e6f54aece7f34770b217327518db521735d8d31288278",
+  "selected.json": "60bd2c69782b2170075af6bf2f64836b3357323eb0fb5bf8d5f04c5b998bde8f"
+ }
+}

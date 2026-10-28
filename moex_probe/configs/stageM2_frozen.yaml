@@ -1,0 +1,74 @@
+# Stage M2 — intraday signal search, 15-60 min, MOEX derivatives. Frozen (`scripts/run_m2.py freeze`) before the first
+# calculation; SHA-256 of the parsed section goes to logs/freeze_M2.jsonl and to every manifest.
+stageM2:
+  periods:
+    dev: ["2022-03-01", "2025-06-30"]        # all choices (S5 sign, best cell, risk step) are made here
+    control: ["2025-07-01", "2026-07-31"]    # opened once (`open-holdout`), only after the dev run
+    reserve_start: "2026-08-01"              # not read in M2 (M3: paper trading + final check)
+
+  data:
+    m1_run: runs/stageM1/20261028T101154Z    # cost_model.csv (Finam base), instruments.csv (value, margin), read only
+    candles: "data/clean/candles_<name>.parquet from M1 (front contract, roll 5 trading days before expiry)"
+    instruments: [Si, RI, MIX, BR, CR, Eu, NG, GD]
+
+  horizons_min: [15, 30, 60]
+  # signal at the close of minute t from data up to t; entry at the open of t+1 (if t+1 has no trade: last price);
+  # exit at the open of t+1+h; entry and exit inside the same session window (no clearing, break or night)
+  hypotheses:
+    S1:   # RTS index = IMOEX in USD: e = ln RI - ln MIX + ln Si (checked on data: daily std of e)
+      targets: {RI: [RI], spread: [RI, MIX, Si]}   # spread = long RI, short MIX, long Si, equal notional per leg
+      window_days: 5                  # mu and sd of e over the previous 5 trading days with the same three contracts
+      signal: "-z(e)"
+      threshold_variant_abs_z: 1.0    # secondary (not in the Holm family): trade only when |z| > 1
+    S2:   # CR and Si through the cross rate
+      targets: {Si: {lead: CR}, CR: {lead: Si}}
+      beta_window_days: 20            # beta of 1-min returns, previous 20 trading days
+      signal: "R_lead(h) - beta * R_target(h)"
+    S3:   # oil -> rouble and index
+      targets: {Si: -1, MIX: 1, RI: 1}
+      signal: "sign * R_BR(h)"
+    S4:   # reversal after a sharp move
+      targets: [Si, RI, MIX, BR, CR, Eu, NG, GD]
+      quantile: 0.9
+      window_days: 20                 # |R(h)| threshold by instrument and clock hour, previous 20 trading days
+      signal: "-sign(R(h)) if |R(h)| >= threshold else 0"
+    S5:   # gap at the main-session open
+      targets: [Si, RI, MIX, BR, CR, Eu, NG, GD]
+      main_open: "10:00"
+      gap: "ln(first trade price at/after 10:00 / last trade of the previous trading day); NaN across contracts"
+      signal: "direction * sign(gap), one trade per day from the open of the next minute; direction fixed on dev"
+
+  trading:
+    position: "sign(signal); one unit per cell = average of h non-overlapping phases (Stage 3) = 1/h unit per minute"
+    execution: taker                  # open of the next minute +- half spread (inside the round trip)
+    maker_entry_reference: {window_min: 5, rule: "limit at the best price; filled only if the price goes strictly beyond the limit within 5 minutes"}
+    capital: "2 x initial margin of all legs (one unit each), today's ISS spec from M1 instruments.csv"
+    delay_variant_min: 1
+
+  costs:
+    base_broker: b_finam0.45          # 0.45 RUB per contract per side (+200 RUB/month in the capital ladder)
+    sensitivity: [b0, b_rub0.65, b_rub0.9, b_rub1.2]
+    scenario: taker_taker             # per leg, from M1 cost_model.csv
+    maker_entry: "maker side = broker only; exit = taker fee + broker + half spread"
+    monthly_fee_rub: 200
+
+  stats:
+    ic: "daily Spearman of signal vs forward h-min return (>= 30 pairs per day); S5: daily signed return instead"
+    newey_west_lag_days: 5
+    holm_family: "S1 x {RI, spread} + S2 x {Si, CR} + S3 x {Si, MIX, RI} + S4 x 8 + S5 x 8, times 3 horizons = 69 cells"
+    candidate: {t_min: 3.0, holm_p_max: 0.05, accuracy_over_p_star_pp: 1.0, net_per_trade_bps_min: 0.0}
+    best_rule: "max dev Sharpe of net daily return among candidates"
+    alternative: RUSFAR
+
+  go:
+    G2: {control_t_min: 2.0, excess_over_rusfar_pp: 10.0, sharpe_min: 1.0}
+    G3: {cost_multiplier: 2.0, drop_best_days: 10, max_drawdown: 0.30}
+    G4: {max_adv_share: 0.01, delay_min: 1}
+
+  ladders:
+    target_vol: [0.10, 0.15, 0.20, 0.25, 0.30]
+    capital_usd: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000]
+    usd_rate: "last CBR USD rate of the research data (2026-07-31)"
+    worst_week_max: 0.30
+    dd50_3y_prob_max: 0.05            # risk step = highest target vol with dev worst week <= 30% and P(DD > 50% in 3y) <= 5%
+    bootstrap: {block_days: 20, reps: 2000, seed: 7}

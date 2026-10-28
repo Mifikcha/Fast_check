@@ -9,3 +9,18 @@ utc,step,what,result
 2026-10-28T10:11:54+00:00,run,M1 descriptive screening (all),started 20261028T101154Z
 2026-10-28T10:16:03+00:00,run,M1 descriptive screening (all),done 20261028T101154Z
 2026-10-28T10:17:57+00:00,follow-up,Finam base broker 0.45 RUB + grid 0/0.65/0.9/1.2; dividend adjustment IMOEXF/SBERF/GAZPF in H-M3(c),"run 20261028T101154Z: H-M1 unchanged (11 cells); IMOEXF-MIX 0.50 -> 0.06 of months, H-M3 not interesting"
+2026-10-28T10:25:51+00:00,M2 dev,69 cells on dev 2022-03-01..2025-06-30,started 20261028T102551Z
+2026-10-28T10:27:43+00:00,M2 dev,69 cells on dev,"done 20261028T102551Z: candidates [], best S1|spread|60"
+2026-10-28T10:29:00+00:00,M2 dev,"S1 secondary netted |z|>1 variant (descriptive, not in Holm)","   target       broker     ann_pct
+0      RI  b_finam0.45 -791.027434
+1      RI           b0 -771.768889
+2  spread  b_finam0.45 -870.029986
+3  spread           b0 -842.423990"
+2026-10-28T10:29:55+00:00,M2 dev,69 cells on dev 2022-03-01..2025-06-30,started 20261028T102955Z
+2026-10-28T10:31:54+00:00,M2 dev,69 cells on dev,"done 20261028T102955Z: candidates [], best S1|spread|60"
+2026-10-28T10:32:10+00:00,M2 dev,"S1 secondary netted |z|>1 variant (descriptive, not in Holm)","   target       broker     ann_pct
+0      RI  b_finam0.45 -791.027434
+1      RI           b0 -771.768889
+2  spread  b_finam0.45 -870.029986
+3  spread           b0 -842.423990"
+2026-10-28T10:33:59+00:00,M2 verdict,dev 20261028T102955Z: 0 candidates of 69,NO-GO without opening the control; reserve not read
