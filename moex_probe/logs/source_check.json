@@ -1,0 +1,284 @@
+{
+ "utc": "2026-10-28T07:42:34.743586+00:00",
+ "sources": [
+  {
+   "source": "ISS 1-min candles, live contract (USDRUBF)",
+   "free": true,
+   "depth": "see borders",
+   "frequency": "1 min (also 10 min, 1 h, 1 d)",
+   "delay": "16 min",
+   "limits": "500 rows per page; anonymous",
+   "note": "last candle 2026-10-28 10:26:00 MSK at 10:42 MSK"
+  },
+  {
+   "source": "ISS 1-min candles, expired contracts (SiM2)",
+   "free": true,
+   "depth": "2020-06-16 10:09:00 .. 2022-06-16 13:59:00",
+   "frequency": "1 min",
+   "delay": "history",
+   "limits": "500 rows per page",
+   "note": "expired contracts keep minute candles"
+  },
+  {
+   "source": "ISS daily history (settle, OI, volume, SWAPRATE = funding of perpetuals)",
+   "free": true,
+   "depth": "from contract start",
+   "frequency": "1 day",
+   "delay": "end of day",
+   "limits": "100 rows per page",
+   "note": "[['2025-01-09', 102.29, 0.10168, 420150]]"
+  },
+  {
+   "source": "ISS order book (orderbook.json)",
+   "free": false,
+   "depth": "n/a",
+   "frequency": "live",
+   "delay": "n/a",
+   "limits": "subscription (MOEX passport / APIM token)",
+   "note": "anonymous answer: not_json"
+  },
+  {
+   "source": "AlgoPack FO tradestats via ISS",
+   "free": false,
+   "depth": "n/a",
+   "frequency": "5 min",
+   "delay": "n/a",
+   "limits": "subscription (MOEX passport / APIM token)",
+   "note": "anonymous answer: not_json"
+  },
+  {
+   "source": "AlgoPack FO obstats via ISS",
+   "free": false,
+   "depth": "n/a",
+   "frequency": "5 min",
+   "delay": "n/a",
+   "limits": "subscription (MOEX passport / APIM token)",
+   "note": "anonymous answer: not_json"
+  },
+  {
+   "source": "ISS anonymous trades, today only",
+   "free": true,
+   "depth": "current day",
+   "frequency": "every trade (with BUYSELL)",
+   "delay": "~15 min for anonymous users",
+   "limits": "page 5000",
+   "note": "no quotes: OFI/OBI impossible; usable only for a free live trade recorder"
+  },
+  {
+   "source": "Free orderlog samples (ftp.moex.com, 'Реестры заявок и сделок')",
+   "free": true,
+   "depth": "one day: 2024-10-01",
+   "frequency": "every order/quote event, ms",
+   "delay": "history",
+   "limits": "Russian Trusted Root CA needed",
+   "note": "OrderLog20241001_A.7z, OrderLog20241001_B.7z"
+  },
+  {
+   "source": "DataShop orderlog (Тип A full book / B top of book / C trades)",
+   "free": false,
+   "depth": "derivatives A, B from 2016-01; C from 2000-11",
+   "frequency": "every event",
+   "delay": "end of day, month minimum",
+   "limits": "A: 15 000 RUB/month market, 4 500 RUB/month instrument; B: 4 500 / 1 500; C: 3 750 RUB/month",
+   "note": "https://www.moex.com/ru/orders?orderlogs, read 2026-10-28, prices without VAT"
+  },
+  {
+   "source": "Real-time 'Ход торгов' (5x5 book for futures)",
+   "free": false,
+   "depth": "live",
+   "frequency": "live",
+   "delay": "0",
+   "limits": "6 200 RUB/month (1-3 months)",
+   "note": "https://www.moex.com/ru/orders?realtime, read 2026-10-28"
+  },
+  {
+   "source": "CBR official FX (XML_dynamic)",
+   "free": true,
+   "depth": "2022-03 .. today",
+   "frequency": "1 day",
+   "delay": "1 day",
+   "limits": "none observed",
+   "note": "not_json"
+  },
+  {
+   "source": "CBR key rate",
+   "free": true,
+   "depth": "2022-03 .. today",
+   "frequency": "1 day",
+   "delay": "1 day",
+   "limits": "none observed",
+   "note": "not_json"
+  },
+  {
+   "source": "RUSFAR (ISS index)",
+   "free": true,
+   "depth": "2022-03 .. today",
+   "frequency": "1 day",
+   "delay": "1 day",
+   "limits": "none observed",
+   "note": "json"
+  },
+  {
+   "source": "RUSFARCNY (ISS index)",
+   "free": true,
+   "depth": "2022-03 .. today",
+   "frequency": "1 day",
+   "delay": "1 day",
+   "limits": "none observed",
+   "note": "json"
+  },
+  {
+   "source": "FRED SOFR / ESTR",
+   "free": true,
+   "depth": "2022-03 .. today",
+   "frequency": "1 day",
+   "delay": "1 day",
+   "limits": "none observed",
+   "note": "not_json"
+  },
+  {
+   "source": "Broker API (T-Invest, ALOR, Finam)",
+   "free": null,
+   "depth": "live",
+   "frequency": "book 20-50 levels",
+   "delay": "0",
+   "limits": "needs a read-only token",
+   "note": "user: no token for now (2026-10-28)"
+  }
+ ],
+ "turnover": [
+  {
+   "instrument": "Si",
+   "kind": "quarterly",
+   "value_rub": 8121409488125.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "CR",
+   "kind": "quarterly",
+   "value_rub": 7830608007431.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "BR",
+   "kind": "quarterly",
+   "value_rub": 5232972312485.041,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "MIX",
+   "kind": "quarterly",
+   "value_rub": 4340691968275.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "GD",
+   "kind": "quarterly",
+   "value_rub": 3545697855361.8896,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "CNYRUBF",
+   "kind": "perpetual",
+   "value_rub": 2768466494421.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "IMOEXF",
+   "kind": "perpetual",
+   "value_rub": 1801550917270.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "USDRUBF",
+   "kind": "perpetual",
+   "value_rub": 1511640931660.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "NG",
+   "kind": "quarterly",
+   "value_rub": 1272903021406.1401,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "RI",
+   "kind": "quarterly",
+   "value_rub": 865372528494.8699,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "Eu",
+   "kind": "quarterly",
+   "value_rub": 730124249901.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "SBRF",
+   "kind": "quarterly",
+   "value_rub": 315168078026.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "GLDRUBF",
+   "kind": "perpetual",
+   "value_rub": 306821302424.1,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "GAZR",
+   "kind": "quarterly",
+   "value_rub": 203096141786.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "EURRUBF",
+   "kind": "perpetual",
+   "value_rub": 134341177300.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "SBERF",
+   "kind": "perpetual",
+   "value_rub": 50613162885.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "GAZPF",
+   "kind": "perpetual",
+   "value_rub": 46366664851.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "RGBIF",
+   "kind": "candidate",
+   "value_rub": 17166078900.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  },
+  {
+   "instrument": "SLVRUBF",
+   "kind": "candidate",
+   "value_rub": 6156816163.0,
+   "median_base": 1272903021406.1401,
+   "added": false
+  }
+ ]
+}

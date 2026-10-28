@@ -1,0 +1,44 @@
+{
+ "utc": "2026-10-28T09:38:01+00:00",
+ "run": "20261028T093507Z",
+ "freeze": {
+  "code_sha256": "dd00f484746e6e5939adb96909395a6fdc4adac2615a6c90bb97066c388224b8",
+  "config_changed": false,
+  "config_file_sha256": "581f4ca16d8d6d955dd77e86f4a2b448515920e3726702aa061dce196f8fe9b6",
+  "event": "freeze",
+  "reason": "bugfix: carry.reconcile index name lost after join; config unchanged",
+  "section_sha256": "355166fcc5527d8094c6fd6b0231558b8c1528c5f07f4f6f64bd05727b791696",
+  "utc": "2026-10-28T09:34:28+00:00"
+ },
+ "config": {
+  "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM1_frozen.yaml",
+  "config_file_sha256": "581f4ca16d8d6d955dd77e86f4a2b448515920e3726702aa061dce196f8fe9b6",
+  "section_sha256": "355166fcc5527d8094c6fd6b0231558b8c1528c5f07f4f6f64bd05727b791696"
+ },
+ "code_sha256": "dd00f484746e6e5939adb96909395a6fdc4adac2615a6c90bb97066c388224b8",
+ "git": "29e08fd7f813257d616d6d1d897aadc7ec382eee",
+ "python": "3.14.7",
+ "plots": [
+  "plot_1_p_star_vs_bybit.png",
+  "plot_2_costs_vs_bybit.png",
+  "plot_3_carry_vs_rusfar.png",
+  "plot_4_ic_vs_bybit.png"
+ ],
+ "files": {
+  "book_economics.csv": "2e80e9d33e580e670311b84933398f575cf6a0219e5d826116766178e5b6a29e",
+  "book_ic.csv": "c420ac3d232ff13c488eb2e6b5ec8bd06a9dccd8898c17c6175f75aa952ab1e5",
+  "book_sanity.csv": "7a45d46dbe2885b294244830ece8fcac496f1bc6e8af22360cd310100329c06e",
+  "book_spread.csv": "6af42299618fcc00c1657878106756de11cf8271f5a37e06d97281f53722f866",
+  "carry_criterion.csv": "e093f6da50f7d27673ed7f5fbb848511d1bf4dead0fcb01bcd15ee3fa4e63d7d",
+  "carry_funding.csv": "00342b876737386879e9688f1e3cf7951fdf3642b4068f3a59c39fe90cc95999",
+  "carry_funding_daily.csv": "3eb294f55c15c202918abd0ad409d40d760e48776109a62a8b095958ccd9f134",
+  "carry_implied_rate.csv": "d1e819b0ca4738dc981de6e12e8b72ea050e210070bd7c668703975755e01657",
+  "carry_perp_vs_quarterly.csv": "1ce9d433d04d280e18bb5c442c2bc22523c46782e4527b519e42abd7efff1c8e",
+  "ceiling_by_instrument.csv": "36db993cedc4e76464bad28c880d4611a55b40c299cef1c04057829e54258ce8",
+  "ceiling_criterion.csv": "3db3b7df630b99f049d819af14673e91255c56fc412aa4cba836b0614c547322",
+  "compare_bybit.csv": "7e53179cb5471dfcf3a06bf2e4bad9898a99971dc9b2f496a1dca87b204eb4fe",
+  "cost_model.csv": "f7cd623a040c58fb093fe5b50e3b667953347f0d42f13a9c46d50ae9f790a862",
+  "instruments.csv": "7e78c7bcd824af232de86042985095333bff81a7bfc59d7f55777d157f456995",
+  "regime_edges.csv": "5e9f6634c1dedbcacfeedb3bd5e3fa9f53fbf079d2e9b8969082aa9df230c1e8"
+ }
+}

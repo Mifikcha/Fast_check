@@ -1,0 +1,108 @@
+# Stage M1 — MOEX derivatives pilot. Frozen (`scripts/run_m1.py freeze`) before the first calculation;
+# the SHA-256 of the parsed section goes to logs/freeze_M1.jsonl and to every manifest.
+stageM1:
+  periods:
+    research: ["2022-03-01", "2026-07-31"]   # not earlier than 2022-03-01
+    holdout_start: "2026-08-01"              # reserved for M2: never read in M1
+    halves_split: "2024-05-16"               # H1 < split <= H2 (midpoint of the research period)
+
+  # Quarterly (and monthly BR/NG) = nearest contract, switched 5 trading days before expiry.
+  quarterly:
+    Si:   {asset: Si,   prefix: Si}
+    CR:   {asset: CNY,  prefix: CR}
+    Eu:   {asset: Eu,   prefix: Eu}
+    MIX:  {asset: MIX,  prefix: MX}
+    RI:   {asset: RTS,  prefix: RI}
+    BR:   {asset: BR,   prefix: BR}
+    GD:   {asset: GOLD, prefix: GD}
+    NG:   {asset: NG,   prefix: NG}
+    SBRF: {asset: SBRF, prefix: SR}
+    GAZR: {asset: GAZR, prefix: GZ}
+  perpetual: [USDRUBF, CNYRUBF, EURRUBF, IMOEXF, GLDRUBF, SBERF, GAZPF]
+  roll_trading_days_before_expiry: 5
+  add_rule:                 # new perpetuals, decided before any calculation
+    max_add: 4
+    candidates: "ISS series with expiration 2100-01-01, not *_CLT, not in the list, first trade before the window"
+    turnover_window: ["2026-05-01", "2026-07-31"]   # last research quarter (the holdout is not read)
+    threshold: "candidate VALUE over the window >= median of the base list (17 instruments, quarterly = sum over contracts)"
+  # check-sources 2026-10-28 (logs/source_check.json): median 1.27e12 RUB; RGBIF 1.7e10, SLVRUBF 6.2e9 -> nothing added
+  added_perpetual: []
+
+  sessions_msk:             # returns never cross these windows (clearings 14:00-14:05, 18:50-19:00, night)
+    - ["07:00", "10:00"]
+    - ["10:00", "14:00"]
+    - ["14:05", "18:50"]
+    - ["19:00", "23:50"]
+
+  fetch:
+    candles_interval_min: 1
+    max_requests_per_s: 5
+    ca_files: [certs/russian_trusted_root_ca_pem.crt, certs/russian_trusted_sub_ca_pem.crt]  # moex.com hosts only
+
+  costs:
+    tariff_source: "https://www.moex.com/s93 (Тарифы срочного рынка), checked 2026-10-28"
+    taker_fee_pct: {Валюта: 0.00462, Индексы: 0.0066, Акции: 0.0198, Товары: 0.0132, Процентные: 0.0165, perp_stock: 0.03}
+    maker_fee_pct: 0.0
+    execution_fee_pct: {Валюта: 0.00154, Индексы: 0.0022, Акции: 0.0066, Товары: 0.0044, Процентные: 0.0055}
+    broker_scenarios:       # per side
+      b0:       {rub: 0.0}
+      b_rub0.5: {rub: 0.5}
+      b_rub1:   {rub: 1.0}
+      b_pct0.01:  {pct: 0.01}
+      b_pct0.025: {pct: 0.025}
+      b_pct0.04:  {pct: 0.04}
+    half_spread: "median quoted spread / 2 from the free orderlog sample 2024-10-01 (type B); 1 tick if absent"
+    contract_value_window: ["2026-05-01", "2026-07-31"]   # median close x step value, RUB
+    bybit_round_trip_bps: {taker_taker: 11.0, maker_taker: 7.5, maker_maker: 4.0}
+
+  ceiling:
+    horizons_min: [1, 5, 15, 30, 60, 240]
+    max_phases: 60
+    rv_lookback_min: 60
+    rv_min_periods: 30
+    regime_quantiles: [0.333, 0.667]   # edges for month m from all earlier months only (causal)
+    min_points_per_phase: 100
+    criterion: {p_star_max: 0.55, scenario: maker_taker, broker: b_rub0.5, max_horizon_min: 60, regime: all,
+                both_halves: true}
+    bybit_run: microstructure_alpha_probe/runs/screening/20261015T140624Z
+
+  book:
+    orderlog_sample: data/raw/orderlog_sample/OrderLog20241001_B.7z
+    buffers_ms: [0, 100, 250, 500, 1000]
+    event_horizons: [1, 2, 5, 10]
+    second_horizons: [1, 5, 30]
+    grid_step_ms: 1000
+    signal_quantile: 0.9               # |OBI L1| top decile = a signal, non-overlapping
+    criterion: {ic_min: 0.05, buffer_ms: 250, share_days_pos: 0.8, broker: b_rub0.5, scenario: maker_taker}
+    bybit_run: microstructure_alpha_probe/runs/stage5/20261015T202130Z
+
+  carry:
+    pairs:                  # perpetual vs quarterly; m = units of quarterly per perpetual price (checked on data)
+      USDRUBF: Si
+      CNYRUBF: CR
+      EURRUBF: Eu
+      IMOEXF: MIX
+      SBERF: SBRF
+      GAZPF: GAZR
+    spot:                   # for implied rates; USD/EUR exchange spot stopped 2024-06-12 -> CBR official rate
+      Si:   {source: cbr, code: R01235}
+      Eu:   {source: cbr, code: R01239}
+      CR:   {source: iss, engine: currency, market: selt, board: CETS, secid: CNYRUB_TOM}
+      MIX:  {source: iss, engine: stock, market: index, secid: IMOEX}
+      SBRF: {source: iss, engine: stock, market: shares, board: TQBR, secid: SBER}
+      GAZR: {source: iss, engine: stock, market: shares, board: TQBR, secid: GAZP}
+    perp_underlying:        # funding reconciliation, MOEX perpetual-futures guide (04.2026)
+      USDRUBF: {spot: Si, K1: 0.001, K2: 0.0015, window: ["10:00", "15:30"], rule: vwap_minus_cbr_next_day}
+      EURRUBF: {spot: Eu, K1: 0.001, K2: 0.0015, window: ["10:00", "15:30"], rule: vwap_minus_cbr_next_day}
+    foreign_rates_fred: {USD: SOFR, EUR: ECBESTRVOLWGTTRMDMNRT}
+    funding_lookback_days: 20      # expected funding to the roll = mean of the last 20 published values
+    reserve: 0.30
+    capacity_rub: 10000000
+    max_adv_share: 0.01
+    criterion: {excess_pp: 3.0, share_months: 0.5}   # monthly net return on capital >= RUSFAR + 3 pp in >= 50% of months
+
+  bybit_reference:          # saved results of earlier stages (read only)
+    stage4_spread_bps_btc: 0.0122
+    F1: "funding carry ~2.3% p.a. on capital even for the oracle"
+    V1: "-11.0% dev / -36.6% holdout p.a."
+    T1: "+14.4% dev / +5.7% holdout p.a."

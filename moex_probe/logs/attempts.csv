@@ -1,0 +1,5 @@
+utc,step,what,result
+2026-10-28T07:43:48+00:00,check-sources,sources + add-rule turnover,added: []
+2026-10-28T09:33:39+00:00,fetch,ISS/CBR/FRED research period,26530 requests
+2026-10-28T09:35:07+00:00,run,M1 descriptive screening (all),started 20261028T093507Z
+2026-10-28T09:38:01+00:00,run,M1 descriptive screening (all),done 20261028T093507Z
