@@ -1,0 +1,16 @@
+{
+ "utc": "2026-11-08T12:03:58+00:00",
+ "segment": "dev",
+ "freeze": {
+  "code_sha256": "1106808dd2ca56510b98831872a25fee70b90a4b5009aadd8a4c71dbed6df800",
+  "config_changed": false,
+  "config_file_sha256": "6981ff905f14cb0cca398b9d291cf2079eec3b6315d677afa5cf96940fb772bb",
+  "event": "freeze",
+  "reason": "refreeze: M3 attempt/event logs moved to logs/attempts_M3.csv, events_M3.jsonl (M1 logs untouched); M1/M2 hash check line-ending-insensitive; first dev run 20261108T115806Z aborted before any result",
+  "section_sha256": "8c8dc9ebc40042dd6d3bad14c6a5e43401136e2154f4fdb8e5273129d8e95e25",
+  "utc": "2026-11-08T12:01:01+00:00"
+ },
+ "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM3_frozen.yaml",
+ "config_file_sha256": "6981ff905f14cb0cca398b9d291cf2079eec3b6315d677afa5cf96940fb772bb",
+ "section_sha256": "8c8dc9ebc40042dd6d3bad14c6a5e43401136e2154f4fdb8e5273129d8e95e25"
+}

@@ -1,0 +1,98 @@
+# Stage M3 — MOEX vs the external market (separated markets). Frozen (`scripts/run_m3.py freeze`) before the first
+# P&L calculation; SHA-256 of the parsed section -> logs/freeze_M3.jsonl and logs/frozen_hash_M3.txt.
+# Owner answers 2026-11-08 (Агент/Нужно тебе/2026-11-08 M3 ...): free substitutes only; external access = crypto exchanges.
+stageM3:
+  periods:
+    data_start: "2022-03-01"
+    dev: ["2022-03-24", "2025-06-30"]
+    control: ["2025-07-01", "2026-11-07"]     # opened once (`open-holdout`), after the dev run
+    regimes:                                   # dev regimes; GO needs > 0 in the last one
+      R1: ["2022-03-24", "2024-06-12"]         # before US sanctions on MOEX/NCC (12.06.2024)
+      R2: ["2024-06-13", "2025-06-30"]
+
+  # Pairs. price_usd = MOEX price in USD per unit of the external asset; both legs equal USD notional.
+  pairs:
+    E1:   # GD (USD per troy oz, 1 oz) vs PAXG perpetual on Bybit (1 PAXG = 1 fine troy oz, USDT)
+      moex: {legs: [GD], price: "GD"}
+      external: {source: bybit_linear, symbol: PAXGUSDT}
+      tradable_by_owner: true
+      gate_evaluated: true
+    E1b:  # GLDRUBF (RUB per gram) / (Si/1000) * 31.1034768 vs the same PAXG perpetual (3 legs)
+      moex: {legs: [GLDRUBF, Si], price: "GLDRUBF * 31.1034768 / (Si / 1000)"}
+      external: {source: bybit_linear, symbol: PAXGUSDT}
+      tradable_by_owner: true
+      gate_evaluated: true
+    E2:   # BR vs Brent: no free minute source (Dukascopy 429, Yahoo 429); daily EIA Europe Brent spot (FRED), reference only
+      moex: {legs: [BR], price: "BR"}
+      external: {source: fred_daily, series: DCOILBRENTEU}
+      tradable_by_owner: false
+      gate_evaluated: false
+    E3:   # MOEX cross USD/CNY = Si / CR / 1000 (same expiry month only) vs FRED DEXCHUS (onshore CNY, noon NY, daily)
+      moex: {legs: [Si, CR], price: "Si / (CR * 1000)"}
+      external: {source: fred_daily, series: DEXCHUS}
+      tradable_by_owner: false
+      gate_evaluated: false
+    E4:   # Si / USDRUBF vs external USD/RUB: no free external quote after 2022 (ECB stopped RUB 2022-03-01) -> no data
+      moex: {legs: [USDRUBF], price: "USDRUBF"}
+      external: {source: none}
+      tradable_by_owner: false
+      gate_evaluated: false
+  oz_grams: 31.1034768
+  second_source: {binance_spot: PAXGUSDT, bybit_spot: PAXGUSDT, check_days: ["2023-03-15", "2024-06-13", "2026-10-21"]}
+
+  quality_gate:            # external price, minutes when MOEX trades
+    max_share_minutes_without_update: 0.30
+    max_median_spread_bps: 50
+    min_history_months: 24
+
+  deviation:
+    window_days: 20                 # median and sigma over the previous 20 MOEX trading days, data strictly before t
+    min_days_same_segment: 5        # norm only from the same contract segment (no mix across rolls); else no signal
+    variants:
+      median: "d = s - median(s over previous 20 days of the segment)"
+      theo:   "d = (s - r_usd * T) - median(same over previous 20 days, across rolls); r_usd = SOFR known at t, T = years to GD expiry"
+    episode_k: 2.0                  # half-life episodes: |d| crosses k*sigma; half-life = minutes until |d| <= |d_entry|/2
+
+  trading:
+    grid_min: 1
+    delay_min: 5                    # entry and exit at prices 5 minutes after the signal minute, both sides trading
+    rule_grid:
+      k: [1.5, 2.0, 3.0]
+      exit_at_sigma: [0.0, 0.5]
+      time_stop_days: [5, 10]
+    worsen_stop_mult: 2.0
+    max_positions_rule: 1
+    oracle: {max_positions: 3, grid_min: 15}
+    leverage: [2, 5, 10]
+    base_leverage: 5
+    counterparty_scenario: "on event days the external leg is closed at the worst price of the day, MOEX leg at that day's last price"
+
+  capital:
+    moex_margin_frac: {GD: 0.07926, GLDRUBF: 0.10045, Si: 0.15765}   # M1 instruments.csv (today's ISS spec / value)
+    margin_note: "ГО по сегодняшней спецификации ISS (истории ГО в бесплатном ISS нет); в окнах событий x1.5 как стресс"
+    event_margin_mult: 1.5
+    risk_free: {moex_leg: RUSFAR, external_leg: SOFR}
+
+  costs:
+    moex_round_trip_bps: {GD: 2.904, GLDRUBF: 4.904, Si: 1.439}      # M1 cost_model.csv, b_finam0.45, taker_taker
+    moex_source: "runs/stageM1/20261028T101154Z/cost_model.csv; Finam 0.45 RUB/contract + 200 RUB/month"
+    external:
+      taker_fee_bps_side: 5.5       # Bybit derivatives base tier taker 0.055% (non-VIP)
+      funding: "actual Bybit PAXGUSDT funding history (8h, now 4h), paid by longs when positive"
+      half_spread_bps_used: 2.6    # mean over 2022-2025 of the yearly Roll spread / 2 (M3_data_quality.md); live book now 0.01
+    stress_mult: 1.5
+
+  events:                      # +-10 calendar days around each date
+    pause_2022:   {date: "2022-02-28", end: "2022-03-23", note: "MOEX stock market closed; FORTS partially; outside dev"}
+    eu_gold_ban:  {date: "2022-07-21", source: "EU Council, 7th package (ban on Russian gold imports)"}
+    rub_aug_2023: {date: "2023-08-14", source: "Bank of Russia: rouble > 100/USD, extraordinary key rate meeting 15.08.2023"}
+    sanctions_moex_ncc: {date: "2024-06-12", source: "US Treasury OFAC, 12.06.2024: MOEX, NCC, NSD on SDN list"}
+    rub_nov_2024: {date: "2024-11-21", source: "US Treasury 21.11.2024 sanctions on Gazprombank; rouble 114/USD on 27.11.2024"}
+    tariffs_apr_2025: {date: "2025-04-02", source: "US 'reciprocal' tariffs; gold and risk assets volatile"}
+    gold_crash_oct_2025: {date: "2025-10-21", source: "gold -5..6% in one day after a record (control period)"}
+
+  criteria:
+    C2: {oracle_excess_pp_min: 10.0, leverage: 5, median_half_life_h_min: 1.0}
+    C3: {excess_pp_min: 5.0, convergence_excess_pp_min: 5.0, stress_cost_mult: 1.5, drop_best: [1, 3], max_liquidations_L5: 0}
+    C4: "dev rule result with events, counterparty scenario and halted instruments > 0; > 0 in R2"
+    bootstrap: {block: week, n: 2000, seed: 7}

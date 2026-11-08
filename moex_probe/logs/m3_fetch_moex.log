@@ -1,0 +1,146 @@
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:173: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  daily = pd.concat([h for h in hist if not h.empty], ignore_index=True)
+GD done
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:173: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  daily = pd.concat([h for h in hist if not h.empty], ignore_index=True)
+Si done
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:173: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  daily = pd.concat([h for h in hist if not h.empty], ignore_index=True)
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:110: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True)
+CR done
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:173: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  daily = pd.concat([h for h in hist if not h.empty], ignore_index=True)
+BR done
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:110: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True)
+GLDRUBF done
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\iss.py:110: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  out = pd.concat(frames, ignore_index=True)
+USDRUBF done
+Traceback (most recent call last):
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\scripts\run_m3.py", line 32, in <module>
+    main()
+    ~~~~^^
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\scripts\run_m3.py", line 23, in main
+    m3_data.moex(Http(max_per_s=5), cfg)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\m3_data.py", line 59, in moex
+    rates = pd.concat([cbr.iss_index(http, "RUSFAR", mc), cbr.fred(http, "SOFR", mc)], axis=1)
+                                                          ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\cbr.py", line 57, in fred
+    df = pd.read_csv(io.StringIO(_get(http, url, f"fred_{series_id}_{a.date()}_{b.date()}.json.gz")))
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\cbr.py", line 18, in _get
+    body = http.get(url)
+  File "E:\All\Acheba\Hope_2\Fast_test\moex_probe\src\common.py", line 161, in get
+    raise RuntimeError(f"gave up after retries: {url}")
+RuntimeError: gave up after retries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07

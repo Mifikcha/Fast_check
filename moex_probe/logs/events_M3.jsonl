@@ -1,0 +1,10 @@
+{"utc": "2026-11-08T11:35:29+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 0, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:36:30+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 1, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:37:33+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 2, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:38:38+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 3, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:39:47+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 4, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:41:06+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 5, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:42:44+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 6, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:44:58+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 7, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:48:21+00:00", "kind": "retry", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07", "attempt": 8, "error": "TimeoutError('The read operation timed out')"}
+{"utc": "2026-11-08T11:50:44+00:00", "kind": "gave_up", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2022-02-19&coed=2026-11-07"}

@@ -1,0 +1,22 @@
+{
+ "E1_median": {
+  "k": 2.0,
+  "exit_at_sigma": 0.0,
+  "time_stop_days": 10
+ },
+ "E1_theo": {
+  "k": 1.5,
+  "exit_at_sigma": 0.0,
+  "time_stop_days": 10
+ },
+ "E1b_median": {
+  "k": 2.0,
+  "exit_at_sigma": 0.0,
+  "time_stop_days": 10
+ },
+ "E1b_theo": {
+  "k": 2.0,
+  "exit_at_sigma": 0.5,
+  "time_stop_days": 10
+ }
+}

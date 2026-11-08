@@ -1,0 +1,16 @@
+{
+ "utc": "2026-11-08T12:08:06+00:00",
+ "segment": "dev",
+ "freeze": {
+  "code_sha256": "68e535f15119540fbcbf62fdd5a85e144715d3c2571547303526498a07f4f5a7",
+  "config_changed": false,
+  "config_file_sha256": "6981ff905f14cb0cca398b9d291cf2079eec3b6315d677afa5cf96940fb772bb",
+  "event": "freeze",
+  "reason": "v2 after seeing dev v1 (20261108T120102Z): fixes, not tuning — (1) common minute now requires an external trade (volume>0), as the frozen text 'only minutes when both sides trade' says; v1 used stale zero-volume PAXG closes; (2) E1b annualisation from its first valid day (GLDRUBF from 2023-07), v1 divided by the full dev span. Config section unchanged; v1 kept",
+  "section_sha256": "8c8dc9ebc40042dd6d3bad14c6a5e43401136e2154f4fdb8e5273129d8e95e25",
+  "utc": "2026-11-08T12:06:16+00:00"
+ },
+ "config_path": "E:\\All\\Acheba\\Hope_2\\Fast_test\\moex_probe\\configs\\stageM3_frozen.yaml",
+ "config_file_sha256": "6981ff905f14cb0cca398b9d291cf2079eec3b6315d677afa5cf96940fb772bb",
+ "section_sha256": "8c8dc9ebc40042dd6d3bad14c6a5e43401136e2154f4fdb8e5273129d8e95e25"
+}
