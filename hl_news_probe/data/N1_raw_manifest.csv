@@ -1,0 +1,889 @@
+utc_fetched,path,source,bytes,sha256
+2026-11-09T03:51:19+00:00,data/raw/hl/meta/metaAndAssetCtxs_xyz_20261109T035119Z.json,HL info metaAndAssetCtxs dex=xyz,69654,449b2b634fdd95307f1380abe85bdd09a8a5db3fdba791c2bda5a32488dda1cf
+2026-11-09T03:51:20+00:00,data/raw/hl/candles/1m/xyz_AAOI.json,HL candleSnapshot xyz:AAOI 1m,783232,4234eba707b81d58216fbe2e92db6b20f04e899df29c79980c883c3298c4b494
+2026-11-09T03:51:21+00:00,data/raw/hl/candles/15m/xyz_AAOI.json,HL candleSnapshot xyz:AAOI 15m,769752,f62b8aecb3328ceb7b2cfb4a1eed0885bec772544f93d1d90093aecb867625c4
+2026-11-09T03:51:22+00:00,data/raw/hl/candles/1h/xyz_AAOI.json,HL candleSnapshot xyz:AAOI 1h,304539,92c72a841371c780f904a86b6a53f370c9d1ed90f4ccbe0b30563f4c464e5143
+2026-11-09T03:51:22+00:00,data/raw/hl/candles/1d/xyz_AAOI.json,HL candleSnapshot xyz:AAOI 1d,13190,be372061a2ca6cca4ac1058210514b05857834bd99e2c84881d9ec0688515545
+2026-11-09T03:51:25+00:00,data/raw/hl/funding/xyz_AAOI.json,HL fundingHistory xyz:AAOI,203251,3ee95dd81519c0f6292e561dc61fd9316ca597f2893c98edc2310e27ba15d9a1
+2026-11-09T03:51:26+00:00,data/raw/hl/candles/1m/xyz_AAPL.json,HL candleSnapshot xyz:AAPL 1m,791051,45a7df9380bafc94aec18f7d54b8aed71ccd6fd026bbd3f55b08d7577a9cacd7
+2026-11-09T03:51:28+00:00,data/raw/hl/candles/15m/xyz_AAPL.json,HL candleSnapshot xyz:AAPL 15m,780095,dc962dc4ad1d7dc557dedd2dd915983a4f9d3e946892facb0803ae94c6b14177
+2026-11-09T03:51:29+00:00,data/raw/hl/candles/1h/xyz_AAPL.json,HL candleSnapshot xyz:AAPL 1h,779046,acca640c1d4ec36cafd699090975399ebc63204e0802aebe8aa8464c3763c114
+2026-11-09T03:51:30+00:00,data/raw/hl/candles/1d/xyz_AAPL.json,HL candleSnapshot xyz:AAPL 1d,56047,89c5342794b1dbac4c012aca1fbafce9a8c019be4bbad38748dfc53917bc8193
+2026-11-09T03:51:42+00:00,data/raw/hl/funding/xyz_AAPL.json,HL fundingHistory xyz:AAPL,867361,33d5e22bba4c1f3c2c69f63fe14e9331fcfc782a9f71d996215095c8ef9c4c3c
+2026-11-09T03:51:42+00:00,data/raw/hl/candles/1m/xyz_ACN.json,HL candleSnapshot xyz:ACN 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:51:43+00:00,data/raw/hl/candles/15m/xyz_ACN.json,HL candleSnapshot xyz:ACN 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:51:43+00:00,data/raw/hl/candles/1h/xyz_ACN.json,HL candleSnapshot xyz:ACN 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:51:44+00:00,data/raw/hl/candles/1d/xyz_ACN.json,HL candleSnapshot xyz:ACN 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:51:44+00:00,data/raw/hl/funding/xyz_ACN.json,HL fundingHistory xyz:ACN,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:51:46+00:00,data/raw/hl/candles/1m/xyz_AMAT.json,HL candleSnapshot xyz:AMAT 1m,785031,419016ec077770645ae5e5745ce263072efbf77ca3f16156d8590c82fc946b5d
+2026-11-09T03:51:47+00:00,data/raw/hl/candles/15m/xyz_AMAT.json,HL candleSnapshot xyz:AMAT 15m,767656,e6c77e323d4771c15c2f8b55a8e3aaf4a3e669863db982d60e895459c75d03a6
+2026-11-09T03:51:49+00:00,data/raw/hl/candles/1h/xyz_AMAT.json,HL candleSnapshot xyz:AMAT 1h,488636,f974e482ef1ee5f95bc69a6dfc00a5cf529d24f86f49eab5c2abddadfe1e8c3b
+2026-11-09T03:51:49+00:00,data/raw/hl/candles/1d/xyz_AMAT.json,HL candleSnapshot xyz:AMAT 1d,21020,63549529fb0dc9aa7104e705f4d0c7803df90335dde468d13809959728999252
+2026-11-09T03:51:54+00:00,data/raw/hl/funding/xyz_AMAT.json,HL fundingHistory xyz:AMAT,326376,67d25f5a293b6abadbd987f2a216e1096b9bbd551fd84fc5e6d90a0bf9f3e7c4
+2026-11-09T03:51:55+00:00,data/raw/hl/candles/1m/xyz_AMD.json,HL candleSnapshot xyz:AMD 1m,785553,0e6f32c8173bd75b8d851c3f00b13ba4c50cd7542c9a5d8bfb6155533c4ab901
+2026-11-09T03:51:56+00:00,data/raw/hl/candles/15m/xyz_AMD.json,HL candleSnapshot xyz:AMD 15m,775074,c0e37b0a3a1474805f270c23e4716d1fdb28afe44b04ec8d6e5e3ace39cda94d
+2026-11-09T03:51:58+00:00,data/raw/hl/candles/1h/xyz_AMD.json,HL candleSnapshot xyz:AMD 1h,774078,717f76a2d2761df157b53ce427407074265fa7664619fa6239498b9b80e4e867
+2026-11-09T03:51:59+00:00,data/raw/hl/candles/1d/xyz_AMD.json,HL candleSnapshot xyz:AMD 1d,53660,e91ba0144f531157861662114fc38a496d4bf6d83fa0da494342871ec05b0236
+2026-11-09T03:52:12+00:00,data/raw/hl/funding/xyz_AMD.json,HL fundingHistory xyz:AMD,825808,7fcc01cc84b3a7ed110e7eac5ca722da72a0c3ab68fd4835ed65fb1c2a3d24d5
+2026-11-09T03:52:13+00:00,data/raw/hl/candles/1m/xyz_AMZN.json,HL candleSnapshot xyz:AMZN 1m,788938,91f2bb16621a8785b5a92604ca5aa89e99e2d6c320c476216107422b923a67c4
+2026-11-09T03:52:14+00:00,data/raw/hl/candles/15m/xyz_AMZN.json,HL candleSnapshot xyz:AMZN 15m,780519,a25a87def94df2b5fb020f8fd2e786cdf819cfeae51cb78c2ae03cd6943206c5
+2026-11-09T03:52:16+00:00,data/raw/hl/candles/1h/xyz_AMZN.json,HL candleSnapshot xyz:AMZN 1h,778728,e0e2c09eaa911f243d44e93c9e606454dfe734e212a032dfff55087402242f61
+2026-11-09T03:52:16+00:00,data/raw/hl/candles/1d/xyz_AMZN.json,HL candleSnapshot xyz:AMZN 1d,56602,7b9f5199818d90eccf46e9e354b7eceda392cde2d2961b80ab5e00a02062f60e
+2026-11-09T03:52:30+00:00,data/raw/hl/funding/xyz_AMZN.json,HL fundingHistory xyz:AMZN,870455,12ad83500a0d4b5030243df8d85d4e45be91057e0f482e6808b9574c69eb5148
+2026-11-09T03:52:31+00:00,data/raw/hl/candles/1m/xyz_ARM.json,HL candleSnapshot xyz:ARM 1m,755993,74e630cb23cd135e627abaeb1494699fd8f5723886661ba6634533c2cf1fffb4
+2026-11-09T03:52:32+00:00,data/raw/hl/candles/15m/xyz_ARM.json,HL candleSnapshot xyz:ARM 15m,761585,55fe79be863d64d906f490c309e5c8bf519070a0ee9dc6e49e074511209978c7
+2026-11-09T03:52:34+00:00,data/raw/hl/candles/1h/xyz_ARM.json,HL candleSnapshot xyz:ARM 1h,628259,db61548860a377a3f28c263b398f7f598d743407d78762f54f7a6b9159e71977
+2026-11-09T03:52:34+00:00,data/raw/hl/candles/1d/xyz_ARM.json,HL candleSnapshot xyz:ARM 1d,26942,a97136d0fb94e9c4c593c041c43bfdb11524a4264503fd194f5dd2357a8c3da9
+2026-11-09T03:52:40+00:00,data/raw/hl/funding/xyz_ARM.json,HL fundingHistory xyz:ARM,417441,7f670819f66e13c67ba924af2c77a2d203e4bfdaf7b91ae42383523c943f73ef
+2026-11-09T03:52:42+00:00,data/raw/hl/candles/1m/xyz_ASML.json,HL candleSnapshot xyz:ASML 1m,759148,cfb0f36e676ddd26a3812db43c60b3b1466b7298e92479819e01a912e89af298
+2026-11-09T03:52:43+00:00,data/raw/hl/candles/15m/xyz_ASML.json,HL candleSnapshot xyz:ASML 15m,767037,eaf50f455b0ce96f96a5feee9e36f54967cd3ab00492868337663b549a80737f
+2026-11-09T03:52:44+00:00,data/raw/hl/candles/1h/xyz_ASML.json,HL candleSnapshot xyz:ASML 1h,602292,7523b4e76288983a392cee102667baa2293f74d4c4e423bce71192a96fec63fb
+2026-11-09T03:52:45+00:00,data/raw/hl/candles/1d/xyz_ASML.json,HL candleSnapshot xyz:ASML 1d,25831,e2b5b26311bed8fb31ec44e28f0830a0951ce828d63257df1202832c60151067
+2026-11-09T03:52:55+00:00,data/raw/hl/funding/xyz_ASML.json,HL fundingHistory xyz:ASML,401837,78977237da8e8505766745bc743267ecee62bb754db9a0ae71f2891ff59acfd9
+2026-11-09T03:52:59+00:00,data/raw/hl/candles/1m/xyz_AVGO.json,HL candleSnapshot xyz:AVGO 1m,754663,e67f9b55f17e623e6ac7e28f7fbca62d5531876c0958693a51cd71c0b99a468e
+2026-11-09T03:53:03+00:00,data/raw/hl/candles/15m/xyz_AVGO.json,HL candleSnapshot xyz:AVGO 15m,765989,a5fa45f22b5526c30c57b0a75952be8783071cee6501c2811ec9d7c4211e6624
+2026-11-09T03:53:04+00:00,data/raw/hl/candles/1h/xyz_AVGO.json,HL candleSnapshot xyz:AVGO 1h,583769,cbd6054956b1c90da2fd8c3a1d22301f0c1eade9dbd1df892c720536b2bf3571
+2026-11-09T03:53:05+00:00,data/raw/hl/candles/1d/xyz_AVGO.json,HL candleSnapshot xyz:AVGO 1d,25042,199197a16df4deef1c5baa0ce37d2ffa56acf3bd466de15652d7715f4bec7dcb
+2026-11-09T03:53:11+00:00,data/raw/hl/funding/xyz_AVGO.json,HL fundingHistory xyz:AVGO,389464,0ef65d9161db577bd3a2ba4d5cf82f66d04232a9de635483fcc9b0fd26e2733b
+2026-11-09T03:53:13+00:00,data/raw/hl/candles/1m/xyz_BABA.json,HL candleSnapshot xyz:BABA 1m,778948,ae4108f9754086218c062884625f8f33b9f1a2b496edc4793c2e5ea62cd03953
+2026-11-09T03:53:15+00:00,data/raw/hl/candles/15m/xyz_BABA.json,HL candleSnapshot xyz:BABA 15m,772419,6e25105f91be926793976e8e8943f3ee27eabf7699cf2499266485b5faac6484
+2026-11-09T03:53:16+00:00,data/raw/hl/candles/1h/xyz_BABA.json,HL candleSnapshot xyz:BABA 1h,773379,73085b4ccef55c798288a0caad5a7d8f6ab4ec214e381c9de91a66f0d1abddc9
+2026-11-09T03:53:17+00:00,data/raw/hl/candles/1d/xyz_BABA.json,HL candleSnapshot xyz:BABA 1d,47153,6461635c259001c62c3b4c5dcb3d93ecb3b1ab32c9c6bf7deb0111feed3274d0
+2026-11-09T03:53:27+00:00,data/raw/hl/funding/xyz_BABA.json,HL fundingHistory xyz:BABA,731026,ed5c385c9c5147349227994a46d0efce9cd0826bfe705f2c21f8109579207a94
+2026-11-09T03:53:28+00:00,data/raw/hl/candles/1m/xyz_BE.json,HL candleSnapshot xyz:BE 1m,744267,0d02ceb9fc84fbd1664e8d99f819b358bb1bb9f760bb08f293e0f5111c2cb9df
+2026-11-09T03:53:30+00:00,data/raw/hl/candles/15m/xyz_BE.json,HL candleSnapshot xyz:BE 15m,758222,ab108f40580affdd7b55ec812c723673f647a37701e72849b3266c3771cadb3b
+2026-11-09T03:53:31+00:00,data/raw/hl/candles/1h/xyz_BE.json,HL candleSnapshot xyz:BE 1h,508496,617f25215ba70fc0ae465b74e6f33d28190fc3c149be33b8fe405c34564f2465
+2026-11-09T03:53:31+00:00,data/raw/hl/candles/1d/xyz_BE.json,HL candleSnapshot xyz:BE 1d,21889,5954b7987c82db2f887d357cf2f6b107fb739feaa9016f0cba86362876343613
+2026-11-09T03:53:36+00:00,data/raw/hl/funding/xyz_BE.json,HL fundingHistory xyz:BE,336842,86c768cf7f052d319cf00975c07b97492543ef02f628012ae8fb0fa715fda785
+2026-11-09T03:53:38+00:00,data/raw/hl/candles/1m/xyz_BMNR.json,HL candleSnapshot xyz:BMNR 1m,775631,576e2daff426354f1be1208a20ef693d02376792f66c168a02c1b69dc750428b
+2026-11-09T03:53:40+00:00,data/raw/hl/candles/15m/xyz_BMNR.json,HL candleSnapshot xyz:BMNR 15m,763923,cad7160ff7385384f4cf6e1582af9b1980e4745b5ec56136318096a4ba3624e5
+2026-11-09T03:53:41+00:00,data/raw/hl/candles/1h/xyz_BMNR.json,HL candleSnapshot xyz:BMNR 1h,239913,98776c220c2ec0dac11bd155fc9ce4b55b94108190978b3be255fcbb41325aba
+2026-11-09T03:53:42+00:00,data/raw/hl/candles/1d/xyz_BMNR.json,HL candleSnapshot xyz:BMNR 1d,10492,57c24792aa92fa61f36e6df85c53af281b73365df54e9b801d58da854d2a3cec
+2026-11-09T03:53:44+00:00,data/raw/hl/funding/xyz_BMNR.json,HL fundingHistory xyz:BMNR,161255,3e53209cd3959cb3c579e83246a2a261d5caa08713ab2b1ece14c7445f6d2aec
+2026-11-09T03:53:46+00:00,data/raw/hl/candles/1m/xyz_CBRS.json,HL candleSnapshot xyz:CBRS 1m,761213,978f493c8f21bf114c2f65d5747b275b29a1780b19317799ff042e9ae1a82389
+2026-11-09T03:53:47+00:00,data/raw/hl/candles/15m/xyz_CBRS.json,HL candleSnapshot xyz:CBRS 15m,773610,10436d5aee6c34d1b9e5e9c47abd20bd7b1bacc32fa49bd3f8b14adb26b6ea98
+2026-11-09T03:53:49+00:00,data/raw/hl/candles/1h/xyz_CBRS.json,HL candleSnapshot xyz:CBRS 1h,713625,5618f6c53d5bdc520534644153bcec9dff80054de5fd12a51904832289fa0290
+2026-11-09T03:53:49+00:00,data/raw/hl/candles/1d/xyz_CBRS.json,HL candleSnapshot xyz:CBRS 1d,30492,e1d84e70d889752ee5b1a4562db3ee284a56d73a371c11b28167b37e16c2e3dd
+2026-11-09T03:54:03+00:00,data/raw/hl/funding/xyz_CBRS.json,HL fundingHistory xyz:CBRS,476707,1e27d7fc42d6749791d45a1baeeadf1a6fd60c7f155d76553b9ff8fc89ac4a4d
+2026-11-09T03:54:04+00:00,data/raw/hl/candles/1m/xyz_COIN.json,HL candleSnapshot xyz:COIN 1m,787529,0ecd433c322dafe4c34fb5a754ceed7bf89e64a10b0be845a868c2bfb388dbd0
+2026-11-09T03:54:06+00:00,data/raw/hl/candles/15m/xyz_COIN.json,HL candleSnapshot xyz:COIN 15m,777583,1a8885f87079e8df6e22557080db3f409365b0d2a6f8d66344c82b15881860a5
+2026-11-09T03:54:07+00:00,data/raw/hl/candles/1h/xyz_COIN.json,HL candleSnapshot xyz:COIN 1h,778167,4e8051e766d6451a59fe26c679c1a8cf888f32fbf5545bdf56cf6b6ea139ba3b
+2026-11-09T03:54:08+00:00,data/raw/hl/candles/1d/xyz_COIN.json,HL candleSnapshot xyz:COIN 1d,55468,605a77cf0104811743e8e77eecd8b969971c487043fa5567a38a08be3b98553d
+2026-11-09T03:54:20+00:00,data/raw/hl/funding/xyz_COIN.json,HL fundingHistory xyz:COIN,855936,82218263efe6eb99333f053e5d39837c095aeb9302d0d0e68cfca9832a822534
+2026-11-09T03:54:22+00:00,data/raw/hl/candles/1m/xyz_COST.json,HL candleSnapshot xyz:COST 1m,780364,d154d7bd3a805ee24e71f24e4486e7378cc4f6556e381cf83e2fe9d56067e8a0
+2026-11-09T03:54:23+00:00,data/raw/hl/candles/15m/xyz_COST.json,HL candleSnapshot xyz:COST 15m,765091,699c0c502309f995a226634b831a5e3439ee1d810410cc61118b5f4a0b9aae29
+2026-11-09T03:54:24+00:00,data/raw/hl/candles/1h/xyz_COST.json,HL candleSnapshot xyz:COST 1h,763780,104167b879baffa4bdaf2f082a7a78db507adf8935119e11125fc511cce8a137
+2026-11-09T03:54:25+00:00,data/raw/hl/candles/1d/xyz_COST.json,HL candleSnapshot xyz:COST 1d,35886,39e3ed77226877716c658b98cf0eeb48a1a8e394cf0a5f0c5a373b2e1eeaa51f
+2026-11-09T03:54:32+00:00,data/raw/hl/funding/xyz_COST.json,HL fundingHistory xyz:COST,563988,5d0c0373a7a2f9bd491e208c6097c025a38668a311e47cf3b7d8201d74b10a99
+2026-11-09T03:54:34+00:00,data/raw/hl/candles/1m/xyz_CRCL.json,HL candleSnapshot xyz:CRCL 1m,790214,d9de76b89732e66c2e0a9a54b981c78e6fc9b3ea7edff038c6be1c79f5145bb9
+2026-11-09T03:54:36+00:00,data/raw/hl/candles/15m/xyz_CRCL.json,HL candleSnapshot xyz:CRCL 15m,784996,55bc9a673807f20b6340fa0d188f25c5b316a48fa6dee3c58c84f6d6387d75ca
+2026-11-09T03:54:37+00:00,data/raw/hl/candles/1h/xyz_CRCL.json,HL candleSnapshot xyz:CRCL 1h,784219,ed561ba5e378ffdc6a51453cdd189295adf58335f007fa311034188fe656794b
+2026-11-09T03:54:38+00:00,data/raw/hl/candles/1d/xyz_CRCL.json,HL candleSnapshot xyz:CRCL 1d,52584,3bf1de030d10cf2cbc77bdad678e87eac819ed9f99a44770ad9f7ce71f1430a3
+2026-11-09T03:54:49+00:00,data/raw/hl/funding/xyz_CRCL.json,HL fundingHistory xyz:CRCL,808879,8b02ef40d6c90205a69f5b88a7d8e450d92b5bcd3ec1b463f1df79fed1cdb376
+2026-11-09T03:54:58+00:00,data/raw/hl/candles/1m/xyz_CRWD.json,HL candleSnapshot xyz:CRWD 1m,778169,f4c31cc0fcb438c55b9023dff0c697fdb25093178d4c4b038a6bcbdc3ceac02a
+2026-11-09T03:55:01+00:00,data/raw/hl/candles/15m/xyz_CRWD.json,HL candleSnapshot xyz:CRWD 15m,763725,aafeaffa3c512ff12a530adfc57bc65c506e92c8a1fc4de2de54a8461654372d
+2026-11-09T03:55:03+00:00,data/raw/hl/candles/1h/xyz_CRWD.json,HL candleSnapshot xyz:CRWD 1h,301147,aba3d8a3e8b7fb1f44a8fc749a22ee074d0b574e9a5d89592e40f934ef669bf5
+2026-11-09T03:55:03+00:00,data/raw/hl/candles/1d/xyz_CRWD.json,HL candleSnapshot xyz:CRWD 1d,13089,67e84819d1132e89364d7c6991e05d5ea427bf012e8b2be320c7a0e73d5fa777
+2026-11-09T03:55:06+00:00,data/raw/hl/funding/xyz_CRWD.json,HL fundingHistory xyz:CRWD,203441,87bd1269ed89fe74820c3702d851ced4741b349f0c6d939306e29dda11f8cb86
+2026-11-09T03:55:07+00:00,data/raw/hl/candles/1m/xyz_CRWV.json,HL candleSnapshot xyz:CRWV 1m,777754,348ee2758521a2e0b34e11749b359e230f8d7c323f0cbcf413e5dc51af945780
+2026-11-09T03:55:09+00:00,data/raw/hl/candles/15m/xyz_CRWV.json,HL candleSnapshot xyz:CRWV 15m,773530,5ffaef2cf75111ea46ef4a850a1ffefcd8543faef18bd101dbd452b9ebcd1901
+2026-11-09T03:55:11+00:00,data/raw/hl/candles/1h/xyz_CRWV.json,HL candleSnapshot xyz:CRWV 1h,772292,9461ae36212dd667233bec985c8b78cffd4ae74959df1b4355dafa9b6831bf4f
+2026-11-09T03:55:11+00:00,data/raw/hl/candles/1d/xyz_CRWV.json,HL candleSnapshot xyz:CRWV 1d,45071,375db154142cccbd286eaf0207bb1dc406a3093e56b9bfde6461fce1a5262d0d
+2026-11-09T03:55:23+00:00,data/raw/hl/funding/xyz_CRWV.json,HL fundingHistory xyz:CRWV,704608,f290df0f342b206c1a9b119904ec48acb6a6b3d0de458af66f796e7f9934571c
+2026-11-09T03:55:25+00:00,data/raw/hl/candles/1m/xyz_CVX.json,HL candleSnapshot xyz:CVX 1m,764397,03a9d612b5f020d4959e2fcf4725568b7d33d62a3b906a42070fb2838dd60260
+2026-11-09T03:55:26+00:00,data/raw/hl/candles/15m/xyz_CVX.json,HL candleSnapshot xyz:CVX 15m,750282,b2f53f67f78b57f4c014fb49debf2a1f5eb620761181dfc0b6f1e90f736c4f77
+2026-11-09T03:55:27+00:00,data/raw/hl/candles/1h/xyz_CVX.json,HL candleSnapshot xyz:CVX 1h,187952,57696e0974a3ec734c74ba4d32e3b71e5638b6cf3197d3d1dded24ffad1cfcbe
+2026-11-09T03:55:28+00:00,data/raw/hl/candles/1d/xyz_CVX.json,HL candleSnapshot xyz:CVX 1d,8244,1aaecad9e02a5fb87a3896470d38c8af5c19d32de818be857961f2ac99858e03
+2026-11-09T03:55:30+00:00,data/raw/hl/funding/xyz_CVX.json,HL fundingHistory xyz:CVX,128802,4878455107d8a0957c297e78cdad9b0015a55dfe997e52d86f2497f06338e20e
+2026-11-09T03:55:31+00:00,data/raw/hl/candles/1m/xyz_DELL.json,HL candleSnapshot xyz:DELL 1m,757377,b418cfa5c682b7254e8849809aba79f52b357d4d60436686c72fbc505fcea668
+2026-11-09T03:55:33+00:00,data/raw/hl/candles/15m/xyz_DELL.json,HL candleSnapshot xyz:DELL 15m,766330,2a2894a74e1a27070f2785c9ad2db9d9460d5e8cebb5cff4fea764cfbf1072bd
+2026-11-09T03:55:34+00:00,data/raw/hl/candles/1h/xyz_DELL.json,HL candleSnapshot xyz:DELL 1h,589899,cf2d0a14576d3f6536b140cd28c49a3f8f2c0d3f7a218ed8c8a0dd25df9c7f2f
+2026-11-09T03:55:35+00:00,data/raw/hl/candles/1d/xyz_DELL.json,HL candleSnapshot xyz:DELL 1d,25342,89ff95ee332d33049190aa40774c34346a93a6af0c53603b41c920a563f2a1a2
+2026-11-09T03:55:42+00:00,data/raw/hl/funding/xyz_DELL.json,HL fundingHistory xyz:DELL,396195,38863de2147b7c174eb23f8820aba9d7e4126236521ab680964efa2aa8846f10
+2026-11-09T03:55:43+00:00,data/raw/hl/candles/1m/xyz_GEV.json,HL candleSnapshot xyz:GEV 1m,777094,2226a9ecdcdc14bc8920b66fe5860931831c7235a92f78d0d7c3d7f7b0adfadf
+2026-11-09T03:55:45+00:00,data/raw/hl/candles/15m/xyz_GEV.json,HL candleSnapshot xyz:GEV 15m,756553,fed0325b627b14aad6fde2442dca890bdff006bc9124599db9ebf79e4b82c403
+2026-11-09T03:55:46+00:00,data/raw/hl/candles/1h/xyz_GEV.json,HL candleSnapshot xyz:GEV 1h,345930,2c5a109268b7ee5b8b784487b241a406293ed67c2eef018469fcd99b11e33436
+2026-11-09T03:55:46+00:00,data/raw/hl/candles/1d/xyz_GEV.json,HL candleSnapshot xyz:GEV 1d,14956,b47cf84de54008a3df1e8cc91dae8a1086b63eabbd00d2338e052acf0ff37495
+2026-11-09T03:55:50+00:00,data/raw/hl/funding/xyz_GEV.json,HL fundingHistory xyz:GEV,233281,ed73c3ed513bcfd08c159f1afc2dde87c98b5cb9d5471da41662043a77e652ec
+2026-11-09T03:55:51+00:00,data/raw/hl/candles/1m/xyz_GLW.json,HL candleSnapshot xyz:GLW 1m,766743,19b61046a141d93cac14ae23ea74814d607eb17182c4999b6c604b3140a1863e
+2026-11-09T03:55:51+00:00,data/raw/hl/candles/15m/xyz_GLW.json,HL candleSnapshot xyz:GLW 15m,483225,d1668d0c8fbd3a8060c4f9c6f9fe1de3cb81546067b80d0d8846028d17331554
+2026-11-09T03:56:06+00:00,data/raw/hl/candles/1h/xyz_GLW.json,HL candleSnapshot xyz:GLW 1h,120788,344db3e872abf20f95cc0d7cd44d61335fc3ebb38fa175c139cf145df914c010
+2026-11-09T03:56:06+00:00,data/raw/hl/candles/1d/xyz_GLW.json,HL candleSnapshot xyz:GLW 1d,5374,47135d0c296cbb98f2f085f70c997f5301629d7f6ca4ce9fdf9572f1b3a70146
+2026-11-09T03:56:07+00:00,data/raw/hl/funding/xyz_GLW.json,HL fundingHistory xyz:GLW,81627,5fced006c3d9a72c04ff266f93e60b55fc428d2f2e79b473067770cc7716ccfd
+2026-11-09T03:56:08+00:00,data/raw/hl/candles/1m/xyz_GME.json,HL candleSnapshot xyz:GME 1m,763870,59a132662f72beb13754e39532212fc14d780386a2331ba3d16108d26d615b7d
+2026-11-09T03:56:10+00:00,data/raw/hl/candles/15m/xyz_GME.json,HL candleSnapshot xyz:GME 15m,763063,e4af1b85ee2037f08561e822f375b231554d4fd9fa537b07d0d73ad8afbbfaec
+2026-11-09T03:56:11+00:00,data/raw/hl/candles/1h/xyz_GME.json,HL candleSnapshot xyz:GME 1h,690398,7d65bcc6aab6926a3b806a33a275ca690ce37a4c943a13257f4856d1e5a1a7d0
+2026-11-09T03:56:12+00:00,data/raw/hl/candles/1d/xyz_GME.json,HL candleSnapshot xyz:GME 1d,29580,2128f0902dab4f505dbdda0893063c08d321aeaa442b35293c43a1a7ef18af72
+2026-11-09T03:56:18+00:00,data/raw/hl/funding/xyz_GME.json,HL fundingHistory xyz:GME,461683,0141a5eebcb9d5a06c217632f1275249d26dec59cbc8aa4597c4ce151092584c
+2026-11-09T03:56:20+00:00,data/raw/hl/candles/1m/xyz_GOOGL.json,HL candleSnapshot xyz:GOOGL 1m,799359,adefe2f6b4cc33fb6b3a64903b1cd2e719682278045f71bf2d461a118a63fe62
+2026-11-09T03:56:21+00:00,data/raw/hl/candles/15m/xyz_GOOGL.json,HL candleSnapshot xyz:GOOGL 15m,789031,f4915fbffb8352e026fca05fb4f5b79492d93cea9d2bbd5698602cf4739329e9
+2026-11-09T03:56:22+00:00,data/raw/hl/candles/1h/xyz_GOOGL.json,HL candleSnapshot xyz:GOOGL 1h,786132,8e01a41ecd6a2cf4d8dec1d3211a08d1a4a776bfe3f07846599e9b873e6e5c92
+2026-11-09T03:56:23+00:00,data/raw/hl/candles/1d/xyz_GOOGL.json,HL candleSnapshot xyz:GOOGL 1d,57092,b3442909ed6a4b5ffd9381661af40a5efd0d73633cfaf46d9d286c0cbec47617
+2026-11-09T03:56:36+00:00,data/raw/hl/funding/xyz_GOOGL.json,HL fundingHistory xyz:GOOGL,879920,ae5a4a3fa5d4e7511ac94156af725c4c2337a3e232c08815223efaa30ec32142
+2026-11-09T03:56:38+00:00,data/raw/hl/candles/1m/xyz_HIMS.json,HL candleSnapshot xyz:HIMS 1m,765976,858daa75c804d0eee6fd8ba3564af1b33f7720bad8be8cbe576c18075735903f
+2026-11-09T03:56:39+00:00,data/raw/hl/candles/15m/xyz_HIMS.json,HL candleSnapshot xyz:HIMS 15m,765217,dd3569e489a1d3e67f90eb80e3d2b15e70cc57ca2a082103647f5848ba06d687
+2026-11-09T03:56:40+00:00,data/raw/hl/candles/1h/xyz_HIMS.json,HL candleSnapshot xyz:HIMS 1h,767098,17e9f80e08121f64519f184eb3ef7ce3b7fa22324af25b29200f78f263fa4b11
+2026-11-09T03:56:41+00:00,data/raw/hl/candles/1d/xyz_HIMS.json,HL candleSnapshot xyz:HIMS 1d,36062,389b6a24b777598168342191af55548a1422444d40f1242acd9fa16cc68024a3
+2026-11-09T03:56:49+00:00,data/raw/hl/funding/xyz_HIMS.json,HL fundingHistory xyz:HIMS,563768,83f4188deef108eb0a0f59de86caa5af0bf8f2dad0d8fe9924e0f602d94f0218
+2026-11-09T03:56:50+00:00,data/raw/hl/candles/1m/xyz_HOOD.json,HL candleSnapshot xyz:HOOD 1m,787754,debc59dfc2f07939ccf2fedbd857552cfae868ace0ef984704ce21d8c10fa9d8
+2026-11-09T03:56:52+00:00,data/raw/hl/candles/15m/xyz_HOOD.json,HL candleSnapshot xyz:HOOD 15m,779292,4cf5e33c85a53ed97b04cb5a9d0ed69b93e56300c0131d1007ba6d816648008f
+2026-11-09T03:56:53+00:00,data/raw/hl/candles/1h/xyz_HOOD.json,HL candleSnapshot xyz:HOOD 1h,780038,a10a29fd5ca5d74ac5a0597f9031eb25757f44c4e16bb58afdaf19a841df0a74
+2026-11-09T03:56:53+00:00,data/raw/hl/candles/1d/xyz_HOOD.json,HL candleSnapshot xyz:HOOD 1d,55529,d8e2535ac481dd4ed09f206da8ecfe5c7a8221849a9b2cb596957a99b29c7199
+2026-11-09T03:57:08+00:00,data/raw/hl/funding/xyz_HOOD.json,HL fundingHistory xyz:HOOD,853983,d3165899b758bcaa797794450d73eb78d701ce25c10e1d0d3b080954aed87cf0
+2026-11-09T03:57:09+00:00,data/raw/hl/candles/1m/xyz_IBM.json,HL candleSnapshot xyz:IBM 1m,748883,bed1dffdff96a0c83e0190b65086d725fbb00b1e8bc88d89b8a38fe4f88270a5
+2026-11-09T03:57:11+00:00,data/raw/hl/candles/15m/xyz_IBM.json,HL candleSnapshot xyz:IBM 15m,756791,a7ac9bc5923d5ff4e6611c075eb889e06fc322bd79278e219c7788c10bd43b3a
+2026-11-09T03:57:12+00:00,data/raw/hl/candles/1h/xyz_IBM.json,HL candleSnapshot xyz:IBM 1h,584311,52a6aecaefeae150fefb6a68eb9a46b57e14047c80febfc62c3996f8feafcfe3
+2026-11-09T03:57:13+00:00,data/raw/hl/candles/1d/xyz_IBM.json,HL candleSnapshot xyz:IBM 1d,25119,0706c3eb04dbf63c2143aa1c24d77054ff467371688e14f9b1f4159a9279a60f
+2026-11-09T03:57:19+00:00,data/raw/hl/funding/xyz_IBM.json,HL fundingHistory xyz:IBM,390737,348f00f203ede133055df0792ea729e9a1de9fce97ade2189e00b22130065850
+2026-11-09T03:57:20+00:00,data/raw/hl/candles/1m/xyz_ICE.json,HL candleSnapshot xyz:ICE 1m,771921,0c1081733952fdf894e2feb1e0f5f62f908eaea641d84dd1688333ae9e395122
+2026-11-09T03:57:21+00:00,data/raw/hl/candles/15m/xyz_ICE.json,HL candleSnapshot xyz:ICE 15m,152547,77e05009fd09f5789c571eb1554b9db60d6a4a4ece6530cc59118f5189886676
+2026-11-09T03:57:22+00:00,data/raw/hl/candles/1h/xyz_ICE.json,HL candleSnapshot xyz:ICE 1h,38179,e32d9d86078cb4cc56ad4307cbea4149231f3dfbc9ebd7430d0f00f5d3ceb912
+2026-11-09T03:57:23+00:00,data/raw/hl/candles/1d/xyz_ICE.json,HL candleSnapshot xyz:ICE 1d,1830,80e2dddc99da519627c33603fa2ce22cb2d199d3d8433c29b2f3fb21c5c77c86
+2026-11-09T03:57:23+00:00,data/raw/hl/funding/xyz_ICE.json,HL fundingHistory xyz:ICE,26043,9531622050a193f00df9b82bd149ba9ec5d33631b8428c239d91cc17be85f245
+2026-11-09T03:57:25+00:00,data/raw/hl/candles/1m/xyz_INTC.json,HL candleSnapshot xyz:INTC 1m,794149,40e4f3b9f4e6ebea7567a03ec3e2a46b4d74b2c09a9241afdb4fbaaaa3025034
+2026-11-09T03:57:26+00:00,data/raw/hl/candles/15m/xyz_INTC.json,HL candleSnapshot xyz:INTC 15m,782143,89050da0a66c53f16a50e63de5ead0c4c4c879b43ee77087bc74efcafa5fc9e0
+2026-11-09T03:57:28+00:00,data/raw/hl/candles/1h/xyz_INTC.json,HL candleSnapshot xyz:INTC 1h,780606,b4b531309f036dddf21276ea4cfda16e7dc60b1a88344a4a63dbf0788e876302
+2026-11-09T03:57:28+00:00,data/raw/hl/candles/1d/xyz_INTC.json,HL candleSnapshot xyz:INTC 1d,54264,16f4092d8d7522929b778ee462f6321048dae61b1d010cecffd9dbe5429446a0
+2026-11-09T03:57:41+00:00,data/raw/hl/funding/xyz_INTC.json,HL fundingHistory xyz:INTC,837104,91930f3451524f3c485fba30719aff7c1923a7290075fe09e6c22cb976e5b85d
+2026-11-09T03:57:42+00:00,data/raw/hl/candles/1m/xyz_IREN.json,HL candleSnapshot xyz:IREN 1m,782960,bf5f4e6bf11bb33938bd8655157fd42d7277696856b71875cef4e5e8d9d14b98
+2026-11-09T03:57:44+00:00,data/raw/hl/candles/15m/xyz_IREN.json,HL candleSnapshot xyz:IREN 15m,766989,2a4624e6427193b2e239b5f724ab2424a2ff7ea118ca8313a541a37aad233b9b
+2026-11-09T03:57:45+00:00,data/raw/hl/candles/1h/xyz_IREN.json,HL candleSnapshot xyz:IREN 1h,303549,a4c895a05327078f70d5bf6d1ef7fd3131431d8eeae114c90cb1a6e2bbafd0f4
+2026-11-09T03:57:46+00:00,data/raw/hl/candles/1d/xyz_IREN.json,HL candleSnapshot xyz:IREN 1d,13167,1d85b2271e24dfa5e5dc42434a2b3e624a54a569e334d0732f48b3fbbcea714d
+2026-11-09T03:57:49+00:00,data/raw/hl/funding/xyz_IREN.json,HL fundingHistory xyz:IREN,203209,43f7b343176c77bb160fae9159ad12c99c34f7f14e60d874e22351514c037d4c
+2026-11-09T03:57:50+00:00,data/raw/hl/candles/1m/xyz_LITE.json,HL candleSnapshot xyz:LITE 1m,769900,474014b3ee06ee7f92904b8821a2536bcec1db52890f7adbd8f1669a2338e267
+2026-11-09T03:57:51+00:00,data/raw/hl/candles/15m/xyz_LITE.json,HL candleSnapshot xyz:LITE 15m,771487,0f919a3e81c22bf6b5f160daaa59f9744c0aff2f42e21259fc41911cb7b93e8d
+2026-11-09T03:57:53+00:00,data/raw/hl/candles/1h/xyz_LITE.json,HL candleSnapshot xyz:LITE 1h,699298,dcaad8fbeeef03669a080ee9ab12fd52787d48ae5d0d5b5dc268a03acf4ca27a
+2026-11-09T03:57:53+00:00,data/raw/hl/candles/1d/xyz_LITE.json,HL candleSnapshot xyz:LITE 1d,29946,90d30f61a2aaa0183022aa998804a62227047627cdcf7da30e04b7544ec28558
+2026-11-09T03:58:10+00:00,data/raw/hl/funding/xyz_LITE.json,HL fundingHistory xyz:LITE,463875,4c201b0718209fb259b14d832216b6a93140be8a66372f23ff063b710ef4ff43
+2026-11-09T03:58:11+00:00,data/raw/hl/candles/1m/xyz_LLY.json,HL candleSnapshot xyz:LLY 1m,776443,2d72128760367f397fccd74b09a7fbb3df277f5cae73c9fdaeff00bd9d50a210
+2026-11-09T03:58:12+00:00,data/raw/hl/candles/15m/xyz_LLY.json,HL candleSnapshot xyz:LLY 15m,767485,cf83609a329b245be9c3ab89470d388440e23d9b76fa7cd25793e36f8a9e6fb5
+2026-11-09T03:58:14+00:00,data/raw/hl/candles/1h/xyz_LLY.json,HL candleSnapshot xyz:LLY 1h,766146,791281666b336e9289568ef98da628b41e43324501ecf14d578dd04668739e6a
+2026-11-09T03:58:14+00:00,data/raw/hl/candles/1d/xyz_LLY.json,HL candleSnapshot xyz:LLY 1d,35954,5aa4dff166ce98c53e0c96ec1b437944767d8bff49689a5aacf3bfcb4cac5aa6
+2026-11-09T03:58:23+00:00,data/raw/hl/funding/xyz_LLY.json,HL fundingHistory xyz:LLY,556921,4da21e1b4b55a3f3363fa70f837774b5b5a34e462aba3da288013bf83e157e35
+2026-11-09T03:58:24+00:00,data/raw/hl/candles/1m/xyz_LRCX.json,HL candleSnapshot xyz:LRCX 1m,772655,8d3f15eddcd59f85a787e3644245bcefd9f1329bc3d65f7b07e845666abf6c50
+2026-11-09T03:58:25+00:00,data/raw/hl/candles/15m/xyz_LRCX.json,HL candleSnapshot xyz:LRCX 15m,485799,c0eeda327c929ae95da52092ef63c6bec4779aff622449617a724a266f6666ca
+2026-11-09T03:58:26+00:00,data/raw/hl/candles/1h/xyz_LRCX.json,HL candleSnapshot xyz:LRCX 1h,121283,c3e65c76faab8b908ab241e13927e4263feb6796104e553c73495c75b1ce6dc5
+2026-11-09T03:58:26+00:00,data/raw/hl/candles/1d/xyz_LRCX.json,HL candleSnapshot xyz:LRCX 1d,5388,cb867e44d9ef5b5c9954a16bf2dd2a95e70aa35ede306be6fa0417e803c7b199
+2026-11-09T03:58:28+00:00,data/raw/hl/funding/xyz_LRCX.json,HL fundingHistory xyz:LRCX,82543,1adcb4fc2c6138a9d283d13218d56aa6c5a8cf06194f20bdf0e25991c71139a0
+2026-11-09T03:58:28+00:00,data/raw/hl/candles/1m/xyz_MELI.json,HL candleSnapshot xyz:MELI 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:58:29+00:00,data/raw/hl/candles/15m/xyz_MELI.json,HL candleSnapshot xyz:MELI 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:58:29+00:00,data/raw/hl/candles/1h/xyz_MELI.json,HL candleSnapshot xyz:MELI 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:58:29+00:00,data/raw/hl/candles/1d/xyz_MELI.json,HL candleSnapshot xyz:MELI 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:58:30+00:00,data/raw/hl/funding/xyz_MELI.json,HL fundingHistory xyz:MELI,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T03:58:32+00:00,data/raw/hl/candles/1m/xyz_META.json,HL candleSnapshot xyz:META 1m,789583,d9aed8aa8ef7e99d7871f78bbcba33fe682cd79aeb0cddff30ff1688a3bdb9c1
+2026-11-09T03:58:33+00:00,data/raw/hl/candles/15m/xyz_META.json,HL candleSnapshot xyz:META 15m,781254,4c38bc624208fdbb1c6b1aedd4ba55330a090cde2ad6f485ccf181823bbe8a2b
+2026-11-09T03:58:34+00:00,data/raw/hl/candles/1h/xyz_META.json,HL candleSnapshot xyz:META 1h,778380,652c286d3bf39f090e1cd3a828b582e6ea3f95cc8c14a8715993d9e8b466ee39
+2026-11-09T03:58:35+00:00,data/raw/hl/candles/1d/xyz_META.json,HL candleSnapshot xyz:META 1d,56121,b4075e41e2c6d8b61963669da78bbb11b7b300f1b434df91e14ff4be6973efdd
+2026-11-09T03:58:46+00:00,data/raw/hl/funding/xyz_META.json,HL fundingHistory xyz:META,866483,4758ad9a633fe2ea42a5e8db787944c0400cce927d65660eab748d6d4570ca15
+2026-11-09T03:58:48+00:00,data/raw/hl/candles/1m/xyz_MRNA.json,HL candleSnapshot xyz:MRNA 1m,784816,b30553d8d47c6ecce003d2b5a2fee0548b62aa34b4dae1ffd11f7485031af5e8
+2026-11-09T03:58:49+00:00,data/raw/hl/candles/15m/xyz_MRNA.json,HL candleSnapshot xyz:MRNA 15m,773011,60625ae15884c0d6e8fcc4e01db335af4a67ea963215ecde33cfca2ec3b3dcfc
+2026-11-09T03:58:50+00:00,data/raw/hl/candles/1h/xyz_MRNA.json,HL candleSnapshot xyz:MRNA 1h,302633,f5c00f9c2b8c1497abef9b5db6e58c52882961f8375f9bedffb6b9d8cab7958d
+2026-11-09T03:58:51+00:00,data/raw/hl/candles/1d/xyz_MRNA.json,HL candleSnapshot xyz:MRNA 1d,13096,e4af3dcce6a0e64addf5e7e2e82b93380b40c75a255b9316828b6c4eb707c46c
+2026-11-09T03:58:55+00:00,data/raw/hl/funding/xyz_MRNA.json,HL fundingHistory xyz:MRNA,201384,afe871f85d79cb7de6efd999c985080ce6e1502ae7c4d2df534647e3d224015e
+2026-11-09T03:58:57+00:00,data/raw/hl/candles/1m/xyz_MRVL.json,HL candleSnapshot xyz:MRVL 1m,770177,6cccb09fda8f2940da961683ed9eca80bd3ec31c612e80473816ce344682fa61
+2026-11-09T03:58:59+00:00,data/raw/hl/candles/15m/xyz_MRVL.json,HL candleSnapshot xyz:MRVL 15m,773132,c6571add3947d7fb61a4d31007b26dec331661b51a90ac2d5fea929d33eb9cbf
+2026-11-09T03:59:00+00:00,data/raw/hl/candles/1h/xyz_MRVL.json,HL candleSnapshot xyz:MRVL 1h,700774,5d9bc1544c2df8a63e0d460479052e506b6d1923e2afbbe7afc4e23f850413e9
+2026-11-09T03:59:01+00:00,data/raw/hl/candles/1d/xyz_MRVL.json,HL candleSnapshot xyz:MRVL 1d,30041,d9b861d073318957c3334ee7242842a0e3f963e842e72f572d0c50ff64a32902
+2026-11-09T03:59:09+00:00,data/raw/hl/funding/xyz_MRVL.json,HL fundingHistory xyz:MRVL,462964,bfeec180f586ea9974844751d66c6c41c20222987679cbdc0a9fa6d4cedf111d
+2026-11-09T03:59:10+00:00,data/raw/hl/candles/1m/xyz_MSFT.json,HL candleSnapshot xyz:MSFT 1m,789121,35a4869c6269b219eac451cf9bfc215e8d7c2b983e46047d3afefde402cb9d9b
+2026-11-09T03:59:11+00:00,data/raw/hl/candles/15m/xyz_MSFT.json,HL candleSnapshot xyz:MSFT 15m,778473,b68b73fe92db8fa1a932739a2fb8bd7a6f8f8930ea830d6423b0780879e35554
+2026-11-09T03:59:13+00:00,data/raw/hl/candles/1h/xyz_MSFT.json,HL candleSnapshot xyz:MSFT 1h,777977,5684a5401d8fb81a519799981b83fe278a00164dcada8a3c086dd796d611c409
+2026-11-09T03:59:14+00:00,data/raw/hl/candles/1d/xyz_MSFT.json,HL candleSnapshot xyz:MSFT 1d,56273,4431bd950fbcd66fa8ed0183154309f07c590db2fa29b7f1c24bea5ed63d31e9
+2026-11-09T03:59:27+00:00,data/raw/hl/funding/xyz_MSFT.json,HL fundingHistory xyz:MSFT,870248,3244fe0bd9cf6397602435a085e01595fc99231d3e98d05abc0bd1fdea7a9182
+2026-11-09T03:59:28+00:00,data/raw/hl/candles/1m/xyz_MSTR.json,HL candleSnapshot xyz:MSTR 1m,784024,987488a4273ed70012e4da6bc4538247ca37744edc9bbee465ef2435d8fb806a
+2026-11-09T03:59:30+00:00,data/raw/hl/candles/15m/xyz_MSTR.json,HL candleSnapshot xyz:MSTR 15m,780551,d8d9dacc203bf805a1a85463447e09c5326daa441b3501801e600d84d5931eb2
+2026-11-09T03:59:30+00:00,data/raw/hl/candles/1h/xyz_MSTR.json,HL candleSnapshot xyz:MSTR 1h,781225,486558c14ed4a2734f3587fb7397a14cb8cc5cff85c6f52204349184e6028d4c
+2026-11-09T03:59:31+00:00,data/raw/hl/candles/1d/xyz_MSTR.json,HL candleSnapshot xyz:MSTR 1d,54533,01c136086725b0566ec5791f656eb78f2ed00780a67b3ea22070afae43c6c466
+2026-11-09T03:59:57+00:00,data/raw/hl/funding/xyz_MSTR.json,HL fundingHistory xyz:MSTR,841263,3d74599ec72d63c56512555cfa082bd2322c7aae5d521e9ae82fa1fe49aa331b
+2026-11-09T03:59:58+00:00,data/raw/hl/candles/1m/xyz_MU.json,HL candleSnapshot xyz:MU 1m,784455,2145dd9a9e2edf5a7d405ff06548bba28e75efbc095ba37777f271cb2dc24153
+2026-11-09T04:00:00+00:00,data/raw/hl/candles/15m/xyz_MU.json,HL candleSnapshot xyz:MU 15m,775589,bd626bc68d2b855cc0d97f40f931b66f959ca606100076fb3ae3469aab5a5c04
+2026-11-09T04:00:01+00:00,data/raw/hl/candles/1h/xyz_MU.json,HL candleSnapshot xyz:MU 1h,775918,1279bcaa78053ff62e4d067d6a1e1be084c22c16c1bee501a483fc00f04866d8
+2026-11-09T04:00:02+00:00,data/raw/hl/candles/1d/xyz_MU.json,HL candleSnapshot xyz:MU 1d,51218,e9f816ac0bb11b5c8cbfb4e4942f712f04d7e5a2a2c8049730f1f6be73c71ad4
+2026-11-09T04:00:14+00:00,data/raw/hl/funding/xyz_MU.json,HL fundingHistory xyz:MU,783190,aeb9a0e245874fba2523a93ab8112b64239e6b9fe2c5446bd8e1981574c66d69
+2026-11-09T04:00:16+00:00,data/raw/hl/candles/1m/xyz_NBIS.json,HL candleSnapshot xyz:NBIS 1m,761053,3188a73a188b4081139d7dcf4053b7c118e76be956e4fe396957d648b619d1f3
+2026-11-09T04:00:17+00:00,data/raw/hl/candles/15m/xyz_NBIS.json,HL candleSnapshot xyz:NBIS 15m,774668,b10fb355aa4453d5b654f1e9e255ee33cab6c383a258fe0cd2d5c195f151dffc
+2026-11-09T04:00:19+00:00,data/raw/hl/candles/1h/xyz_NBIS.json,HL candleSnapshot xyz:NBIS 1h,568400,b4c92149804edd35708375fa5a3672dc51e540c12d2ca35fe99a7ae9c62a7dc1
+2026-11-09T04:00:20+00:00,data/raw/hl/candles/1d/xyz_NBIS.json,HL candleSnapshot xyz:NBIS 1d,24380,2a4efbaa8f4440cd4b8043383057de2066a434d4d3ea37f3e1f564835b66b171
+2026-11-09T04:00:26+00:00,data/raw/hl/funding/xyz_NBIS.json,HL fundingHistory xyz:NBIS,375742,4d1df4003350b3468ba7366ae207ea86a649cf084eb3647f3ea4d5efb43710bf
+2026-11-09T04:00:27+00:00,data/raw/hl/candles/1m/xyz_NET.json,HL candleSnapshot xyz:NET 1m,776559,fab132424ccfc23aa3375cb8674ff1ed4d7b369d45455344e6264b9750096332
+2026-11-09T04:00:28+00:00,data/raw/hl/candles/15m/xyz_NET.json,HL candleSnapshot xyz:NET 15m,757204,439f870866379bf1e4e806e6ac2727c6c687212bf561e4eebf69ffbfa4f9d4f7
+2026-11-09T04:00:29+00:00,data/raw/hl/candles/1h/xyz_NET.json,HL candleSnapshot xyz:NET 1h,298343,19452eb53c5461ae489ceee289274b44a7072727db84bf97e5edf2b5b5ef9b6b
+2026-11-09T04:00:29+00:00,data/raw/hl/candles/1d/xyz_NET.json,HL candleSnapshot xyz:NET 1d,12961,f091a80453edeef332cf9eb33ac0154b61ae2b30299cecfdbfcaf61db24ea673
+2026-11-09T04:00:33+00:00,data/raw/hl/funding/xyz_NET.json,HL fundingHistory xyz:NET,201656,ba5f076422344ada34f565d23be4b7715c9427eb2f8216d4f908b6db8649ca6a
+2026-11-09T04:00:33+00:00,data/raw/hl/candles/1m/xyz_NOK.json,HL candleSnapshot xyz:NOK 1m,746143,a88ecc44cb0be19fabb31daa417b9edd1a9c981b6d2d741e982d3e93bf9653a1
+2026-11-09T04:00:35+00:00,data/raw/hl/candles/15m/xyz_NOK.json,HL candleSnapshot xyz:NOK 15m,760054,2e14b5d46d57ade7b6334e8c581224ebbc568c1905552f620943c401c7a8b230
+2026-11-09T04:00:36+00:00,data/raw/hl/candles/1h/xyz_NOK.json,HL candleSnapshot xyz:NOK 1h,537280,f67114e8dd4257f149c410581884fbfc396a9b0ece75dcfcf7de7348f314c866
+2026-11-09T04:00:37+00:00,data/raw/hl/candles/1d/xyz_NOK.json,HL candleSnapshot xyz:NOK 1d,23103,c2504a09a996d07af92a4e2a065c4ca7d3add1aa72110ac62969b031023c467e
+2026-11-09T04:00:43+00:00,data/raw/hl/funding/xyz_NOK.json,HL fundingHistory xyz:NOK,357876,fabc1e5bb00fadaf9df0e799037124a8bca0450cab27da488a8b6cb67891c8cc
+2026-11-09T04:00:45+00:00,data/raw/hl/candles/1m/xyz_NOW.json,HL candleSnapshot xyz:NOW 1m,746459,1debe2e9ae7b1141cfdb1cdac62265e6a1257caf5879809519fbcc07756426f9
+2026-11-09T04:00:46+00:00,data/raw/hl/candles/15m/xyz_NOW.json,HL candleSnapshot xyz:NOW 15m,755459,21c7350fa01143c202e78e40a3f015cff13a8dc9583ac0aa2b284a9f97598f7c
+2026-11-09T04:00:47+00:00,data/raw/hl/candles/1h/xyz_NOW.json,HL candleSnapshot xyz:NOW 1h,572351,d745b572ecd34f26a05864c6c7af5fa7081f23f710675ed342eb620510109810
+2026-11-09T04:00:48+00:00,data/raw/hl/candles/1d/xyz_NOW.json,HL candleSnapshot xyz:NOW 1d,24603,c1942f4215cfb3e1d8e9b8993c10c75450dca558119a5f1d0c1b35186c84b398
+2026-11-09T04:00:54+00:00,data/raw/hl/funding/xyz_NOW.json,HL fundingHistory xyz:NOW,384433,dba3e6e1a4291f99d5a4632bb74dd0eabd9b5e658f490edb24ffa39231538c9b
+2026-11-09T04:00:54+00:00,data/raw/hl/candles/1m/xyz_NU.json,HL candleSnapshot xyz:NU 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:00:55+00:00,data/raw/hl/candles/15m/xyz_NU.json,HL candleSnapshot xyz:NU 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:00:55+00:00,data/raw/hl/candles/1h/xyz_NU.json,HL candleSnapshot xyz:NU 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:00:56+00:00,data/raw/hl/candles/1d/xyz_NU.json,HL candleSnapshot xyz:NU 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:00:56+00:00,data/raw/hl/funding/xyz_NU.json,HL fundingHistory xyz:NU,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:00:58+00:00,data/raw/hl/candles/1m/xyz_NVDA.json,HL candleSnapshot xyz:NVDA 1m,802017,da7eea4b97e1af631f292c287d78c4ab7a06b2a7ff5db2e3ef0c7aa02c8a5559
+2026-11-09T04:00:59+00:00,data/raw/hl/candles/15m/xyz_NVDA.json,HL candleSnapshot xyz:NVDA 15m,787192,c5f2ed5fa6f40117a5a2d530b61b475abc27eafb7020b2b394ae6d5a76ef74b7
+2026-11-09T04:01:01+00:00,data/raw/hl/candles/1h/xyz_NVDA.json,HL candleSnapshot xyz:NVDA 1h,785766,b5ede36c101b3a4b5b7b29bbde35eec6b8cb842117b188012b4c09613660928d
+2026-11-09T04:01:01+00:00,data/raw/hl/candles/1d/xyz_NVDA.json,HL candleSnapshot xyz:NVDA 1d,58043,3c0f91a14230d4460ac15b9147f1280f3151d4157ec03cc3377fcfdd33ddaeab
+2026-11-09T04:01:15+00:00,data/raw/hl/funding/xyz_NVDA.json,HL fundingHistory xyz:NVDA,886123,224a4e3011e64747b8945150cca6a2157324c6c3e0faaad7730d1ffd752a3085
+2026-11-09T04:01:17+00:00,data/raw/hl/candles/1m/xyz_ORCL.json,HL candleSnapshot xyz:ORCL 1m,786326,2cb6bef8bdcdf6cda346265bda5e27988af4f309d2ec71a5d4a95cb503b9a161
+2026-11-09T04:01:19+00:00,data/raw/hl/candles/15m/xyz_ORCL.json,HL candleSnapshot xyz:ORCL 15m,777206,19b6f0f22b2c3396bc20a74f45f281bd6a194ccfe7f1fbd10e32cf748e672f02
+2026-11-09T04:01:20+00:00,data/raw/hl/candles/1h/xyz_ORCL.json,HL candleSnapshot xyz:ORCL 1h,777784,77ea0695c31bb3477af54522c16aa4837c7434bfac22e747f11dd92b3d3b88bd
+2026-11-09T04:01:21+00:00,data/raw/hl/candles/1d/xyz_ORCL.json,HL candleSnapshot xyz:ORCL 1d,53788,f9832b7a529147853c8a72849554025aad455262881ed1ee6b7db99108e1c85d
+2026-11-09T04:01:33+00:00,data/raw/hl/funding/xyz_ORCL.json,HL fundingHistory xyz:ORCL,832302,c3aef2353fad10f1f8231daa64e5f9381de9ee72e8b466f35589a1f691c17646
+2026-11-09T04:01:34+00:00,data/raw/hl/candles/1m/xyz_PANW.json,HL candleSnapshot xyz:PANW 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:01:34+00:00,data/raw/hl/candles/15m/xyz_PANW.json,HL candleSnapshot xyz:PANW 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:01:35+00:00,data/raw/hl/candles/1h/xyz_PANW.json,HL candleSnapshot xyz:PANW 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:01:35+00:00,data/raw/hl/candles/1d/xyz_PANW.json,HL candleSnapshot xyz:PANW 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:01:36+00:00,data/raw/hl/funding/xyz_PANW.json,HL fundingHistory xyz:PANW,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:01:36+00:00,data/raw/nasdaq_cal/2025-10-01.json,api.nasdaq.com calendar/earnings date=2025-10-01,2171,0b90ee73ef74173be9a8bacf3f08886a700b6a0210691b5c61ec9abe2b26afb3
+2026-11-09T04:01:37+00:00,data/raw/hl/candles/1m/xyz_PLTR.json,HL candleSnapshot xyz:PLTR 1m,785763,60639f06ef888701d306ee991f5bc94548b82857912e962559d6f873e609c91c
+2026-11-09T04:01:39+00:00,data/raw/hl/candles/15m/xyz_PLTR.json,HL candleSnapshot xyz:PLTR 15m,775141,b598b6443a398a336dba21d73c6dabebcedb6d965250491695c6c4024de65645
+2026-11-09T04:01:40+00:00,data/raw/hl/candles/1h/xyz_PLTR.json,HL candleSnapshot xyz:PLTR 1h,777163,cd9c9ad7829f1d0ad7193951d14c501c3c091063173d1dda09894ccea047a29d
+2026-11-09T04:01:40+00:00,data/raw/nasdaq_cal/2025-10-02.json,api.nasdaq.com calendar/earnings date=2025-10-02,769,df73a4dd8e78af175c848f83fa02dcf5af045a6e24446486bfe3019e0f045db4
+2026-11-09T04:01:41+00:00,data/raw/hl/candles/1d/xyz_PLTR.json,HL candleSnapshot xyz:PLTR 1d,57191,9af6711291c28d0f854ba8aafffdc5c75da00e0447f85c617c739c72a7e0605e
+2026-11-09T04:01:42+00:00,data/raw/nasdaq_cal/2025-10-03.json,api.nasdaq.com calendar/earnings date=2025-10-03,981,6f93708693b595050ea6d6501ad61eee01594c539db5050c46cf4cce6edb1e0b
+2026-11-09T04:01:45+00:00,data/raw/nasdaq_cal/2025-10-04.json,api.nasdaq.com calendar/earnings date=2025-10-04,145,ea02860a11c0bb268efd5a6c17daa8e0061901a3e6d7aad08329feaefe23dfa6
+2026-11-09T04:01:47+00:00,data/raw/nasdaq_cal/2025-10-05.json,api.nasdaq.com calendar/earnings date=2025-10-05,145,89be8d375b03c9bc7f139d1f860e9a65167f79c3a6cc86a4e4b52865927ecb5e
+2026-11-09T04:01:49+00:00,data/raw/nasdaq_cal/2025-10-06.json,api.nasdaq.com calendar/earnings date=2025-10-06,782,5c45a2d7e0326ebe9c9eb1febdce2212ef5a9940410656cad012655c992a6693
+2026-11-09T04:01:52+00:00,data/raw/nasdaq_cal/2025-10-07.json,api.nasdaq.com calendar/earnings date=2025-10-07,1833,e9aa993937f58acd5ffe3c91cd4440bf66629e5834d59aac1f1e1b83be463c7a
+2026-11-09T04:01:53+00:00,data/raw/hl/funding/xyz_PLTR.json,HL fundingHistory xyz:PLTR,885955,cc1031597f208584d2e1838b4e03fb961013fd53507d538128ce9170e6839475
+2026-11-09T04:01:54+00:00,data/raw/hl/candles/1m/xyz_PURRDAT.json,HL candleSnapshot xyz:PURRDAT 1m,778807,352d5dada833acda6b8f0359380b1cc95c8606539a6eb5a0915514d7799bc369
+2026-11-09T04:01:55+00:00,data/raw/hl/candles/15m/xyz_PURRDAT.json,HL candleSnapshot xyz:PURRDAT 15m,785470,9d75626266c8f76ba5d965fa83a942e0c62001ef8101e89c3571bc286ec93d77
+2026-11-09T04:01:56+00:00,data/raw/nasdaq_cal/2025-10-08.json,api.nasdaq.com calendar/earnings date=2025-10-08,1614,2801213c3acb1a65a14d2bec43d814939268b4b2090451869d14b8de72b1494a
+2026-11-09T04:01:57+00:00,data/raw/hl/candles/1h/xyz_PURRDAT.json,HL candleSnapshot xyz:PURRDAT 1h,673127,223a9e49966324064ed7138301835a5633870e34d98fbb813422ce68171c2049
+2026-11-09T04:01:58+00:00,data/raw/hl/candles/1d/xyz_PURRDAT.json,HL candleSnapshot xyz:PURRDAT 1d,28893,826a5f13f47010b3ddc6553d88b67cd090d3d3d1ff73240079fe9c8ad5cc58e9
+2026-11-09T04:01:59+00:00,data/raw/nasdaq_cal/2025-10-09.json,api.nasdaq.com calendar/earnings date=2025-10-09,3447,ba1894f6cee763975b133928b0784e3563fd6954e5b4bf99b92735a6c20402de
+2026-11-09T04:02:01+00:00,data/raw/nasdaq_cal/2025-10-10.json,api.nasdaq.com calendar/earnings date=2025-10-10,1196,3311f1b9bd6c22dd8d1b09fdbdaaba97e55564ae9cac855096d1670583b511e3
+2026-11-09T04:02:03+00:00,data/raw/nasdaq_cal/2025-10-11.json,api.nasdaq.com calendar/earnings date=2025-10-11,146,5222f8613df2dd30a085a999d2453491359a52f1c423075140f4af46748976f3
+2026-11-09T04:02:07+00:00,data/raw/nasdaq_cal/2025-10-12.json,api.nasdaq.com calendar/earnings date=2025-10-12,146,d265f6975eae8fc51010ef3fc25df3880cd59529ce2aa3bbc3ca0db9683d9e65
+2026-11-09T04:02:07+00:00,data/raw/hl/funding/xyz_PURRDAT.json,HL fundingHistory xyz:PURRDAT,455205,cde2735022bc388e110a5532b7d7b6e98a38deb96555cf469f844010c65995f6
+2026-11-09T04:02:08+00:00,data/raw/nasdaq_cal/2025-10-13.json,api.nasdaq.com calendar/earnings date=2025-10-13,786,a5b7bd94137e18f4a3ffe3bfa71a3ed835b3825610c14b0b811917d1ddd0e4c1
+2026-11-09T04:02:09+00:00,data/raw/hl/candles/1m/xyz_QCOM.json,HL candleSnapshot xyz:QCOM 1m,751903,0fc4a18501b464725f460443e38554557e36bcad351cc69c489855ecb1cb6978
+2026-11-09T04:02:10+00:00,data/raw/hl/candles/15m/xyz_QCOM.json,HL candleSnapshot xyz:QCOM 15m,763971,e8e1033cd6fb9571bce72db20b355b7c0f208b7a0458f203d1f01a3684e5951b
+2026-11-09T04:02:11+00:00,data/raw/hl/candles/1h/xyz_QCOM.json,HL candleSnapshot xyz:QCOM 1h,512912,443912901a7bf0dc66bda6c334b1c982c1725ae4a1b5f25ac25bed180174205d
+2026-11-09T04:02:11+00:00,data/raw/hl/candles/1d/xyz_QCOM.json,HL candleSnapshot xyz:QCOM 1d,22057,cce856c45599d6cb012fc898ceb77e93008fb48fc6a0eba37c6013d10103f05c
+2026-11-09T04:02:12+00:00,data/raw/nasdaq_cal/2025-10-14.json,api.nasdaq.com calendar/earnings date=2025-10-14,4675,827836517e6e0387d0740ec13829a543faf7f64a25700bd3ba92cc14c2a5293a
+2026-11-09T04:02:15+00:00,data/raw/nasdaq_cal/2025-10-15.json,api.nasdaq.com calendar/earnings date=2025-10-15,7069,827583aca920f5f67e0c54c7a29b5cea26be13fd1cea632d97483d95628c495c
+2026-11-09T04:02:17+00:00,data/raw/hl/funding/xyz_QCOM.json,HL fundingHistory xyz:QCOM,342923,13a66d0beb85cf876d7df6f4d4bb390a16c55f62cd4ab4b90a65044edcbc403c
+2026-11-09T04:02:18+00:00,data/raw/nasdaq_cal/2025-10-16.json,api.nasdaq.com calendar/earnings date=2025-10-16,6352,ee147c4c227b17d50c250e24460a78a8a03bdc40147380a13c4de44030279155
+2026-11-09T04:02:18+00:00,data/raw/hl/candles/1m/xyz_QNT.json,HL candleSnapshot xyz:QNT 1m,750446,4b9c5eec44fa0242cc2faf8cb9afe337a7d1c91335daaac1c06a6ff1bcb241b0
+2026-11-09T04:02:19+00:00,data/raw/hl/candles/15m/xyz_QNT.json,HL candleSnapshot xyz:QNT 15m,759674,bf25dda43153ca2c168ca3c1bfdb0f556cecbb19bcf0fb2aab0152d5050ccff3
+2026-11-09T04:02:21+00:00,data/raw/hl/candles/1h/xyz_QNT.json,HL candleSnapshot xyz:QNT 1h,601069,3ee013666878fff96583df944f7ae94f29829381bd1f887cdc3a9583b3fe7097
+2026-11-09T04:02:22+00:00,data/raw/hl/candles/1d/xyz_QNT.json,HL candleSnapshot xyz:QNT 1d,25842,50ade6dc7f190e31a4fbf1a834520f4097d37d23841c0cf59986c0d73370f768
+2026-11-09T04:02:22+00:00,data/raw/nasdaq_cal/2025-10-17.json,api.nasdaq.com calendar/earnings date=2025-10-17,3687,38b9093fcefacac86bf79f424e6e91ea81596b2a1007613a4a876c5c9b5c91a4
+2026-11-09T04:02:25+00:00,data/raw/nasdaq_cal/2025-10-18.json,api.nasdaq.com calendar/earnings date=2025-10-18,774,2290b0eb85536591e3b899b25d81de3b28a95cb1a8fbcbd7bf83e23508723c14
+2026-11-09T04:02:27+00:00,data/raw/hl/funding/xyz_QNT.json,HL fundingHistory xyz:QNT,403769,eec10a69d702af53e73c0e84de2e99bc52a73c3e7f2c58d8d7715876fe19f008
+2026-11-09T04:02:28+00:00,data/raw/hl/candles/1m/xyz_RDDT.json,HL candleSnapshot xyz:RDDT 1m,779433,92c232400732059f5b6efddc055e1fbe1c8f36e0650d316db66c47a68f93ae54
+2026-11-09T04:02:28+00:00,data/raw/nasdaq_cal/2025-10-19.json,api.nasdaq.com calendar/earnings date=2025-10-19,146,c8b52759c57906f0125bd06e3e51e77399cfd375b6f0296eaf8e202b080c3b1b
+2026-11-09T04:02:29+00:00,data/raw/hl/candles/15m/xyz_RDDT.json,HL candleSnapshot xyz:RDDT 15m,761200,d0e98e942f8c05e0bb2678885c3909dea2bd5d394b341227ce50f31b3a0cb618
+2026-11-09T04:02:31+00:00,data/raw/hl/candles/1h/xyz_RDDT.json,HL candleSnapshot xyz:RDDT 1h,300525,ce227135ed44f7585248722d06aba14f2fcdd22c31329fe414eedeefc6057700
+2026-11-09T04:02:31+00:00,data/raw/hl/candles/1d/xyz_RDDT.json,HL candleSnapshot xyz:RDDT 1d,13052,0ea4c249cb35d5025c5c9e67430e0d065ff01814927f64a41ba50b29cf9dbfb4
+2026-11-09T04:02:32+00:00,data/raw/nasdaq_cal/2025-10-20.json,api.nasdaq.com calendar/earnings date=2025-10-20,5628,46221276a05fba2128c65b48ae500e7b9ff44ccd3b7b7d7c796564d06072981a
+2026-11-09T04:02:34+00:00,data/raw/nasdaq_cal/2025-10-21.json,api.nasdaq.com calendar/earnings date=2025-10-21,14916,3d54ef7be7928dc238229f039a836b30adf3a372b82831cd40e11aff95924ec6
+2026-11-09T04:02:34+00:00,data/raw/hl/funding/xyz_RDDT.json,HL fundingHistory xyz:RDDT,204251,b5121ebb935066a15be1d9565db56ea2cc67040b5d8f6ea8fbe54cbb2fd5a757
+2026-11-09T04:02:36+00:00,data/raw/hl/candles/1m/xyz_RIVN.json,HL candleSnapshot xyz:RIVN 1m,773702,13f681424485d1139f64a7c52fe8ca1e6f7df2be60a8a3a3dfafe78944394970
+2026-11-09T04:02:37+00:00,data/raw/hl/candles/15m/xyz_RIVN.json,HL candleSnapshot xyz:RIVN 15m,761023,64b47e4c1f8963847a175aa4d50486ec7c596e511e41dba06489a8f118d712e6
+2026-11-09T04:02:37+00:00,data/raw/nasdaq_cal/2025-10-22.json,api.nasdaq.com calendar/earnings date=2025-10-22,26636,2ece84e283aaa16282b1d4d23a44141b58727ea173ab56a1a815bae925b88e50
+2026-11-09T04:02:38+00:00,data/raw/hl/candles/1h/xyz_RIVN.json,HL candleSnapshot xyz:RIVN 1h,762480,5fc9b7f14d70da1f7e2e39f2742b17ace008c0b7b7b87fe9b6d7af34fe0f7564
+2026-11-09T04:02:39+00:00,data/raw/hl/candles/1d/xyz_RIVN.json,HL candleSnapshot xyz:RIVN 1d,46864,cc34316505dd4751020ec1c4ab5c1b81c30f9016152f4bf91d027ed2a2f35fbe
+2026-11-09T04:02:41+00:00,data/raw/nasdaq_cal/2025-10-23.json,api.nasdaq.com calendar/earnings date=2025-10-23,31300,602ac3a2c4799b905affe465f0a0f9b8397c51f0331f809d1c35998f6827eb7a
+2026-11-09T04:02:44+00:00,data/raw/nasdaq_cal/2025-10-24.json,api.nasdaq.com calendar/earnings date=2025-10-24,5775,e65398ed65425eb065c81ec2b02f09b8801939bf69f86d4cbd3d779f123ab016
+2026-11-09T04:02:45+00:00,data/raw/nasdaq_cal/2025-10-25.json,api.nasdaq.com calendar/earnings date=2025-10-25,573,194aa4d169c324e7bdf3f3d4dab4261a322f670d69e2eee4509233d3dd3b4573
+2026-11-09T04:02:47+00:00,data/raw/nasdaq_cal/2025-10-26.json,api.nasdaq.com calendar/earnings date=2025-10-26,146,8802c106ab7f9cf29db762cd90ac5ff0c58e3373c81465a9337e682c84589d42
+2026-11-09T04:02:50+00:00,data/raw/hl/funding/xyz_RIVN.json,HL fundingHistory xyz:RIVN,736291,0cead2f0d683c846089d90beb0af8ef982376a2762d85ee2e16328d6bb72198d
+2026-11-09T04:02:51+00:00,data/raw/nasdaq_cal/2025-10-27.json,api.nasdaq.com calendar/earnings date=2025-10-27,15830,a9dd885d33387ffdc060e23ab543d54cbae9dd814018035bf48885d211b535ca
+2026-11-09T04:02:51+00:00,data/raw/hl/candles/1m/xyz_RKLB.json,HL candleSnapshot xyz:RKLB 1m,765383,c389e66e9d4b449a9888796b096f701ed11838b230af641809c8521f726dff6e
+2026-11-09T04:02:52+00:00,data/raw/hl/candles/15m/xyz_RKLB.json,HL candleSnapshot xyz:RKLB 15m,770374,d043b009abd6b544140dec277ccb9390911e2e4f5dc58d4d9663c16e9a6ad06c
+2026-11-09T04:02:55+00:00,data/raw/nasdaq_cal/2025-10-28.json,api.nasdaq.com calendar/earnings date=2025-10-28,37747,b7604207405b8835b4f3610fdb5a4189884715d3e2998bdb9c0d681b72c6d1cf
+2026-11-09T04:02:56+00:00,data/raw/rss/AMD.xml,https://ir.amd.com/rss/news-releases.xml,7309,6262217722d33913a29c97ac687897fe7cd6ebece435f3c6adda449c19f7a1a7
+2026-11-09T04:02:56+00:00,data/raw/hl/candles/1h/xyz_RKLB.json,HL candleSnapshot xyz:RKLB 1h,696954,ffca6c80cb43c26b868cd964c5ce066cc13a580cba6db25adbbfccb384cd6413
+2026-11-09T04:02:58+00:00,data/raw/rss/AMZN.xml,https://ir.aboutamazon.com/rss/pressrelease.aspx,3658,1050fd7b504140cf662a3a555eee66f6a96be6b0c5daafa2308d59132efb3536
+2026-11-09T04:02:58+00:00,data/raw/nasdaq_cal/2025-10-29.json,api.nasdaq.com calendar/earnings date=2025-10-29,51810,584fc115d332c2e66d1c64b0aac25d2fddca04fcf10e73af092d2449605ab7ce
+2026-11-09T04:02:59+00:00,data/raw/hl/candles/1d/xyz_RKLB.json,HL candleSnapshot xyz:RKLB 1d,29854,692e8b89a67521e7a9df72e20b87909d6634591540c327ef620c49f02d7c0372
+2026-11-09T04:03:02+00:00,data/raw/nasdaq_cal/2025-10-30.json,api.nasdaq.com calendar/earnings date=2025-10-30,62754,aff1a009df4fc2d53d944ab8afaaf9f1098a370e9fc70dbefbcb2fcb2929f25e
+2026-11-09T04:03:05+00:00,data/raw/nasdaq_cal/2025-10-31.json,api.nasdaq.com calendar/earnings date=2025-10-31,10524,5c1287f9d22fa659b11a553fc12143a9e7ee82cee86130bfa2ac2fba471f0680
+2026-11-09T04:03:07+00:00,data/raw/nasdaq_cal/2025-11-01.json,api.nasdaq.com calendar/earnings date=2025-11-01,792,03e3a2e5facc8a3e8cd01a37028cb7790d19ef18f24599627cb7ec390ef3fb6d
+2026-11-09T04:03:09+00:00,data/raw/nasdaq_cal/2025-11-02.json,api.nasdaq.com calendar/earnings date=2025-11-02,145,06303830bbf7a50f2f72d6abc024054ebe7f93827bdfef9f4e1c7e4871a03cd0
+2026-11-09T04:03:10+00:00,data/raw/hl/funding/xyz_RKLB.json,HL fundingHistory xyz:RKLB,463384,eb0b197fc0c9f8d7179790e6b5ee501f9d728d545078318d106c128540cbb6fb
+2026-11-09T04:03:11+00:00,data/raw/hl/candles/1m/xyz_SKHY.json,HL candleSnapshot xyz:SKHY 1m,760116,4efdc8ac5be09f647570d12d0e02a8728fcb77829cbe093d57fda8d9fbcee7fe
+2026-11-09T04:03:12+00:00,data/raw/nasdaq_cal/2025-11-03.json,api.nasdaq.com calendar/earnings date=2025-11-03,31786,e961058a241eecb800cef41ea8656ecd81ea34e7b0e07a80c8287312d0a7e60a
+2026-11-09T04:03:13+00:00,data/raw/hl/candles/15m/xyz_SKHY.json,HL candleSnapshot xyz:SKHY 15m,779960,dae024b2c81f0235eff88ff6635d7852595f80c037d28b2f2a576363d72acd0c
+2026-11-09T04:03:14+00:00,data/raw/hl/candles/1h/xyz_SKHY.json,HL candleSnapshot xyz:SKHY 1h,461118,29d5291bfe514de47cde515fed6a212a6cef5cce911fa9507dcf5c454302d7f7
+2026-11-09T04:03:14+00:00,data/raw/hl/candles/1d/xyz_SKHY.json,HL candleSnapshot xyz:SKHY 1d,19931,88dd4d701c4144c55c795e7243c5f7ecd5f339e2d21af0dab784bcfb6cf92468
+2026-11-09T04:03:15+00:00,data/raw/nasdaq_cal/2025-11-04.json,api.nasdaq.com calendar/earnings date=2025-11-04,66409,e462239de6af3d62e5c08f675998cb65e81c11153dd15ec1648d86f33401b0b0
+2026-11-09T04:03:19+00:00,data/raw/hl/funding/xyz_SKHY.json,HL fundingHistory xyz:SKHY,304483,9fe353afe9958c3d943e646263f7ba1bc24aabdafa55f53768514d5e85d558c1
+2026-11-09T04:03:19+00:00,data/raw/hl/candles/1m/xyz_SNAP.json,HL candleSnapshot xyz:SNAP 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:19+00:00,data/raw/nasdaq_cal/2025-11-05.json,api.nasdaq.com calendar/earnings date=2025-11-05,85496,677da3b5362f81a098528042301a17a0c8ac2bdb2e035faec3914df25755bd59
+2026-11-09T04:03:20+00:00,data/raw/hl/candles/15m/xyz_SNAP.json,HL candleSnapshot xyz:SNAP 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:20+00:00,data/raw/hl/candles/1h/xyz_SNAP.json,HL candleSnapshot xyz:SNAP 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:21+00:00,data/raw/hl/candles/1d/xyz_SNAP.json,HL candleSnapshot xyz:SNAP 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:21+00:00,data/raw/nasdaq_cal/2025-11-06.json,api.nasdaq.com calendar/earnings date=2025-11-06,104510,bce7b01ce1dddaca5fecf8939f8c2203be409feca534aadf4c01bcb1b693278e
+2026-11-09T04:03:21+00:00,data/raw/hl/funding/xyz_SNAP.json,HL fundingHistory xyz:SNAP,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:22+00:00,data/raw/rss/BE.xml,https://investor.bloomenergy.com/rss/pressrelease.aspx,4738,a285711ad112eb3e3ee73cc8744147d6f4ae0d6d67366e793c65b4f95a612ae4
+2026-11-09T04:03:23+00:00,data/raw/hl/candles/1m/xyz_SNDK.json,HL candleSnapshot xyz:SNDK 1m,795478,7e579b931375ff252f5c7c590d8457a2ac8a13f56d17daf414d69dbbeeabd68a
+2026-11-09T04:03:24+00:00,data/raw/hl/candles/15m/xyz_SNDK.json,HL candleSnapshot xyz:SNDK 15m,786888,acfd9fbe0a4be60d6e8d0a9148addb05d174a9f76a25974fec08b427cc721e5f
+2026-11-09T04:03:25+00:00,data/raw/nasdaq_cal/2025-11-07.json,api.nasdaq.com calendar/earnings date=2025-11-07,23769,ad212500956b91d54ef2177c668567793f6d5ec0b1a236dad754b46d21bad110
+2026-11-09T04:03:26+00:00,data/raw/hl/candles/1h/xyz_SNDK.json,HL candleSnapshot xyz:SNDK 1h,786265,9081008e711beabfd0e3131a6e010a568921508058768a11c7f2a4a52b6beddc
+2026-11-09T04:03:26+00:00,data/raw/hl/candles/1d/xyz_SNDK.json,HL candleSnapshot xyz:SNDK 1d,48184,3996349cc2a9cb5ee18f621c3208c17c657efaa9a4268dae43a0ea77874312d5
+2026-11-09T04:03:29+00:00,data/raw/nasdaq_cal/2025-11-08.json,api.nasdaq.com calendar/earnings date=2025-11-08,145,ee4ff022d620948792bcdb3a1eaf9e5f334141fa760e3a660efdabcf56f4bbf2
+2026-11-09T04:03:29+00:00,data/raw/rss/COIN.xml,https://investor.coinbase.com/rss/pressrelease.aspx,4432,281868f4aff16198fb1e7a61df16a9b529b1197822467422cbc7a419b49a1aae
+2026-11-09T04:03:32+00:00,data/raw/rss/COST.xml,https://investor.costco.com/rss/pressrelease.aspx,3931,0e31d2f03cc05f16ac46568077dfb860634924cef39a3c7a06c92b6430ef2985
+2026-11-09T04:03:32+00:00,data/raw/nasdaq_cal/2025-11-09.json,api.nasdaq.com calendar/earnings date=2025-11-09,563,34256a852b5fd331f5a0cf52976987d18fe93ba1c9da248ef73a7e480a7eb277
+2026-11-09T04:03:34+00:00,data/raw/rss/CRCL.xml,https://investor.circle.com/rss/pressrelease.aspx,4354,b31b961f50639f8cf1091e15198dfd668a30b02d2c44442081212abb130e613b
+2026-11-09T04:03:35+00:00,data/raw/nasdaq_cal/2025-11-10.json,api.nasdaq.com calendar/earnings date=2025-11-10,43951,2bd08093ac4a4ce8709219417276abd196d53c458373fbc1805e239aff9bc55e
+2026-11-09T04:03:36+00:00,data/raw/hl/funding/xyz_SNDK.json,HL fundingHistory xyz:SNDK,741270,df7b384012bf9c335e079c2792440636c29f35a438bd524cf9cfa344b140a94c
+2026-11-09T04:03:38+00:00,data/raw/hl/candles/1m/xyz_SPCX.json,HL candleSnapshot xyz:SPCX 1m,768713,063e1654512b2c86b79b30e657e8d100a67295034d24ba9db6f6977338fee8c8
+2026-11-09T04:03:38+00:00,data/raw/nasdaq_cal/2025-11-11.json,api.nasdaq.com calendar/earnings date=2025-11-11,9732,7528467eb9669c16f96bfa1f082fcd2de0150d54fb3a6568a6256a233ac59ec8
+2026-11-09T04:03:39+00:00,data/raw/rss/CRWV.xml,https://investors.coreweave.com/rss/pressrelease.aspx,4400,68a26df97fe0f62e9bb2c8d221280f04524accf114b23a1a3c34af716f38db26
+2026-11-09T04:03:40+00:00,data/raw/hl/candles/15m/xyz_SPCX.json,HL candleSnapshot xyz:SPCX 15m,780851,9ee8c4641c05cf24a11ed32b4feade4b04d257578a4573bfe99a3d63e369e6d2
+2026-11-09T04:03:40+00:00,data/raw/nasdaq_cal/2025-11-12.json,api.nasdaq.com calendar/earnings date=2025-11-12,60577,f491ef199fcc6705d615a568b6cdf9c263888c7a2de6257c405ac8deeb8f3a2c
+2026-11-09T04:03:41+00:00,data/raw/hl/candles/1h/xyz_SPCX.json,HL candleSnapshot xyz:SPCX 1h,658966,da8fb727af7f8f3a62ee36587ca1059ef21788032347c6330222dc826e4dc99d
+2026-11-09T04:03:42+00:00,data/raw/hl/candles/1d/xyz_SPCX.json,HL candleSnapshot xyz:SPCX 1d,28558,b4f4239bd0af9814f7e3a571805a473d54806cf7c331f2919531fe8d26c7ad95
+2026-11-09T04:03:43+00:00,data/raw/nasdaq_cal/2025-11-13.json,api.nasdaq.com calendar/earnings date=2025-11-13,56907,67eb620e6de075327797c9f2698c5f4c077825de44f270ef33ac17ca28775fef
+2026-11-09T04:03:45+00:00,data/raw/rss/DELL.xml,https://investors.delltechnologies.com/rss/news-releases.xml,8287,84610516402186237de2b63f05e19e7484c339b1d76df2cfd53a79b13fd2f033
+2026-11-09T04:03:45+00:00,data/raw/nasdaq_cal/2025-11-14.json,api.nasdaq.com calendar/earnings date=2025-11-14,43271,5c14c6261cbe1dfbee9e6684250635595c01f9efaf370251e5668f0433a53927
+2026-11-09T04:03:48+00:00,data/raw/nasdaq_cal/2025-11-15.json,api.nasdaq.com calendar/earnings date=2025-11-15,146,bf85302e352f892b0e6106d448b6c2f14f8be5f6c2dc5bc66120636234c38ed4
+2026-11-09T04:03:48+00:00,data/raw/hl/funding/xyz_SPCX.json,HL fundingHistory xyz:SPCX,433174,a5ab7da31354dbf38819c8d8050df1e7381b75d160f64da6cceccab86f040910
+2026-11-09T04:03:48+00:00,data/raw/hl/candles/1m/xyz_STX.json,HL candleSnapshot xyz:STX 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:49+00:00,data/raw/hl/candles/15m/xyz_STX.json,HL candleSnapshot xyz:STX 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:49+00:00,data/raw/hl/candles/1h/xyz_STX.json,HL candleSnapshot xyz:STX 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:50+00:00,data/raw/hl/candles/1d/xyz_STX.json,HL candleSnapshot xyz:STX 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:51+00:00,data/raw/nasdaq_cal/2025-11-16.json,api.nasdaq.com calendar/earnings date=2025-11-16,146,da3bb6aefd852826eb31503caac2d3a0d623eb6e3f6859b46107a320af02642f
+2026-11-09T04:03:53+00:00,data/raw/hl/funding/xyz_STX.json,HL fundingHistory xyz:STX,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:03:54+00:00,data/raw/nasdaq_cal/2025-11-17.json,api.nasdaq.com calendar/earnings date=2025-11-17,7480,c1a45245a049a51e5e0113ef2ecf02c1ac518a24aa9146c85e9616574fc36a0a
+2026-11-09T04:03:57+00:00,data/raw/nasdaq_cal/2025-11-18.json,api.nasdaq.com calendar/earnings date=2025-11-18,9369,2926c8b67eaf91af81b1fdbb9075799dcb342bf014e913a5763b312f46f9fb80
+2026-11-09T04:03:57+00:00,data/raw/hl/candles/1m/xyz_TSLA.json,HL candleSnapshot xyz:TSLA 1m,794593,e39f2c1151ce41bb1d5eba2fa081a7db487bf9ddefc78af79660feb235c46bb3
+2026-11-09T04:03:58+00:00,data/raw/hl/candles/15m/xyz_TSLA.json,HL candleSnapshot xyz:TSLA 15m,782462,3d04e9a388454d54c8a436f1c68f87beda3cf8679fca5d2f10eb817c936dc7f7
+2026-11-09T04:03:59+00:00,data/raw/hl/candles/1h/xyz_TSLA.json,HL candleSnapshot xyz:TSLA 1h,781543,a6eab113a9f7a18fee4952583051ba830dc9a123808264cca1eb77acd2f68edd
+2026-11-09T04:03:59+00:00,data/raw/nasdaq_cal/2025-11-19.json,api.nasdaq.com calendar/earnings date=2025-11-19,15462,ceb8cd001d4044470a96f36687440e7f694f0de77e5ced691dc34e4141e8c034
+2026-11-09T04:04:00+00:00,data/raw/hl/candles/1d/xyz_TSLA.json,HL candleSnapshot xyz:TSLA 1d,57603,63210b83177d37f9f0f9feb0ada810a19d6a6930098fd3a7bb64d16bcbcea74b
+2026-11-09T04:04:02+00:00,data/raw/nasdaq_cal/2025-11-20.json,api.nasdaq.com calendar/earnings date=2025-11-20,10819,192e09f28884b5754bf80a854fe8494cb4d6a16d206588c5d9224bafa49ff859
+2026-11-09T04:04:03+00:00,data/raw/rss/GLW.xml,https://investor.corning.com/rss/pressrelease.aspx,4202,de365b29e37c77adb8e03c52bfb65fa4e23e3c86174da59a89305b5e26aab3a4
+2026-11-09T04:04:05+00:00,data/raw/nasdaq_cal/2025-11-21.json,api.nasdaq.com calendar/earnings date=2025-11-21,2602,b4df89e2a1744790be77a9a7ce6d64ed77b491c4cf9e0475c3a24950cffeefa3
+2026-11-09T04:04:06+00:00,data/raw/rss/GME.xml,https://investor.gamestop.com/rss/pressrelease.aspx,1240772,f340b6fc144a66fd1e9a62887d963f4627f229bb31bdd2e63c0f85b3fe039e8c
+2026-11-09T04:04:07+00:00,data/raw/rss/GOOGL.xml,https://abc.xyz/rss/pressrelease.aspx,10761,25ccebdafba2a3be89bdc86102af8cecfe97a9c473941124a8f5479b289814a5
+2026-11-09T04:04:08+00:00,data/raw/nasdaq_cal/2025-11-22.json,api.nasdaq.com calendar/earnings date=2025-11-22,146,f3db693050a07dc0f92cf76fdaefa447184ecf540009a661d2095f923fbe016a
+2026-11-09T04:04:09+00:00,data/raw/rss/HIMS.xml,https://investors.hims.com/rss/pressrelease.aspx,4158,58cc5656df45ffcf2c1de5d04db40d6bd4f4c3532aa20f6fc549a23f7a4a98db
+2026-11-09T04:04:10+00:00,data/raw/nasdaq_cal/2025-11-23.json,api.nasdaq.com calendar/earnings date=2025-11-23,146,492f7d2939a4c71d872cad30e580f9bd7a7527cb6b747d21e5f480adae70f9df
+2026-11-09T04:04:12+00:00,data/raw/nasdaq_cal/2025-11-24.json,api.nasdaq.com calendar/earnings date=2025-11-24,5115,58b3bbf66896315d8e8e6ba44d90b82637fa76ba72f05324ac992811e321760c
+2026-11-09T04:04:13+00:00,data/raw/hl/funding/xyz_TSLA.json,HL fundingHistory xyz:TSLA,884966,81e790dedb4cc39e1314c1f51b5568bc57a4203c74df8133d2a9d04995270087
+2026-11-09T04:04:14+00:00,data/raw/hl/candles/1m/xyz_TSM.json,HL candleSnapshot xyz:TSM 1m,775949,64af76047a5456bf130e5ada0d1252867cc1728e5943524d2e5047f4c0864d3f
+2026-11-09T04:04:15+00:00,data/raw/nasdaq_cal/2025-11-25.json,api.nasdaq.com calendar/earnings date=2025-11-25,9586,d6e1e7cf3898bf037b88195512a1cff45b1108dcc4eb984fc856c99539005871
+2026-11-09T04:04:16+00:00,data/raw/hl/candles/15m/xyz_TSM.json,HL candleSnapshot xyz:TSM 15m,766087,ee10f610c37f59d3ad1109f9d9c6d91769ec708fcdebb8eeb1849cbb13246b5c
+2026-11-09T04:04:18+00:00,data/raw/hl/candles/1h/xyz_TSM.json,HL candleSnapshot xyz:TSM 1h,767974,4d9f2ebb3cc8b7b080dff8c09f3047b95278bbdbfb14f489581f23b13f332544
+2026-11-09T04:04:18+00:00,data/raw/nasdaq_cal/2025-11-26.json,api.nasdaq.com calendar/earnings date=2025-11-26,3650,c9d7f3c8d8fd94e87101599b17264df31294284f9a21a3ed865aca2fdef2abfd
+2026-11-09T04:04:18+00:00,data/raw/hl/candles/1d/xyz_TSM.json,HL candleSnapshot xyz:TSM 1d,43775,6f74a064fce53c8688369d55a319d0ea440a56535f02e271bc086e0ab98413e5
+2026-11-09T04:04:21+00:00,data/raw/rss/ICE.xml,https://ir.theice.com/rss/pressrelease.aspx,4262,3fa860cbfe8f25ed721c0252b56c17cf67e1affb437a65fc92f048731388f5b5
+2026-11-09T04:04:22+00:00,data/raw/nasdaq_cal/2025-11-27.json,api.nasdaq.com calendar/earnings date=2025-11-27,146,20a460a78ab617c1c1ea13fbe2f4e8687187cbf5317feb5628fddf0d96e353f2
+2026-11-09T04:04:22+00:00,data/raw/rss/INTC.xml,https://www.intc.com/news-events/press-releases/rss,8742,b73b4cecfdd9575f1089883ce0632f6851218b270a11306d5dfd1852f2975e3d
+2026-11-09T04:04:24+00:00,data/raw/rss/LITE.xml,https://investor.lumentum.com/rss/pressrelease.aspx,4354,ca1bf4315d66b51d69d52c2286702d87f06c89714b7a36c9b0ad30ff934c0849
+2026-11-09T04:04:24+00:00,data/raw/nasdaq_cal/2025-11-28.json,api.nasdaq.com calendar/earnings date=2025-11-28,1191,0db597d5d93139cbc82c0703065cd9db21fcbb7f4e702aa9b6992486c64bacdf
+2026-11-09T04:04:27+00:00,data/raw/nasdaq_cal/2025-11-29.json,api.nasdaq.com calendar/earnings date=2025-11-29,146,b0cf3fa93ebe3d1f0e1276a57b9264bccf1f34589c00cda5d5467860f480d4a3
+2026-11-09T04:04:28+00:00,data/raw/hl/funding/xyz_TSM.json,HL fundingHistory xyz:TSM,678414,ee49c18d7170616ca4c9e8561db0165daa46872b3c900c61872627e0f68f6a56
+2026-11-09T04:04:28+00:00,data/raw/hl/candles/1m/xyz_TTWO.json,HL candleSnapshot xyz:TTWO 1m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:04:28+00:00,data/raw/nasdaq_cal/2025-11-30.json,api.nasdaq.com calendar/earnings date=2025-11-30,146,f7972573e642124dcd0ac8b7222b68c50b95d2bfe31f54c4f098f408db22a6dc
+2026-11-09T04:04:29+00:00,data/raw/hl/candles/15m/xyz_TTWO.json,HL candleSnapshot xyz:TTWO 15m,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:04:29+00:00,data/raw/hl/candles/1h/xyz_TTWO.json,HL candleSnapshot xyz:TTWO 1h,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:04:30+00:00,data/raw/hl/candles/1d/xyz_TTWO.json,HL candleSnapshot xyz:TTWO 1d,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:04:30+00:00,data/raw/hl/funding/xyz_TTWO.json,HL fundingHistory xyz:TTWO,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-11-09T04:04:32+00:00,data/raw/hl/candles/1m/xyz_TWST.json,HL candleSnapshot xyz:TWST 1m,781359,14be968c9b40bfc047419fa029cda8ce87fb01e7966ed66e4c1660f566703bf1
+2026-11-09T04:04:32+00:00,data/raw/nasdaq_cal/2025-12-01.json,api.nasdaq.com calendar/earnings date=2025-12-01,1795,7ffd8928a2ad47eb3ee647a78e9cac68cc3190125190a3bf2c8ca6ca4c74f2c1
+2026-11-09T04:04:33+00:00,data/raw/hl/candles/15m/xyz_TWST.json,HL candleSnapshot xyz:TWST 15m,482334,fe69fe667faa4f1c4160d18ff95f0a994f46c77f59da89218f44dc48a3dc961c
+2026-11-09T04:04:34+00:00,data/raw/hl/candles/1h/xyz_TWST.json,HL candleSnapshot xyz:TWST 1h,120491,90ba5c513c17a8056b0fbc9e446628f517a592d510e5a2612fbc7da0146e8bc0
+2026-11-09T04:04:35+00:00,data/raw/hl/candles/1d/xyz_TWST.json,HL candleSnapshot xyz:TWST 1d,5377,f7be65b32e7ae765f88a17de1e4cac47f909b546f3aa32e8fab38f875bb9f682
+2026-11-09T04:04:35+00:00,data/raw/nasdaq_cal/2025-12-02.json,api.nasdaq.com calendar/earnings date=2025-12-02,3433,04030e18b84da0156c3138bfce299fe012d42a2871b94a1518b696dfd3daea13
+2026-11-09T04:04:36+00:00,data/raw/hl/funding/xyz_TWST.json,HL fundingHistory xyz:TWST,82726,28132eb8c07679911e3bf997eaede7dae4acd20188852d8e82470624532a20cf
+2026-11-09T04:04:37+00:00,data/raw/hl/candles/1m/xyz_UMC.json,HL candleSnapshot xyz:UMC 1m,774802,621738365bc807cec84880b48857e12712313c17c3284e2fa762ba51c9ad4fbb
+2026-11-09T04:04:38+00:00,data/raw/nasdaq_cal/2025-12-03.json,api.nasdaq.com calendar/earnings date=2025-12-03,5014,5d8fc67ddce31e455a86295c2ecb5765fe07beffbfb7130ba6bafcb0f3b5a97e
+2026-11-09T04:04:39+00:00,data/raw/hl/candles/15m/xyz_UMC.json,HL candleSnapshot xyz:UMC 15m,481640,2b24371116942e6907eaa12bd771f9ef61b1900b4a19a5a7f6abe3ad75445ec8
+2026-11-09T04:04:39+00:00,data/raw/hl/candles/1h/xyz_UMC.json,HL candleSnapshot xyz:UMC 1h,120066,d41f01a08432f3a07e09e1139c657b590118c5cb96a0612112cf980b628eca12
+2026-11-09T04:04:40+00:00,data/raw/hl/candles/1d/xyz_UMC.json,HL candleSnapshot xyz:UMC 1d,5331,8e2dc6f230697b559113221a9eb331c4e24bd42b8abaf0027750338762c3ee44
+2026-11-09T04:04:41+00:00,data/raw/nasdaq_cal/2025-12-04.json,api.nasdaq.com calendar/earnings date=2025-12-04,8472,e19b3a7da2c5938bb0fccdf18b653013161a45ffab67f7e3e96142a588d8b6bd
+2026-11-09T04:04:41+00:00,data/raw/hl/funding/xyz_UMC.json,HL fundingHistory xyz:UMC,82693,c38b7a3165dd212d0fadaca8668cca5c63867ddf059aa0e309814950a131586a
+2026-11-09T04:04:42+00:00,data/raw/hl/candles/1m/xyz_USAR.json,HL candleSnapshot xyz:USAR 1m,771915,a70e3642d62dd61a7a1e8a219d37df54b9dc46b98d15fa87cb2a2bee487c7486
+2026-11-09T04:04:43+00:00,data/raw/hl/candles/15m/xyz_USAR.json,HL candleSnapshot xyz:USAR 15m,767242,44b6728d6a7e4024755e5f94c4d85d349a5fff89094aa183b79ec0a4587c9f75
+2026-11-09T04:04:43+00:00,data/raw/nasdaq_cal/2025-12-05.json,api.nasdaq.com calendar/earnings date=2025-12-05,1162,bc68994784dad732b284ae9852a0a719cfc808061b585446a7a5587318ca7352
+2026-11-09T04:04:44+00:00,data/raw/hl/candles/1h/xyz_USAR.json,HL candleSnapshot xyz:USAR 1h,767503,0d936d60edb8daed9d1314290e733f406fb89c8747c37504a07a04563ffc8ed7
+2026-11-09T04:04:45+00:00,data/raw/hl/candles/1d/xyz_USAR.json,HL candleSnapshot xyz:USAR 1d,45106,f890fbf2daa5850c055ea9d0c3873a9518417ab8b7ae10334d2cc67c1c052b1e
+2026-11-09T04:04:46+00:00,data/raw/nasdaq_cal/2025-12-06.json,api.nasdaq.com calendar/earnings date=2025-12-06,145,aaf79dfe14c14dc00628759a207328df841fc2fb29b93c3544a6bfd581b1c9e8
+2026-11-09T04:04:47+00:00,data/raw/rss/META.xml,https://investor.atmeta.com/rss/pressrelease.aspx,4379,60081db5c33085626ef3aa7f7e057198c7752a12d209830629e77bc078a0e7c4
+2026-11-09T04:04:49+00:00,data/raw/nasdaq_cal/2025-12-07.json,api.nasdaq.com calendar/earnings date=2025-12-07,145,b6b9a06e19258518bccd5bbc5904f11559d747cda4abb9c66b9b4bc9bd5df21f
+2026-11-09T04:04:51+00:00,data/raw/rss/MRVL.xml,https://investor.marvell.com/news-events/press-releases/rss,8473,7eac3aefa7764fb8e7a7ead341b02c024dc0fa37dfef1eb45045b50cf9323825
+2026-11-09T04:04:52+00:00,data/raw/nasdaq_cal/2025-12-08.json,api.nasdaq.com calendar/earnings date=2025-12-08,2620,5d459f804c09bceb6345794cb00d19b5c289d197f8cb837a1f201c03621de765
+2026-11-09T04:04:54+00:00,data/raw/rss/MSFT.xml,https://news.microsoft.com/feed/,61766,748e63f25a6c962c78ccbb1e1adcecc708c81bd90e61aa8bff6a5157afc6a33e
+2026-11-09T04:04:55+00:00,data/raw/nasdaq_cal/2025-12-09.json,api.nasdaq.com calendar/earnings date=2025-12-09,6808,984fc4592a511b305f8818514d1c7b02963f3f9a88773f72f870972d13b0ec32
+2026-11-09T04:04:56+00:00,data/raw/nasdaq_cal/2025-12-10.json,api.nasdaq.com calendar/earnings date=2025-12-10,5224,94b22440180c4e56ed62ebe072dd3652cdac612e970789dd2fc82b7e3d72ab06
+2026-11-09T04:04:58+00:00,data/raw/rss/MU.xml,https://investors.micron.com/rss/pressrelease.aspx,4122,57270b1cbdc54d46d75177516b3ce7260aeb2850766d2769e7a2979ceb3e4f7e
+2026-11-09T04:05:00+00:00,data/raw/nasdaq_cal/2025-12-11.json,api.nasdaq.com calendar/earnings date=2025-12-11,5756,2c459671bffaf417428e411a1a9a41bb37ae06e44674b5ad4438df663e9a00a5
+2026-11-09T04:05:02+00:00,data/raw/nasdaq_cal/2025-12-12.json,api.nasdaq.com calendar/earnings date=2025-12-12,1985,eec3b320a88b937969485313b1f6ea692b185e3fa9eb5e7d365e93983d3d578e
+2026-11-09T04:05:05+00:00,data/raw/nasdaq_cal/2025-12-13.json,api.nasdaq.com calendar/earnings date=2025-12-13,146,5a41f4398075fe1c5efa4f821b6f88516f8601ae6b8c157a9ce4b6693096d542
+2026-11-09T04:05:07+00:00,data/raw/rss/NET.xml,https://cloudflare.net/rss/pressrelease.aspx,4026,3220d300237c0c0b8b287d4f557b1132ff71b8da657fbd832e130ee924d1e674
+2026-11-09T04:05:07+00:00,data/raw/nasdaq_cal/2025-12-14.json,api.nasdaq.com calendar/earnings date=2025-12-14,146,9b919bf28b15b7f7d946c7e6f7aaf333e3c16e9ab44b6594eda6421c813ac651
+2026-11-09T04:05:08+00:00,data/raw/hl/funding/xyz_USAR.json,HL fundingHistory xyz:USAR,706744,219c242e4c10dce6224cd933032e61ae9e09afa060b4df441ec432f44aadee42
+2026-11-09T04:05:09+00:00,data/raw/hl/candles/1m/xyz_WDC.json,HL candleSnapshot xyz:WDC 1m,751187,c1c23b203a613cef87eff52137cd48b5e900bf497496c65852a775cf714d0ae7
+2026-11-09T04:05:09+00:00,data/raw/nasdaq_cal/2025-12-15.json,api.nasdaq.com calendar/earnings date=2025-12-15,3189,b68b931eb54033fb727fdee4b0de76f6c13b936f7127b3b4893aff73b6deb85d
+2026-11-09T04:05:11+00:00,data/raw/hl/candles/15m/xyz_WDC.json,HL candleSnapshot xyz:WDC 15m,766845,76c779a6aeba9b8b6673933c5410d10863b6f43ba026c4e3c13ab32f6b2217a6
+2026-11-09T04:05:11+00:00,data/raw/nasdaq_cal/2025-12-16.json,api.nasdaq.com calendar/earnings date=2025-12-16,2023,87ab81e96275ac4276647955967822e9bb62f84a4be12f646175e81e8232dcb9
+2026-11-09T04:05:12+00:00,data/raw/hl/candles/1h/xyz_WDC.json,HL candleSnapshot xyz:WDC 1h,561155,10100ca7b23ac86918de5bf0df79ac122ac36816c9c9a94ca2c4a99511b94320
+2026-11-09T04:05:12+00:00,data/raw/hl/candles/1d/xyz_WDC.json,HL candleSnapshot xyz:WDC 1d,24100,bc88f1f355ebbf8ef0d08899d3d0df692d8bc4f73717b89e55e133636ea950d4
+2026-11-09T04:05:13+00:00,data/raw/nasdaq_cal/2025-12-17.json,api.nasdaq.com calendar/earnings date=2025-12-17,3010,86e447e87684d88eafa0a983a6864e36e9bfdedd6491b8a0b196d857218f992e
+2026-11-09T04:05:16+00:00,data/raw/nasdaq_cal/2025-12-18.json,api.nasdaq.com calendar/earnings date=2025-12-18,5492,1640555b2a1b3b1b5709bbbbe02b1e420a827eee73fc5106f06ccd0cf49516dc
+2026-11-09T04:05:18+00:00,data/raw/nasdaq_cal/2025-12-19.json,api.nasdaq.com calendar/earnings date=2025-12-19,2634,b63431819d5e74a97e0d39bfb48eb5de9108f652d19f56622cff2e75322bed9c
+2026-11-09T04:05:19+00:00,data/raw/hl/funding/xyz_WDC.json,HL fundingHistory xyz:WDC,371916,09f6120f9b9efbeda55c458101131f9062cdabcf74491f4a849eaf6dc08f894f
+2026-11-09T04:05:20+00:00,data/raw/hl/candles/1m/xyz_XYZ100.json,HL candleSnapshot xyz:XYZ100 1m,836540,e299e2e58903f808b4d0705d287dad0143e38112c932a61c4578f658dbba7b15
+2026-11-09T04:05:22+00:00,data/raw/hl/candles/15m/xyz_XYZ100.json,HL candleSnapshot xyz:XYZ100 15m,817474,1d89afc35e437a6db62d6b97589b499b148e08e63f524ebafcec6c5ab8beffa8
+2026-11-09T04:05:22+00:00,data/raw/nasdaq_cal/2025-12-20.json,api.nasdaq.com calendar/earnings date=2025-12-20,146,5c90888a2db5061773d92319b702e3caa0f3e796a4ce6ad9888d2431002cea60
+2026-11-09T04:05:23+00:00,data/raw/hl/candles/1h/xyz_XYZ100.json,HL candleSnapshot xyz:XYZ100 1h,817905,aecad019deca0b5e53fe711cce513472c7d0f64fef81347eec81519af938633d
+2026-11-09T04:05:24+00:00,data/raw/hl/candles/1d/xyz_XYZ100.json,HL candleSnapshot xyz:XYZ100 1d,65438,c170fb28c66b03c14e360ee4f8ee9524b19517b8175c8f188217268ef87a843e
+2026-11-09T04:05:25+00:00,data/raw/nasdaq_cal/2025-12-21.json,api.nasdaq.com calendar/earnings date=2025-12-21,146,c75d54e7c37b680eee7445086c5e6d6216802c36ede9a6fc8c1b54980ec6d65c
+2026-11-09T04:05:27+00:00,data/raw/nasdaq_cal/2025-12-22.json,api.nasdaq.com calendar/earnings date=2025-12-22,1563,85e3c851040b75e9838493666bdc2075d2cc517b8d44443c6d6eff8d9ed97f96
+2026-11-09T04:05:30+00:00,data/raw/nasdaq_cal/2025-12-23.json,api.nasdaq.com calendar/earnings date=2025-12-23,1991,f013572a3b909b80427d9651934ff863a7610ec3bc252d58a5543cb99865fd03
+2026-11-09T04:05:32+00:00,data/raw/nasdaq_cal/2025-12-24.json,api.nasdaq.com calendar/earnings date=2025-12-24,146,f2e7b889e27c34441eff9d5cb0a85e4ba570ff2f779966d8e04841dc6da2b766
+2026-11-09T04:05:34+00:00,data/raw/nasdaq_cal/2025-12-25.json,api.nasdaq.com calendar/earnings date=2025-12-25,146,0415942ebd935e5d24d3a62ab68026d1dd1edaa2afbaaf8e22b48b442386bc1f
+2026-11-09T04:05:36+00:00,data/raw/nasdaq_cal/2025-12-26.json,api.nasdaq.com calendar/earnings date=2025-12-26,586,498d8260d81af9a3951a9a2d3796f9b4418c3f69c0f52ffe166678e31fb72400
+2026-11-09T04:05:38+00:00,data/raw/hl/funding/xyz_XYZ100.json,HL fundingHistory xyz:XYZ100,979719,a323c8be96ccb715b35d57fef9d72bb0becc1fcfa7562ec21c383e329f038000
+2026-11-09T04:05:39+00:00,data/raw/hl/candles/1m/xyz_SP500.json,HL candleSnapshot xyz:SP500 1m,787351,ac74bdd518bc8245f7eb5db25f93a266a81c9920e9d24ffedf1bb842d7acee76
+2026-11-09T04:05:39+00:00,data/raw/nasdaq_cal/2025-12-27.json,api.nasdaq.com calendar/earnings date=2025-12-27,146,d10849518021d2576da8bd5930e1d6b550ca8f3f4a6b5f2a85f5c47e4eb9be0d
+2026-11-09T04:05:40+00:00,data/raw/hl/candles/15m/xyz_SP500.json,HL candleSnapshot xyz:SP500 15m,788947,1c0010415e01ed8ecb632c499fa291ed9432437602780e42372d005a6acf0c3d
+2026-11-09T04:05:41+00:00,data/raw/nasdaq_cal/2025-12-28.json,api.nasdaq.com calendar/earnings date=2025-12-28,146,def5ec9e0ddff26951ea4acff8a56e5d3d6808848087d2752f2c6ff331598d4b
+2026-11-09T04:05:41+00:00,data/raw/hl/candles/1h/xyz_SP500.json,HL candleSnapshot xyz:SP500 1h,790403,4555f434d0e9f510d0df56b871894b00aacf017ad68cf378b34bb0844c9f804e
+2026-11-09T04:05:42+00:00,data/raw/hl/candles/1d/xyz_SP500.json,HL candleSnapshot xyz:SP500 1d,38095,e4055012170e5bf3882b4b2f50e66529d88ffba3e94d56f3f9929aabca4a483c
+2026-11-09T04:05:44+00:00,data/raw/nasdaq_cal/2025-12-29.json,api.nasdaq.com calendar/earnings date=2025-12-29,1165,49782d087b9865ebab68766d88da71f7811cafce8b3c029b337b2e4266702063
+2026-11-09T04:05:48+00:00,data/raw/nasdaq_cal/2025-12-30.json,api.nasdaq.com calendar/earnings date=2025-12-30,564,2e0abc666824668e680b0e5d411d247ec96f93857d68060225bd71d77d7703c9
+2026-11-09T04:05:50+00:00,data/raw/hl/funding/xyz_SP500.json,HL fundingHistory xyz:SP500,589104,91d7f860a1f6c4f06df0a7f8afc062c320413f0ff4f4fa0bbadb473abc4ab2f0
+2026-11-09T04:05:50+00:00,data/raw/nasdaq_cal/2025-12-31.json,api.nasdaq.com calendar/earnings date=2025-12-31,775,4103cc3d074522b3b81feafd6f681c49874fd468e075c950009ac5df69057077
+2026-11-09T04:05:52+00:00,data/raw/nasdaq_cal/2026-01-01.json,api.nasdaq.com calendar/earnings date=2026-01-01,145,ca5e6a15e09b51db1384d9d253ba363ea5a1a180a573ae33169fb67e36ac8178
+2026-11-09T04:05:55+00:00,data/raw/nasdaq_cal/2026-01-02.json,api.nasdaq.com calendar/earnings date=2026-01-02,145,448e170ad0781ed06c890f533bf325d16b29c674b82029631f622efc00f93ffb
+2026-11-09T04:05:58+00:00,data/raw/nasdaq_cal/2026-01-03.json,api.nasdaq.com calendar/earnings date=2026-01-03,145,9a78221c9d2eb8896cd250315b811facf39560e5e5011031717cbf93cfaee414
+2026-11-09T04:06:00+00:00,data/raw/nasdaq_cal/2026-01-04.json,api.nasdaq.com calendar/earnings date=2026-01-04,145,11f117b335ab07684287d4ac05668e339a0f78069d62dc61140a7b84c1529160
+2026-11-09T04:06:02+00:00,data/raw/nasdaq_cal/2026-01-05.json,api.nasdaq.com calendar/earnings date=2026-01-05,145,bd5933918b693c5eb3c2b7606042ef8f802233bac4605159a36eafa57f323d6a
+2026-11-09T04:06:05+00:00,data/raw/nasdaq_cal/2026-01-06.json,api.nasdaq.com calendar/earnings date=2026-01-06,966,52bef5e3af48b08e69ed083d1183d748e49c29eef63e6751a64134b4fe395749
+2026-11-09T04:06:08+00:00,data/raw/nasdaq_cal/2026-01-07.json,api.nasdaq.com calendar/earnings date=2026-01-07,3702,c0edd65b31eed331367a74dc191ff755c92413e0c921e79b38c25c976fe9f6de
+2026-11-09T04:06:10+00:00,data/raw/nasdaq_cal/2026-01-08.json,api.nasdaq.com calendar/earnings date=2026-01-08,3965,bd80c42e4d84bf43fc876b0c41b84fbbb7fe9aa2b14230e11830003027dde059
+2026-11-09T04:06:14+00:00,data/raw/nasdaq_cal/2026-01-09.json,api.nasdaq.com calendar/earnings date=2026-01-09,566,dce2d46993bfb037479f2dae5ed875d4dd02a022c533311fb66d3c399f9d9c06
+2026-11-09T04:06:17+00:00,data/raw/nasdaq_cal/2026-01-10.json,api.nasdaq.com calendar/earnings date=2026-01-10,146,3d7aed734e248db5f3b5e6349d951ef558026c96d60d3d44357cb43787004b44
+2026-11-09T04:06:20+00:00,data/raw/nasdaq_cal/2026-01-11.json,api.nasdaq.com calendar/earnings date=2026-01-11,146,3208e723a44cea60f4aca19c6dd4cda52e206ba0d5ee560c26c52123f1cf7e2a
+2026-11-09T04:06:21+00:00,data/raw/nasdaq_cal/2026-01-12.json,api.nasdaq.com calendar/earnings date=2026-01-12,1818,50f7090ed8585193cea63a18cd3d5fa9b77e9e2093d20c7d7bcb98033daebb58
+2026-11-09T04:06:23+00:00,data/raw/nasdaq_cal/2026-01-13.json,api.nasdaq.com calendar/earnings date=2026-01-13,3321,b3434568de904b38ee5dd772afa5f406224faea123b85abca28550c171f4e543
+2026-11-09T04:06:26+00:00,data/raw/nasdaq_cal/2026-01-14.json,api.nasdaq.com calendar/earnings date=2026-01-14,4246,305f509ef9e62f3e09fb9d84ae31c1acc629a9ef7f678742762559aaedb2a3f3
+2026-11-09T04:06:28+00:00,data/raw/nasdaq_cal/2026-01-15.json,api.nasdaq.com calendar/earnings date=2026-01-15,2676,e24f5ca1189703b2f53729afc74e1f177841434e72a64aefd9f47869aa38740b
+2026-11-09T04:06:30+00:00,data/raw/nasdaq_cal/2026-01-16.json,api.nasdaq.com calendar/earnings date=2026-01-16,2062,8c8c3525a144e6550ecb94060f550cc200798c54547d1812bbbcff67a39de2db
+2026-11-09T04:06:31+00:00,data/raw/nasdaq_cal/2026-01-17.json,api.nasdaq.com calendar/earnings date=2026-01-17,146,f1a699a7b22379a1533ea66bac6740ddd56573e3498864c6ce4b7fec5aa9ae7b
+2026-11-09T04:06:35+00:00,data/raw/nasdaq_cal/2026-01-18.json,api.nasdaq.com calendar/earnings date=2026-01-18,146,4be3fb5f888db684e95fa5b6fbae6708083627a615993d9d62a4642f68cd0757
+2026-11-09T04:06:37+00:00,data/raw/nasdaq_cal/2026-01-19.json,api.nasdaq.com calendar/earnings date=2026-01-19,979,03cf4af305073140af301c2379dedb3651dee9c2377922a891ab64c2dda0b0db
+2026-11-09T04:06:40+00:00,data/raw/nasdaq_cal/2026-01-20.json,api.nasdaq.com calendar/earnings date=2026-01-20,7727,0bd0d9a2b52c4c2e6d7cc21ac0af2395132bd6e06670fd6f427595c14b816b6f
+2026-11-09T04:06:42+00:00,data/raw/nasdaq_cal/2026-01-21.json,api.nasdaq.com calendar/earnings date=2026-01-21,9935,eac98c8c95730b6c68cc1f9bfa412cdc5ab69cf6cb5f471fa9a1d0d71d3d9421
+2026-11-09T04:06:44+00:00,data/raw/nasdaq_cal/2026-01-22.json,api.nasdaq.com calendar/earnings date=2026-01-22,14612,962a340723914d3b580136885ed4ca35d4dd931591271d63312c7468d4438066
+2026-11-09T04:06:47+00:00,data/raw/nasdaq_cal/2026-01-23.json,api.nasdaq.com calendar/earnings date=2026-01-23,2217,babdb957e1f56d8cd588f7aa6c3e9a25e50c58753cf4ab2bbb7577a03a4ae89f
+2026-11-09T04:06:50+00:00,data/raw/nasdaq_cal/2026-01-24.json,api.nasdaq.com calendar/earnings date=2026-01-24,146,4e813c8d6a4240c15ef9bc643d3a7911d06d4f978537766b41e07fc3e5a9d8ff
+2026-11-09T04:06:52+00:00,data/raw/nasdaq_cal/2026-01-25.json,api.nasdaq.com calendar/earnings date=2026-01-25,572,abc5c42cc1f5d955d345c4d00c259d1ea57b27b1cc41d4a14859839282ccf14b
+2026-11-09T04:06:55+00:00,data/raw/nasdaq_cal/2026-01-26.json,api.nasdaq.com calendar/earnings date=2026-01-26,8677,3b2cfeb0d826e62eb0126217560cd4e2b54bf78b76c99d33d2cc633a9a327d16
+2026-11-09T04:06:57+00:00,data/raw/nasdaq_cal/2026-01-27.json,api.nasdaq.com calendar/earnings date=2026-01-27,15828,e522cdcb684b5db06c71eb4f8c45a1292dc09430d82a61e8998cda82f84b4591
+2026-11-09T04:07:01+00:00,data/raw/nasdaq_cal/2026-01-28.json,api.nasdaq.com calendar/earnings date=2026-01-28,22653,322a7da8176bd85daed9f823cb53d90f9f36df1575bcae58c52f652866cde301
+2026-11-09T04:07:04+00:00,data/raw/nasdaq_cal/2026-01-29.json,api.nasdaq.com calendar/earnings date=2026-01-29,28795,63fc56b6e3a63d247bcf559a23ae244ae92c3b63308137e96dd80bbbe22bb26d
+2026-11-09T04:07:08+00:00,data/raw/nasdaq_cal/2026-01-30.json,api.nasdaq.com calendar/earnings date=2026-01-30,9579,b04601ae7dffdbe146bbba8e7e5d703bcc9f74119f73a36e1e0cd1664788d4b4
+2026-11-09T04:07:11+00:00,data/raw/nasdaq_cal/2026-01-31.json,api.nasdaq.com calendar/earnings date=2026-01-31,146,914246b00820f36416b2b5cd39079125b18a3fa6d3e29bccc98238f576a24a3f
+2026-11-09T04:07:13+00:00,data/raw/nasdaq_cal/2026-02-01.json,api.nasdaq.com calendar/earnings date=2026-02-01,145,f2510e1c87f21531174b4d14e78fc6f0374f72b5a74b06f0a16c084c20596ac8
+2026-11-09T04:07:15+00:00,data/raw/nasdaq_cal/2026-02-02.json,api.nasdaq.com calendar/earnings date=2026-02-02,6576,aabcb8067347e14923d69746e8cef3f3a1b337cb6b725d74df8785fa885868c5
+2026-11-09T04:07:17+00:00,data/raw/nasdaq_cal/2026-02-03.json,api.nasdaq.com calendar/earnings date=2026-02-03,23422,ff360c6ca55067be31895099eade5e16d34667c4ba553d6c95f633ff5bae31d0
+2026-11-09T04:07:19+00:00,data/raw/nasdaq_cal/2026-02-04.json,api.nasdaq.com calendar/earnings date=2026-02-04,33496,66db1b54dee34390420a41f4e92fa8ec270ec705486642634fb67a8dc51f49f8
+2026-11-09T04:07:21+00:00,data/raw/nasdaq_cal/2026-02-05.json,api.nasdaq.com calendar/earnings date=2026-02-05,35872,b0f3ca3714803971dbdadc4a17fa2ecda3dd1dd16999b041372ce7a6e7b6fe69
+2026-11-09T04:07:23+00:00,data/raw/nasdaq_cal/2026-02-06.json,api.nasdaq.com calendar/earnings date=2026-02-06,7598,0f25b7767a9c44bf047521a79d45318d480bda4af8c1dee49c3c9a0ec28640c3
+2026-11-09T04:07:25+00:00,data/raw/nasdaq_cal/2026-02-07.json,api.nasdaq.com calendar/earnings date=2026-02-07,145,52830f15d6a61c49d0129bfe9c9b1feed9b4bcd92cd44142e7a9132d688aa8ca
+2026-11-09T04:07:27+00:00,data/raw/nasdaq_cal/2026-02-08.json,api.nasdaq.com calendar/earnings date=2026-02-08,145,d7167f5501c21af89ad7f3b4527ddcec7d42de15d24155ff6067baca314835e4
+2026-11-09T04:07:29+00:00,data/raw/nasdaq_cal/2026-02-09.json,api.nasdaq.com calendar/earnings date=2026-02-09,13286,c18e6ff18a4c4c120a7c29fb52d28b7428cdf234592acc8286e929500d8ee3b4
+2026-11-09T04:07:31+00:00,data/raw/nasdaq_cal/2026-02-10.json,api.nasdaq.com calendar/earnings date=2026-02-10,26783,6f10bd688dfdd845f90661a755efb1f8bb52729d675762ae5d7a3e929598817c
+2026-11-09T04:07:35+00:00,data/raw/nasdaq_cal/2026-02-11.json,api.nasdaq.com calendar/earnings date=2026-02-11,28595,a02a045608b98f7b56516cf75bcf4e42fa7a32ee5fcc0656b03700dd25483721
+2026-11-09T04:07:36+00:00,data/raw/nasdaq_cal/2026-02-12.json,api.nasdaq.com calendar/earnings date=2026-02-12,37243,2bfc138e88f487daace876f9fc1634818c677aea429e355523a5ccd6ca0e0656
+2026-11-09T04:07:38+00:00,data/raw/nasdaq_cal/2026-02-13.json,api.nasdaq.com calendar/earnings date=2026-02-13,9619,6e0eacd4d2c8514a22214fe67490c0336037068a30d9288c25c3d970b212efcd
+2026-11-09T04:07:41+00:00,data/raw/nasdaq_cal/2026-02-14.json,api.nasdaq.com calendar/earnings date=2026-02-14,146,dd7e8b1c1cf85e42e5d4535d61f663ef36cbeea4cd01ea55c1fb4ec03eac776c
+2026-11-09T04:07:44+00:00,data/raw/nasdaq_cal/2026-02-15.json,api.nasdaq.com calendar/earnings date=2026-02-15,146,b78fe20d35636f9a34ccc76d4e1cdb74627f2ad6f04be0f161b4aaf6a65e44a3
+2026-11-09T04:07:46+00:00,data/raw/nasdaq_cal/2026-02-16.json,api.nasdaq.com calendar/earnings date=2026-02-16,1412,75220cab4319c4a87debd2430a3e786022c2c64a093e753f494b3df43afcbd1b
+2026-11-09T04:07:48+00:00,data/raw/nasdaq_cal/2026-02-17.json,api.nasdaq.com calendar/earnings date=2026-02-17,28600,aee878d78284c34bd15edc5d51864e4c9b212612080d1654ca53bddf13f8f49a
+2026-11-09T04:07:51+00:00,data/raw/nasdaq_cal/2026-02-18.json,api.nasdaq.com calendar/earnings date=2026-02-18,26259,2e9eb01e4337aba03fa547715f21b7768a6491f256ba5892ee4ce096fd3ea000
+2026-11-09T04:07:52+00:00,data/raw/nasdaq_cal/2026-02-19.json,api.nasdaq.com calendar/earnings date=2026-02-19,36325,3bf35abb9a26494a20600761c2bfc990beefdfd9596c33e8eb9b4136fdd1b51a
+2026-11-09T04:07:54+00:00,data/raw/nasdaq_cal/2026-02-20.json,api.nasdaq.com calendar/earnings date=2026-02-20,4078,910b9ab27a9c04598d946f2de17977e54f5f1f7476869b3badb1586c98841b66
+2026-11-09T04:07:56+00:00,data/raw/nasdaq_cal/2026-02-21.json,api.nasdaq.com calendar/earnings date=2026-02-21,146,3fac81eed01614d29c6997f4f5ac42ae1635610229330e81f1733fdfff35b953
+2026-11-09T04:07:58+00:00,data/raw/nasdaq_cal/2026-02-22.json,api.nasdaq.com calendar/earnings date=2026-02-22,146,ff1bcc5fb4e4dd29f2e7e5acad0a13e930c53ed5250a6e1c6829cfb39d1d5889
+2026-11-09T04:08:02+00:00,data/raw/nasdaq_cal/2026-02-23.json,api.nasdaq.com calendar/earnings date=2026-02-23,16096,ff93f0cb7ba96e83fc954001924a1dcdf355df46e133e24a7de788c9e2b010c8
+2026-11-09T04:08:04+00:00,data/raw/nasdaq_cal/2026-02-24.json,api.nasdaq.com calendar/earnings date=2026-02-24,29628,b2d0d414ce45a15246ef7c1682b353fdc5a1ad6094add99655dc15e821cc5b1c
+2026-11-09T04:08:06+00:00,data/raw/nasdaq_cal/2026-02-25.json,api.nasdaq.com calendar/earnings date=2026-02-25,45024,1fc96ae0a728f2405563f0b09ef09b631ef4a9f9728814fc8593c3bd5d47556b
+2026-11-09T04:08:09+00:00,data/raw/nasdaq_cal/2026-02-26.json,api.nasdaq.com calendar/earnings date=2026-02-26,59756,2572a0d68b89cda267d410f1f7fd8d598df9e9e4f82241f78c012f82edb4408b
+2026-11-09T04:08:12+00:00,data/raw/nasdaq_cal/2026-02-27.json,api.nasdaq.com calendar/earnings date=2026-02-27,9726,b1dddc6b36191c8d325b0055f57fdcb422c13ca6f7c86ce07ad08936c332e39c
+2026-11-09T04:08:13+00:00,data/raw/nasdaq_cal/2026-02-28.json,api.nasdaq.com calendar/earnings date=2026-02-28,1201,ddd69baead4ddcb9174cba1a8f6076e53fe61ac7f4ddb43a37b22c4780843a2e
+2026-11-09T04:08:15+00:00,data/raw/nasdaq_cal/2026-03-01.json,api.nasdaq.com calendar/earnings date=2026-03-01,145,c0a08547d0e397c3630898b8a226c23d968b5b3090cbdf7b09d923e238d0d3cc
+2026-11-09T04:08:17+00:00,data/raw/nasdaq_cal/2026-03-02.json,api.nasdaq.com calendar/earnings date=2026-03-02,16410,70fb8b9b6a03d68301f8cd405c66603f795b567129417f77026616c01d075fa5
+2026-11-09T04:08:20+00:00,data/raw/nasdaq_cal/2026-03-03.json,api.nasdaq.com calendar/earnings date=2026-03-03,15202,7fef69d52fcd6f778befaa5969feaad3d4589ccef6df50d49274eac451813003
+2026-11-09T04:08:24+00:00,data/raw/nasdaq_cal/2026-03-04.json,api.nasdaq.com calendar/earnings date=2026-03-04,18806,9f52c0ef23566b024a417a1d4689056f7280edd56c7575f98e268ef043aa3ce2
+2026-11-09T04:08:27+00:00,data/raw/nasdaq_cal/2026-03-05.json,api.nasdaq.com calendar/earnings date=2026-03-05,24230,084da2dd6572b3afdc48365c96f8c60131dab833b1a1603acac2d86632038d62
+2026-11-09T04:08:31+00:00,data/raw/nasdaq_cal/2026-03-06.json,api.nasdaq.com calendar/earnings date=2026-03-06,4642,8786f3a23fb0c9cf2599b968cafc05595f1204d989617bbbb5674abca7334900
+2026-11-09T04:08:32+00:00,data/raw/nasdaq_cal/2026-03-07.json,api.nasdaq.com calendar/earnings date=2026-03-07,145,a402f4fbf6e04286e203b21109cb21e6aada7163dabd2443fb2cc2f439cb9db0
+2026-11-09T04:08:35+00:00,data/raw/nasdaq_cal/2026-03-08.json,api.nasdaq.com calendar/earnings date=2026-03-08,145,b0fd362df376db8c9a94962ab307b2f16aaeb8da1df8a2713ed4a70a89dd5cf3
+2026-11-09T04:08:36+00:00,data/raw/nasdaq_cal/2026-03-09.json,api.nasdaq.com calendar/earnings date=2026-03-09,11814,e0d1c52e26a1cc9d0c1c3f9a3b044573ee56d4027ddf216d8dfba3a6bc7fa7d2
+2026-11-09T04:08:40+00:00,data/raw/nasdaq_cal/2026-03-10.json,api.nasdaq.com calendar/earnings date=2026-03-10,14297,7fca6967bc97ee2ac3b886f415079f3eee597a289da9ff60ce7735e9bbb8f613
+2026-11-09T04:08:41+00:00,data/raw/nasdaq_cal/2026-03-11.json,api.nasdaq.com calendar/earnings date=2026-03-11,14186,65019c958ca2e5b6aa37ded786a9b2f4956aa442a8f9cbd8ec0d6639ef8385d7
+2026-11-09T04:08:44+00:00,data/raw/nasdaq_cal/2026-03-12.json,api.nasdaq.com calendar/earnings date=2026-03-12,30776,401f8fa67bb500774faa5cb6cb2686c98ceffc41bdc558c29b556ed73c5091e3
+2026-11-09T04:08:46+00:00,data/raw/nasdaq_cal/2026-03-13.json,api.nasdaq.com calendar/earnings date=2026-03-13,6389,9590a68dd940a0b5b3484bc8c6257ec77e1d220486e022bc55ba52c6541df5e2
+2026-11-09T04:08:48+00:00,data/raw/nasdaq_cal/2026-03-14.json,api.nasdaq.com calendar/earnings date=2026-03-14,146,4b348ccd5ebe5bbf5088c300fe551cc999d70f562ee3457a85ddd9e76eb9f30a
+2026-11-09T04:08:49+00:00,data/raw/nasdaq_cal/2026-03-15.json,api.nasdaq.com calendar/earnings date=2026-03-15,568,076f015f0f3d3414a243bac672be37c89433dae35b8618abcc3d6473acf8d1a3
+2026-11-09T04:08:52+00:00,data/raw/nasdaq_cal/2026-03-16.json,api.nasdaq.com calendar/earnings date=2026-03-16,12929,b010c368d83af2a79b6ca55bc1b0a2dc21d36854c8225a768a5837423dc5ba6f
+2026-11-09T04:08:54+00:00,data/raw/nasdaq_cal/2026-03-17.json,api.nasdaq.com calendar/earnings date=2026-03-17,12982,8b58c5c049257fd8a617f2fd0a449f0d5c50a07fdf159a775005dc2d91a3148a
+2026-11-09T04:08:56+00:00,data/raw/nasdaq_cal/2026-03-18.json,api.nasdaq.com calendar/earnings date=2026-03-18,8921,86ddbff515f3c43362564b857fc78f3bfd278f69b8986caa70b041138ea623d6
+2026-11-09T04:08:59+00:00,data/raw/nasdaq_cal/2026-03-19.json,api.nasdaq.com calendar/earnings date=2026-03-19,17069,6dcf37fe033f253ab0f026be1ce71de8a81a0c91457ec9ebb1fd0b4f7b6a44f4
+2026-11-09T04:09:03+00:00,data/raw/nasdaq_cal/2026-03-20.json,api.nasdaq.com calendar/earnings date=2026-03-20,2831,6a908a6f1e835947705c02f25851bc3658cdf7749c6847e245ec7238fb7c9abf
+2026-11-09T04:09:06+00:00,data/raw/nasdaq_cal/2026-03-21.json,api.nasdaq.com calendar/earnings date=2026-03-21,146,eef63232bb90216593ee9d9c5ab08a1fba057e715f7aa31435be358be220e439
+2026-11-09T04:09:09+00:00,data/raw/nasdaq_cal/2026-03-22.json,api.nasdaq.com calendar/earnings date=2026-03-22,146,ee7df26b6a47a4ae63a31163beed169b3e3841ef11f91f143903b598b814fa2c
+2026-11-09T04:09:11+00:00,data/raw/nasdaq_cal/2026-03-23.json,api.nasdaq.com calendar/earnings date=2026-03-23,6537,80a2f083a834e716ec790ba1bc46bdadcfea556c40c304401c99f1b4e1a1cd29
+2026-11-09T04:09:15+00:00,data/raw/nasdaq_cal/2026-03-24.json,api.nasdaq.com calendar/earnings date=2026-03-24,10778,0a231c0eef043ba2853e3c112107679297f96ab41c22e1a8bf0bf9110d429f38
+2026-11-09T04:09:16+00:00,data/raw/nasdaq_cal/2026-03-25.json,api.nasdaq.com calendar/earnings date=2026-03-25,12848,b2133f9b8552619fa856a5ce1cd6894a197fef4d9258e6357371a945b70a1bac
+2026-11-09T04:09:18+00:00,data/raw/nasdaq_cal/2026-03-26.json,api.nasdaq.com calendar/earnings date=2026-03-26,14255,9cc570525c87cba9c2bb3c68b9470a2b63450d21fc3f4f17408c001b20abefcf
+2026-11-09T04:09:21+00:00,data/raw/nasdaq_cal/2026-03-27.json,api.nasdaq.com calendar/earnings date=2026-03-27,9043,c92736ffb4c908462e15ccd49dad09a67fe8bbebc6d442bccc53ff58a3e9e59f
+2026-11-09T04:09:23+00:00,data/raw/nasdaq_cal/2026-03-28.json,api.nasdaq.com calendar/earnings date=2026-03-28,146,8a5cf52005674f95d599ccd54a13e548b3e4212d96f07eedcb3dfec49bf0a268
+2026-11-09T04:09:26+00:00,data/raw/nasdaq_cal/2026-03-29.json,api.nasdaq.com calendar/earnings date=2026-03-29,146,a78db263ca2333370a8a513314ea5eeff914bb8013e61b109e69fc0b46b2b0d6
+2026-11-09T04:09:29+00:00,data/raw/nasdaq_cal/2026-03-30.json,api.nasdaq.com calendar/earnings date=2026-03-30,15769,e8290723e131f73050b93fee954765f6a14cfaecaaf5d7972d118dfd8ef4b6a0
+2026-11-09T04:09:31+00:00,data/raw/nasdaq_cal/2026-03-31.json,api.nasdaq.com calendar/earnings date=2026-03-31,25581,302be6e5c2a46b6c1b3e066adba2659dca3f6df1b8b5fff72848f72ffd8698c7
+2026-11-09T04:09:34+00:00,data/raw/nasdaq_cal/2026-04-01.json,api.nasdaq.com calendar/earnings date=2026-04-01,4271,9cf1d78a8890f130fd0e109a18eabd834274b204572ca872e1958064cb9c8c5e
+2026-11-09T04:09:35+00:00,data/raw/nasdaq_cal/2026-04-02.json,api.nasdaq.com calendar/earnings date=2026-04-02,1788,26279e2485e9c7a65bd5b8003f0207fb28db9874d9683ae5d4a5e28a7a835e5f
+2026-11-09T04:09:37+00:00,data/raw/nasdaq_cal/2026-04-03.json,api.nasdaq.com calendar/earnings date=2026-04-03,565,08821206f33a9c82fde6dfe93c8bef908e2ef1fe461ed7ed4c6225478f66be32
+2026-11-09T04:09:39+00:00,data/raw/nasdaq_cal/2026-04-04.json,api.nasdaq.com calendar/earnings date=2026-04-04,566,ba8897e0842cd2944a8336abda69357f9a828c8c9f7556926fca3a8543e59c48
+2026-11-09T04:09:40+00:00,data/raw/nasdaq_cal/2026-04-05.json,api.nasdaq.com calendar/earnings date=2026-04-05,145,ee6d83a40e65e7454ad4cb767f672cb7c8971a8076aed9d67d8246200f090692
+2026-11-09T04:09:44+00:00,data/raw/nasdaq_cal/2026-04-06.json,api.nasdaq.com calendar/earnings date=2026-04-06,759,97826a4ae02f907311378c798c1033b1d5fe047118e0a9cc396c5f941aa1fde7
+2026-11-09T04:09:48+00:00,data/raw/nasdaq_cal/2026-04-07.json,api.nasdaq.com calendar/earnings date=2026-04-07,2004,4cda813c00c85c26485fd511ddce6e88d3313c61edc4d41d2627ef62d29b90c6
+2026-11-09T04:09:49+00:00,data/raw/nasdaq_cal/2026-04-08.json,api.nasdaq.com calendar/earnings date=2026-04-08,3263,9e0a67885bc811ab24bd55201f48a9d62963b5fa4647c5e6da80a1452eb5b539
+2026-11-09T04:09:53+00:00,data/raw/nasdaq_cal/2026-04-09.json,api.nasdaq.com calendar/earnings date=2026-04-09,2407,4d0fd74ffa4f425ef712d42886f9a28aaf01a29c01420b455a43fe4d9c790d6c
+2026-11-09T04:09:54+00:00,data/raw/nasdaq_cal/2026-04-10.json,api.nasdaq.com calendar/earnings date=2026-04-10,2581,779279f4c16a887cbe2623bb765c1674fd785ff50df234922c284040feef68bd
+2026-11-09T04:09:57+00:00,data/raw/nasdaq_cal/2026-04-11.json,api.nasdaq.com calendar/earnings date=2026-04-11,146,98374e661d20514162755f5f65ab4faf067547940c5d290f0c19db32c665c220
+2026-11-09T04:09:59+00:00,data/raw/nasdaq_cal/2026-04-12.json,api.nasdaq.com calendar/earnings date=2026-04-12,146,5e10c7432072360d4c125d3a3339ceca2b1c53774eac279e1bf2884c9513515e
+2026-11-09T04:10:00+00:00,data/raw/nasdaq_cal/2026-04-13.json,api.nasdaq.com calendar/earnings date=2026-04-13,3017,215014b483357402ce9605f674019ca3e1940aea639d0451092d99ee3f3b0a34
+2026-11-09T04:10:03+00:00,data/raw/nasdaq_cal/2026-04-14.json,api.nasdaq.com calendar/earnings date=2026-04-14,5886,771919ac78675eeaf575491c4b6db829ebe6a220db1becaf1debba94c66a7aac
+2026-11-09T04:10:05+00:00,data/raw/nasdaq_cal/2026-04-15.json,api.nasdaq.com calendar/earnings date=2026-04-15,8350,7f49aed303d50e3edbfeed030b751ecac30a66350d1a5c51aff292136d63707a
+2026-11-09T04:10:07+00:00,data/raw/nasdaq_cal/2026-04-16.json,api.nasdaq.com calendar/earnings date=2026-04-16,7228,27fbd391c8af1285ca065349acde8013f29ede6849738851179c582d240bafa9
+2026-11-09T04:10:11+00:00,data/raw/nasdaq_cal/2026-04-17.json,api.nasdaq.com calendar/earnings date=2026-04-17,3055,61110352b048ad89ba3f55299ddc0609e174bcf7f0ca7b95319666d0500668b8
+2026-11-09T04:10:12+00:00,data/raw/nasdaq_cal/2026-04-18.json,api.nasdaq.com calendar/earnings date=2026-04-18,774,67969dbf540d1932ea72113da5c630e9c73d96af51deff47199b6aa97a3339b6
+2026-11-09T04:10:14+00:00,data/raw/nasdaq_cal/2026-04-19.json,api.nasdaq.com calendar/earnings date=2026-04-19,146,1cd9ca5407dd1b99d185c5007fb7f36cb49e427ec2852c6224ac354e42b2736a
+2026-11-09T04:10:18+00:00,data/raw/nasdaq_cal/2026-04-20.json,api.nasdaq.com calendar/earnings date=2026-04-20,6407,92be3e30bb1e59f0f9b1e408e5f071fdc66135d5d6a8c05e2450b90fe739d7b4
+2026-11-09T04:10:19+00:00,data/raw/nasdaq_cal/2026-04-21.json,api.nasdaq.com calendar/earnings date=2026-04-21,14973,73baba1e8375f3d38e6d52726c628a3b65f8f152b8da5cdccc69a1b2379c245c
+2026-11-09T04:10:21+00:00,data/raw/nasdaq_cal/2026-04-22.json,api.nasdaq.com calendar/earnings date=2026-04-22,25296,f6ba918254d38970a15f80b929601c7fb0627bf7eaf4a7d2e690527cf15e9835
+2026-11-09T04:10:24+00:00,data/raw/nasdaq_cal/2026-04-23.json,api.nasdaq.com calendar/earnings date=2026-04-23,33108,a24c9156b565fa6c25c0239707e8b7876d29dcefbb8cdeb00b9d90c5cef1fa00
+2026-11-09T04:10:25+00:00,data/raw/nasdaq_cal/2026-04-24.json,api.nasdaq.com calendar/earnings date=2026-04-24,6165,d968510bc15a0d3d5e7be60737e9cbcfb4f11243a92ed0ace5d6ca5b2027621d
+2026-11-09T04:10:28+00:00,data/raw/nasdaq_cal/2026-04-25.json,api.nasdaq.com calendar/earnings date=2026-04-25,146,81bcde9ee694687ca8d8a7a8ba7d6b9bdd517afaaf76da2fb963ce8af531dc0e
+2026-11-09T04:10:30+00:00,data/raw/nasdaq_cal/2026-04-26.json,api.nasdaq.com calendar/earnings date=2026-04-26,570,376c73a7006b5284dcfbb7c7012f975e6a30a52d20d37d0ecfa597acbe55663a
+2026-11-09T04:10:34+00:00,data/raw/nasdaq_cal/2026-04-27.json,api.nasdaq.com calendar/earnings date=2026-04-27,12470,7af47346b7c204e8948c0078f205acf308b5ee82b24f17ac7f20bb1776544380
+2026-11-09T04:10:38+00:00,data/raw/nasdaq_cal/2026-04-28.json,api.nasdaq.com calendar/earnings date=2026-04-28,38585,e436cf465c16a69593572da072ed0d4728f6e80b0fbe6fba45976785a03b72ee
+2026-11-09T04:10:40+00:00,data/raw/nasdaq_cal/2026-04-29.json,api.nasdaq.com calendar/earnings date=2026-04-29,51905,aab4ec84faf15a7b4f5b31d405b98a69881711c606d5a73b173e240af518843c
+2026-11-09T04:10:44+00:00,data/raw/nasdaq_cal/2026-04-30.json,api.nasdaq.com calendar/earnings date=2026-04-30,56287,7239cf33eee8082a606cfc1c5844adcd0034123dfd383e8a25c7174ecc6b5940
+2026-11-09T04:10:48+00:00,data/raw/nasdaq_cal/2026-05-01.json,api.nasdaq.com calendar/earnings date=2026-05-01,13242,fbe0fd9fd152c36b853053327f6e8223627f8ca9e5f86f5ee88d5f6e0f19320f
+2026-11-09T04:10:51+00:00,data/raw/nasdaq_cal/2026-05-02.json,api.nasdaq.com calendar/earnings date=2026-05-02,791,032c98f56f50e8fa47aae489ed85aaa90bc4d2dff3ada1887a970de38124a364
+2026-11-09T04:10:54+00:00,data/raw/nasdaq_cal/2026-05-03.json,api.nasdaq.com calendar/earnings date=2026-05-03,145,be6c609e70642374d928c5d7d09dba71a0aa3f9a0e6ab4eafef5a1c65e0940e4
+2026-11-09T04:10:58+00:00,data/raw/nasdaq_cal/2026-05-04.json,api.nasdaq.com calendar/earnings date=2026-05-04,25371,aa6e8a7f0d94082d0ff41562680bdb6ee116e19c0e02e52638c5a8322dc658b6
+2026-11-09T04:11:02+00:00,data/raw/nasdaq_cal/2026-05-05.json,api.nasdaq.com calendar/earnings date=2026-05-05,71906,27d7a562dd11cf692c434fd64f8f94a855afcf43777bffe766c60d17396fe18b
+2026-11-09T04:11:04+00:00,data/raw/nasdaq_cal/2026-05-06.json,api.nasdaq.com calendar/earnings date=2026-05-06,85452,7b71c37924be34e8856e64ab3121fa4d9cf55518acb1ddf44bd5ccb27f28410a
+2026-11-09T04:11:05+00:00,data/raw/nasdaq_cal/2026-05-07.json,api.nasdaq.com calendar/earnings date=2026-05-07,114570,5347543cca17c72f47c1c58de505f66166eb270b41f11bf18d2c6eb8e78c985a
+2026-11-09T04:11:08+00:00,data/raw/nasdaq_cal/2026-05-08.json,api.nasdaq.com calendar/earnings date=2026-05-08,22868,8c8675d858b1773a992d47bb178369ae6a345427dcb054213f3bdebab1b24aa2
+2026-11-09T04:11:10+00:00,data/raw/nasdaq_cal/2026-05-09.json,api.nasdaq.com calendar/earnings date=2026-05-09,145,686b97907b8e18e9bc7da3728e2fce8dedb98ae87831a030ecdecc47b59f7d36
+2026-11-09T04:11:14+00:00,data/raw/nasdaq_cal/2026-05-10.json,api.nasdaq.com calendar/earnings date=2026-05-10,566,17eb76109f77b22351758506764d7233fd8fc2272260cf6fc5d009a6c3823036
+2026-11-09T04:11:16+00:00,data/raw/nasdaq_cal/2026-05-11.json,api.nasdaq.com calendar/earnings date=2026-05-11,42159,c40d310daa793ac5891e7b8183fc6bec116e628c666cd34095c18506afeebd70
+2026-11-09T04:11:19+00:00,data/raw/nasdaq_cal/2026-05-12.json,api.nasdaq.com calendar/earnings date=2026-05-12,44953,bb35c5d7468b2f6d98a5d15bc49e26a9fcb8d96198022c647627f4bc7746170b
+2026-11-09T04:11:23+00:00,data/raw/nasdaq_cal/2026-05-13.json,api.nasdaq.com calendar/earnings date=2026-05-13,45454,0333935ef62f0ba4943f3427d0ace32e078a33a798e406447c10e39d38545659
+2026-11-09T04:11:25+00:00,data/raw/nasdaq_cal/2026-05-14.json,api.nasdaq.com calendar/earnings date=2026-05-14,63398,b466288b7b3a1742f8c4fff43fcad63342e296a8577da6c0b8afa852be79073d
+2026-11-09T04:11:28+00:00,data/raw/nasdaq_cal/2026-05-15.json,api.nasdaq.com calendar/earnings date=2026-05-15,38979,54a7a9b0420c855a67cbc331e59aabdf7b604401395ed5b0269fbf5b69d9456b
+2026-11-09T04:11:32+00:00,data/raw/nasdaq_cal/2026-05-16.json,api.nasdaq.com calendar/earnings date=2026-05-16,146,937718774666c371190a061aaf35902f58defe49adf37ec90fbc2b1c1a39c9cb
+2026-11-09T04:11:34+00:00,data/raw/nasdaq_cal/2026-05-17.json,api.nasdaq.com calendar/earnings date=2026-05-17,146,d9b85d833fd4783fc32b528508a9de233b06647b933a416796de32a3930230cf
+2026-11-09T04:11:38+00:00,data/raw/nasdaq_cal/2026-05-18.json,api.nasdaq.com calendar/earnings date=2026-05-18,5635,18dfc6cd09dff636c01d0b8f75fe38546fe37fccff9a70bb0866fcfeeae36896
+2026-11-09T04:11:42+00:00,data/raw/nasdaq_cal/2026-05-19.json,api.nasdaq.com calendar/earnings date=2026-05-19,9909,870fddbd9b23f2029780fdeaf91ec629c5e9360089104db4326ba44a530308f6
+2026-11-09T04:11:43+00:00,data/raw/nasdaq_cal/2026-05-20.json,api.nasdaq.com calendar/earnings date=2026-05-20,13729,7e996c99223cbea26363fe2e408c02a5c34a499a89e22b01212960a205d245c8
+2026-11-09T04:11:45+00:00,data/raw/nasdaq_cal/2026-05-21.json,api.nasdaq.com calendar/earnings date=2026-05-21,9382,3a87786a932d6a7939e8ac987f70eecfd4fdd8fad945af1b939974cf606000b3
+2026-11-09T04:11:46+00:00,data/raw/nasdaq_cal/2026-05-22.json,api.nasdaq.com calendar/earnings date=2026-05-22,2692,5efc31a2e3787de372412d64782361676451a9f5171e0f13cd88d2889c99f3e8
+2026-11-09T04:11:50+00:00,data/raw/nasdaq_cal/2026-05-23.json,api.nasdaq.com calendar/earnings date=2026-05-23,146,32af527a2d16c2a7d690154a34df62a9fe7e4dd80f53afb92123829586693bf3
+2026-11-09T04:11:52+00:00,data/raw/nasdaq_cal/2026-05-24.json,api.nasdaq.com calendar/earnings date=2026-05-24,568,a5bea6e8581d37e4c5e47549b8d601e3e4d6a28533b6e24c227f036d691a7c44
+2026-11-09T04:11:55+00:00,data/raw/nasdaq_cal/2026-05-25.json,api.nasdaq.com calendar/earnings date=2026-05-25,757,5ad62e6eaceb1ca59dc0f1f1ab516cc858cd62efe19d4415e08d2be5a154195a
+2026-11-09T04:11:57+00:00,data/raw/nasdaq_cal/2026-05-26.json,api.nasdaq.com calendar/earnings date=2026-05-26,6508,a5e8cb8ff1c907e2ed9bf0483e2b03d8121a03201bdbe3981f76e34d831f6aed
+2026-11-09T04:11:59+00:00,data/raw/nasdaq_cal/2026-05-27.json,api.nasdaq.com calendar/earnings date=2026-05-27,8956,55d6a763ce164db15ff91f04860733633dff7ec82dc8d0cfa5a5a3cf64acb30d
+2026-11-09T04:12:01+00:00,data/raw/nasdaq_cal/2026-05-28.json,api.nasdaq.com calendar/earnings date=2026-05-28,11849,bbc7dd0a8ebe2c036f47006b36dbc93b4a13b5d853f94a48c8df89e7dc7671e2
+2026-11-09T04:12:04+00:00,data/raw/nasdaq_cal/2026-05-29.json,api.nasdaq.com calendar/earnings date=2026-05-29,2582,3c6c6b6ca1f36649c49a32adfa9ba3fab1859cf7952dca559c01efec83fde833
+2026-11-09T04:12:06+00:00,data/raw/nasdaq_cal/2026-05-30.json,api.nasdaq.com calendar/earnings date=2026-05-30,146,2ef6067f42af467c35c6ac15551a32c48eed53c70efda05345efc20cfdc5949a
+2026-11-09T04:12:09+00:00,data/raw/nasdaq_cal/2026-05-31.json,api.nasdaq.com calendar/earnings date=2026-05-31,564,f50138ed4746111fd29cb883558b5b41ca8b0678e441c5046627b5b0286c0e81
+2026-11-09T04:12:12+00:00,data/raw/nasdaq_cal/2026-06-01.json,api.nasdaq.com calendar/earnings date=2026-06-01,2694,630bc67a5c5ddc131213e66e0359bac386407abdc9f67b3b9697142ec8c80658
+2026-11-09T04:12:13+00:00,data/raw/nasdaq_cal/2026-06-02.json,api.nasdaq.com calendar/earnings date=2026-06-02,4664,bbf8b8cc51bf9e5595573f53cff08375f369b47b9bf850248c0a8fafc45bbc33
+2026-11-09T04:12:17+00:00,data/raw/nasdaq_cal/2026-06-03.json,api.nasdaq.com calendar/earnings date=2026-06-03,5918,514c3f38cd30c2246e2a5ae44bcb22510162aadbcda75a945a17004a0250fa4c
+2026-11-09T04:12:19+00:00,data/raw/nasdaq_cal/2026-06-04.json,api.nasdaq.com calendar/earnings date=2026-06-04,5505,71a0197253ecd276343d58e758e418638338fb13409fba90c1146adb8d68d6ed
+2026-11-09T04:12:21+00:00,data/raw/nasdaq_cal/2026-06-05.json,api.nasdaq.com calendar/earnings date=2026-06-05,2006,f80cb4e686c05306e699d5e30cfecf3b412c60dbef8ffdec1f09e552e7c66847
+2026-11-09T04:12:23+00:00,data/raw/nasdaq_cal/2026-06-06.json,api.nasdaq.com calendar/earnings date=2026-06-06,145,c23b3c1d7277a1825dbc61ef131bcf2c25867f325f400d94bef483a8000ab57b
+2026-11-09T04:12:26+00:00,data/raw/nasdaq_cal/2026-06-07.json,api.nasdaq.com calendar/earnings date=2026-06-07,145,ad36c1cb6914697c1d29675c442ecd4759b49c64c5b22dc0039441faa3268398
+2026-11-09T04:12:28+00:00,data/raw/nasdaq_cal/2026-06-08.json,api.nasdaq.com calendar/earnings date=2026-06-08,3671,cdba693d255826d28d936eda9fef1c13ba2f1e9c83058b2298b38d02c05eea07
+2026-11-09T04:12:32+00:00,data/raw/nasdaq_cal/2026-06-09.json,api.nasdaq.com calendar/earnings date=2026-06-09,4927,981d8718176a8164a7319c963bb7882d15f43aafb887b3c4743c47895a435d7b
+2026-11-09T04:12:34+00:00,data/raw/nasdaq_cal/2026-06-10.json,api.nasdaq.com calendar/earnings date=2026-06-10,3405,90cfcc7fb53675cf08a97b1476ed91a695f7efb658a752d1f08ef25a15c1bd94
+2026-11-09T04:12:36+00:00,data/raw/nasdaq_cal/2026-06-11.json,api.nasdaq.com calendar/earnings date=2026-06-11,4186,47d7f6fb1fde4c55ee6f2f73f2e6c09ce0b5f3b6dac7e3eb61ccb60ecf3d605c
+2026-11-09T04:12:40+00:00,data/raw/nasdaq_cal/2026-06-12.json,api.nasdaq.com calendar/earnings date=2026-06-12,1385,287aeba025fcbd6d24d086715a38eb7545b6b2f63e9e7fba17e4d21d714856f8
+2026-11-09T04:12:42+00:00,data/raw/nasdaq_cal/2026-06-13.json,api.nasdaq.com calendar/earnings date=2026-06-13,146,5de0e3921da3de56b726010d69a24e46363859245840233b4a96971a7edb9711
+2026-11-09T04:12:44+00:00,data/raw/nasdaq_cal/2026-06-14.json,api.nasdaq.com calendar/earnings date=2026-06-14,146,0896e0d4d15dc4a23e1bea3caf38dc289eed168b1cb663da976e37d38c612ca2
+2026-11-09T04:12:47+00:00,data/raw/nasdaq_cal/2026-06-15.json,api.nasdaq.com calendar/earnings date=2026-06-15,3278,5ecaa74a8867f5df77a049bf5699da2a44ff05a3c78cdcf583dfa6fdc0e53298
+2026-11-09T04:12:50+00:00,data/raw/nasdaq_cal/2026-06-16.json,api.nasdaq.com calendar/earnings date=2026-06-16,2631,373146479e54ba4c87284da0bfbc02e22cf7fec5f86c75bf08b76a214eceed7f
+2026-11-09T04:12:51+00:00,data/raw/nasdaq_cal/2026-06-17.json,api.nasdaq.com calendar/earnings date=2026-06-17,1376,95bf58016164b8c9dfad403d7051cfb45479191adc2a197513a0675265e4ccf2
+2026-11-09T04:12:55+00:00,data/raw/nasdaq_cal/2026-06-18.json,api.nasdaq.com calendar/earnings date=2026-06-18,1588,7b9267aec71f14acc7a6950e22b62a8b6c2e3fa8781589525a5830826af80390
+2026-11-09T04:12:59+00:00,data/raw/nasdaq_cal/2026-06-19.json,api.nasdaq.com calendar/earnings date=2026-06-19,146,3f6d9fdcfceefb62910ed5630fccec10b26316133f122e4e70dafeeabda0b35a
+2026-11-09T04:13:02+00:00,data/raw/nasdaq_cal/2026-06-20.json,api.nasdaq.com calendar/earnings date=2026-06-20,146,fde16e0edcf6e79f7f214da0ba97ec8a1cdc5af19f93f39577162031dcda114b
+2026-11-09T04:13:04+00:00,data/raw/nasdaq_cal/2026-06-21.json,api.nasdaq.com calendar/earnings date=2026-06-21,146,d68598ec9eea1797471a1c7a26f122502d6d1f6c03eb51ae3d6b06bed3539bdd
+2026-11-09T04:13:08+00:00,data/raw/nasdaq_cal/2026-06-22.json,api.nasdaq.com calendar/earnings date=2026-06-22,2434,9315668c144bb208eee998a4842032c6d85d67c09e6947732dc6d15e3e3102f0
+2026-11-09T04:13:10+00:00,data/raw/nasdaq_cal/2026-06-23.json,api.nasdaq.com calendar/earnings date=2026-06-23,2414,185f174007c68a846ebd2a9ab48c9b8fab25e48cc236a1f611784fbecbedfc51
+2026-11-09T04:13:12+00:00,data/raw/nasdaq_cal/2026-06-24.json,api.nasdaq.com calendar/earnings date=2026-06-24,3243,bf351220d20a0460b8970eba0530131f9cda6dcd89131ab9d999b9fbc0054a06
+2026-11-09T04:13:14+00:00,data/raw/nasdaq_cal/2026-06-25.json,api.nasdaq.com calendar/earnings date=2026-06-25,3268,f1c23ee720e64c5c9704e57ed51aa2645a87aec21a9c7b134f18b0316e3cbebe
+2026-11-09T04:13:16+00:00,data/raw/nasdaq_cal/2026-06-26.json,api.nasdaq.com calendar/earnings date=2026-06-26,1782,9ff1480b247d8d20027284c771e7611d12b18ed9cda1a4a83597b606f49d9e53
+2026-11-09T04:13:19+00:00,data/raw/nasdaq_cal/2026-06-27.json,api.nasdaq.com calendar/earnings date=2026-06-27,146,4e331c1f807fa443055a281a0e77e34b667c2e55f5d15993a1ae9749aa2ebad0
+2026-11-09T04:13:22+00:00,data/raw/nasdaq_cal/2026-06-28.json,api.nasdaq.com calendar/earnings date=2026-06-28,146,19a9d5bd312a87a6139952968872a35b19684451b7ccb3554c4ae10803695d8d
+2026-11-09T04:13:25+00:00,data/raw/nasdaq_cal/2026-06-29.json,api.nasdaq.com calendar/earnings date=2026-06-29,2571,3616711f4c0bf5e28b22f7315b48ddeeadfef2d41e29ec7952d98207d965bb1a
+2026-11-09T04:13:27+00:00,data/raw/nasdaq_cal/2026-06-30.json,api.nasdaq.com calendar/earnings date=2026-06-30,1606,808240617722adb848025f1e0eca1a0b02ad6d01aa9671f1b5e50a3901004c64
+2026-11-09T04:13:29+00:00,data/raw/nasdaq_cal/2026-07-01.json,api.nasdaq.com calendar/earnings date=2026-07-01,2261,c230b46265d33b297170defb8523e6c87f8df31376523d00270584cec345aaac
+2026-11-09T04:13:32+00:00,data/raw/nasdaq_cal/2026-07-02.json,api.nasdaq.com calendar/earnings date=2026-07-02,772,8cee0e1d24fcff2d6863dff577abeb1a5520dc124a5ffa45e86b062f27e1861e
+2026-11-09T04:13:35+00:00,data/raw/nasdaq_cal/2026-07-03.json,api.nasdaq.com calendar/earnings date=2026-07-03,145,7aeeac696ab3975f5699b1989d610e89966065fba8ad2cf2e5995ecc57750d7d
+2026-11-09T04:13:36+00:00,data/raw/nasdaq_cal/2026-07-04.json,api.nasdaq.com calendar/earnings date=2026-07-04,145,d568433bc345bb054e4141e619b1ffedc0815f0d6c1f7caf9c1a0e30ada955da
+2026-11-09T04:13:38+00:00,data/raw/nasdaq_cal/2026-07-05.json,api.nasdaq.com calendar/earnings date=2026-07-05,145,0d2d173b4bdd1d9ebf5f28775e55e9bc013743cc6b4b68bce98c1d4fb0e745a6
+2026-11-09T04:13:42+00:00,data/raw/nasdaq_cal/2026-07-06.json,api.nasdaq.com calendar/earnings date=2026-07-06,145,04ec932ea48ad8671bcc375513d941d667e06c48405e4aa4d5e6243bb2249eef
+2026-11-09T04:13:44+00:00,data/raw/nasdaq_cal/2026-07-07.json,api.nasdaq.com calendar/earnings date=2026-07-07,1197,96431c59f3d85935c019d20982107504ed65a6ddfba5f317d0c1f9f935cc4156
+2026-11-09T04:13:46+00:00,data/raw/nasdaq_cal/2026-07-08.json,api.nasdaq.com calendar/earnings date=2026-07-08,2177,b8947ee9cf40097cd6eb6720a2fe21464773837dbc3d28ba7a8ca8e4c4251d16
+2026-11-09T04:13:47+00:00,data/raw/rss/AMD.xml,https://ir.amd.com/rss/news-releases.xml,7309,4d944442af0412fc655f3b1718e5f1e5c0c27b39dc902b60f0bb7d1ea91a6609
+2026-11-09T04:13:48+00:00,data/raw/rss/AMZN.xml,https://ir.aboutamazon.com/rss/pressrelease.aspx,3658,1050fd7b504140cf662a3a555eee66f6a96be6b0c5daafa2308d59132efb3536
+2026-11-09T04:13:49+00:00,data/raw/nasdaq_cal/2026-07-09.json,api.nasdaq.com calendar/earnings date=2026-07-09,2278,2c3170dc38e7b594b47885e892b82c4f5a1e01709ddead948ccf5534f93730c2
+2026-11-09T04:13:52+00:00,data/raw/nasdaq_cal/2026-07-10.json,api.nasdaq.com calendar/earnings date=2026-07-10,571,0b69d17e72e813586d186579f68a872f56711f284ff659e1110a8f0380f8909d
+2026-11-09T04:13:56+00:00,data/raw/nasdaq_cal/2026-07-11.json,api.nasdaq.com calendar/earnings date=2026-07-11,146,814c942c11b7ea261c8108e1798a10a6a0dcf9a8868c177e4302c8fe84c7c60d
+2026-11-09T04:13:59+00:00,data/raw/nasdaq_cal/2026-07-12.json,api.nasdaq.com calendar/earnings date=2026-07-12,146,5ffac4692b182981a76fd142b2215f0247257111227390c0e106054aa6d0ee12
+2026-11-09T04:14:03+00:00,data/raw/nasdaq_cal/2026-07-13.json,api.nasdaq.com calendar/earnings date=2026-07-13,1219,0e815066e8547c79b70d3565d5cca7b427a402d03d0e8e19908c6972b22743c3
+2026-11-09T04:14:04+00:00,data/raw/nasdaq_cal/2026-07-14.json,api.nasdaq.com calendar/earnings date=2026-07-14,5595,be0e0a8c1bf25fd4466d77901771774d90bc05c596ee2ce66ab9bd8d680c9c01
+2026-11-09T04:14:06+00:00,data/raw/nasdaq_cal/2026-07-15.json,api.nasdaq.com calendar/earnings date=2026-07-15,5978,84a164e5f58aab78db2a5597e7bd76ee0b3e3f5e84149c9be029409be2d8a282
+2026-11-09T04:14:07+00:00,data/raw/nasdaq_cal/2026-07-16.json,api.nasdaq.com calendar/earnings date=2026-07-16,6376,b3a886354acfaedc5fd5ce2527506288361e69e0ac3403b4e4a5f014d4aaf43f
+2026-11-09T04:14:07+00:00,data/raw/rss/BE.xml,https://investor.bloomenergy.com/rss/pressrelease.aspx,4738,a285711ad112eb3e3ee73cc8744147d6f4ae0d6d67366e793c65b4f95a612ae4
+2026-11-09T04:14:10+00:00,data/raw/nasdaq_cal/2026-07-17.json,api.nasdaq.com calendar/earnings date=2026-07-17,2452,c9b3735e5cdc744d5868915ad3dad885831052be5b38fadbaf9a348bee6b7d66
+2026-11-09T04:14:11+00:00,data/raw/nasdaq_cal/2026-07-18.json,api.nasdaq.com calendar/earnings date=2026-07-18,772,dbfaba325f4396a6b89e5524d0cf0a952422e24110c4a39c00dc51d91090a6ac
+2026-11-09T04:14:13+00:00,data/raw/nasdaq_cal/2026-07-19.json,api.nasdaq.com calendar/earnings date=2026-07-19,146,1095d770fde774fc87c475dd0fa1df1b9e10198001ca4e21fa4766a909f93408
+2026-11-09T04:14:15+00:00,data/raw/rss/COIN.xml,https://investor.coinbase.com/rss/pressrelease.aspx,4432,281868f4aff16198fb1e7a61df16a9b529b1197822467422cbc7a419b49a1aae
+2026-11-09T04:14:16+00:00,data/raw/nasdaq_cal/2026-07-20.json,api.nasdaq.com calendar/earnings date=2026-07-20,6189,15dcbc593ed4fc5b8673484da5f3d047f418a467793afa1f56fdc42b20522d1f
+2026-11-09T04:14:16+00:00,data/raw/rss/COST.xml,https://investor.costco.com/rss/pressrelease.aspx,3931,0e31d2f03cc05f16ac46568077dfb860634924cef39a3c7a06c92b6430ef2985
+2026-11-09T04:14:18+00:00,data/raw/nasdaq_cal/2026-07-21.json,api.nasdaq.com calendar/earnings date=2026-07-21,14104,a4140d83278925fc403e9dc06795878920840aa788c622c00b89fad4ddab34a4
+2026-11-09T04:14:18+00:00,data/raw/rss/CRCL.xml,https://investor.circle.com/rss/pressrelease.aspx,4354,b31b961f50639f8cf1091e15198dfd668a30b02d2c44442081212abb130e613b
+2026-11-09T04:14:21+00:00,data/raw/nasdaq_cal/2026-07-22.json,api.nasdaq.com calendar/earnings date=2026-07-22,24599,651482b6203430ba0daaf081f19f8e765b405dd8b1f1f38c7a883f04c7daccc7
+2026-11-09T04:14:23+00:00,data/raw/nasdaq_cal/2026-07-23.json,api.nasdaq.com calendar/earnings date=2026-07-23,34701,ab25da93556675f2d151b4cb386b4221edb4566d11dda2928b75fc2452205db9
+2026-11-09T04:14:23+00:00,data/raw/rss/CRWV.xml,https://investors.coreweave.com/rss/pressrelease.aspx,4400,68a26df97fe0f62e9bb2c8d221280f04524accf114b23a1a3c34af716f38db26
+2026-11-09T04:14:26+00:00,data/raw/nasdaq_cal/2026-07-24.json,api.nasdaq.com calendar/earnings date=2026-07-24,7639,ef1ad71d7143afc9bad9ed6ff15e2c3e0171e6071d232448dd733762cb79c226
+2026-11-09T04:14:27+00:00,data/raw/rss/DELL.xml,https://investors.delltechnologies.com/rss/news-releases.xml,8287,e17edbc9715eac2d1c9cff5dfdbaefe3c91f269627ef5ae43a0fe199d1ba581d
+2026-11-09T04:14:30+00:00,data/raw/nasdaq_cal/2026-07-25.json,api.nasdaq.com calendar/earnings date=2026-07-25,146,638afec9fa76417873a224fd8d91b96cd1662219d56c5ffd5c0df0fe331ff9de
+2026-11-09T04:14:32+00:00,data/raw/nasdaq_cal/2026-07-26.json,api.nasdaq.com calendar/earnings date=2026-07-26,571,295ad20f6a416c46aa638bc6bdb9626ab7eb058b4dd8882e8b0f87738bec9945
+2026-11-09T04:14:34+00:00,data/raw/nasdaq_cal/2026-07-27.json,api.nasdaq.com calendar/earnings date=2026-07-27,14503,ffbfbc077db2d5b6013214ccd34ab4851713bf2ff0dac1bcc85ff428ef5a6e9b
+2026-11-09T04:14:35+00:00,data/raw/rss/GLW.xml,https://investor.corning.com/rss/pressrelease.aspx,4202,de365b29e37c77adb8e03c52bfb65fa4e23e3c86174da59a89305b5e26aab3a4
+2026-11-09T04:14:37+00:00,data/raw/rss/GME.xml,https://investor.gamestop.com/rss/pressrelease.aspx,1240772,f340b6fc144a66fd1e9a62887d963f4627f229bb31bdd2e63c0f85b3fe039e8c
+2026-11-09T04:14:37+00:00,data/raw/nasdaq_cal/2026-07-28.json,api.nasdaq.com calendar/earnings date=2026-07-28,34950,42c8fe6110c796cc8442c9369c1e05e6396fc1da3de38accd00ad487dccf9a35
+2026-11-09T04:14:39+00:00,data/raw/rss/GOOGL.xml,https://abc.xyz/rss/pressrelease.aspx,10761,25ccebdafba2a3be89bdc86102af8cecfe97a9c473941124a8f5479b289814a5
+2026-11-09T04:14:40+00:00,data/raw/rss/HIMS.xml,https://investors.hims.com/rss/pressrelease.aspx,4158,58cc5656df45ffcf2c1de5d04db40d6bd4f4c3532aa20f6fc549a23f7a4a98db
+2026-11-09T04:14:41+00:00,data/raw/nasdaq_cal/2026-07-29.json,api.nasdaq.com calendar/earnings date=2026-07-29,58981,ce4b49540c7ada39f989db740978525fbfc21b25554b8dcf28e530e1a0d6d2cd
+2026-11-09T04:14:44+00:00,data/raw/nasdaq_cal/2026-07-30.json,api.nasdaq.com calendar/earnings date=2026-07-30,60995,a4772ad0f42b0859e4fca9a6bba08718f4875d3d51d05bc9743bf18971ef07f0
+2026-11-09T04:14:48+00:00,data/raw/nasdaq_cal/2026-07-31.json,api.nasdaq.com calendar/earnings date=2026-07-31,14215,8ffe52a0ece1dd59ddfce54486af976a4e3c3c72038db29133dc3fc8a8a90739
+2026-11-09T04:14:52+00:00,data/raw/nasdaq_cal/2026-08-01.json,api.nasdaq.com calendar/earnings date=2026-08-01,145,5ce87994524fd937ceda716c50d4b97c5e6a7379f3bcf47c73e1814f5c908bd0
+2026-11-09T04:14:52+00:00,data/raw/rss/ICE.xml,https://ir.theice.com/rss/pressrelease.aspx,4262,3fa860cbfe8f25ed721c0252b56c17cf67e1affb437a65fc92f048731388f5b5
+2026-11-09T04:14:53+00:00,data/raw/rss/INTC.xml,https://www.intc.com/news-events/press-releases/rss,8742,7961a560d6fcef04cdb50ddf62e37fac46a4880c9f048ee8d1f71e02ae7ff0ff
+2026-11-09T04:14:54+00:00,data/raw/nasdaq_cal/2026-08-02.json,api.nasdaq.com calendar/earnings date=2026-08-02,145,0255d893ac550bf6dfda6e84108d44efe4666f7c5745bd03f7b33507240e5cce
+2026-11-09T04:14:55+00:00,data/raw/rss/LITE.xml,https://investor.lumentum.com/rss/pressrelease.aspx,4354,ca1bf4315d66b51d69d52c2286702d87f06c89714b7a36c9b0ad30ff934c0849
+2026-11-09T04:14:58+00:00,data/raw/nasdaq_cal/2026-08-03.json,api.nasdaq.com calendar/earnings date=2026-08-03,26367,f52c20014fa553ddcd409267a83badca3ae2d76e8c4b0092ca7675be320c0b4a
+2026-11-09T04:15:00+00:00,data/raw/nasdaq_cal/2026-08-04.json,api.nasdaq.com calendar/earnings date=2026-08-04,64329,9a2a583a7a5df3c4069f9ff2b0728ce7b077ef511ee95b492029ab39e72c7e21
+2026-11-09T04:15:03+00:00,data/raw/nasdaq_cal/2026-08-05.json,api.nasdaq.com calendar/earnings date=2026-08-05,97939,e583359c9fa1608f572a3063701371bd426c64c047496e4af151af8a14edd735
+2026-11-09T04:15:07+00:00,data/raw/nasdaq_cal/2026-08-06.json,api.nasdaq.com calendar/earnings date=2026-08-06,110473,fe4e56e7ed6e2ad65debc655d1e319c71ae5e8a9e8e8dd8d6169b9314f76f74b
+2026-11-09T04:15:10+00:00,data/raw/nasdaq_cal/2026-08-07.json,api.nasdaq.com calendar/earnings date=2026-08-07,20761,586c3594be6c12def645b1bbf44ee3bee50ded8d17f98eb9ab78ba87efb4809a
+2026-11-09T04:15:14+00:00,data/raw/nasdaq_cal/2026-08-08.json,api.nasdaq.com calendar/earnings date=2026-08-08,792,8f0dc9a855b22abec1e2246a6abf5782ee49ba47ce4ccb46e2485bee36ba7f2b
+2026-11-09T04:15:15+00:00,data/raw/nasdaq_cal/2026-08-09.json,api.nasdaq.com calendar/earnings date=2026-08-09,562,09fc0362897e8528d5268a8c1166b02b59414bd438218490b5302bfac4050ad4
+2026-11-09T04:15:17+00:00,data/raw/nasdaq_cal/2026-08-10.json,api.nasdaq.com calendar/earnings date=2026-08-10,42849,adeb29af561cdb3191956b00de1960962aaf2430e97e40c6fc8d6230021c4c80
+2026-11-09T04:15:21+00:00,data/raw/nasdaq_cal/2026-08-11.json,api.nasdaq.com calendar/earnings date=2026-08-11,38676,765a42cb8c5c43d5f74b94fa306cb6e8e83fbba4b99c3cc43113e699f722c40c
+2026-11-09T04:15:21+00:00,data/raw/rss/META.xml,https://investor.atmeta.com/rss/pressrelease.aspx,4379,60081db5c33085626ef3aa7f7e057198c7752a12d209830629e77bc078a0e7c4
+2026-11-09T04:15:22+00:00,data/raw/nasdaq_cal/2026-08-12.json,api.nasdaq.com calendar/earnings date=2026-08-12,48242,ada8f97e9576cda6cc044a9714fd7649f109e656c6a5be945696c8bfabb8a35f
+2026-11-09T04:15:25+00:00,data/raw/nasdaq_cal/2026-08-13.json,api.nasdaq.com calendar/earnings date=2026-08-13,64688,f2aa5bed41cb18f27ec8ab97c1da520ba67f07d63e183ee437314721a8f168f1
+2026-11-09T04:15:25+00:00,data/raw/rss/MRVL.xml,https://investor.marvell.com/news-events/press-releases/rss,8473,b4cf6e21538bad7fc02c142655a9e3bf71bce0b6708087df9005fd09ca85f26b
+2026-11-09T04:15:26+00:00,data/raw/nasdaq_cal/2026-08-14.json,api.nasdaq.com calendar/earnings date=2026-08-14,47848,441d302ebf610b1c0bbf6f9e2443c1ae9a8966d6e4f462d10979ecdbbcf86634
+2026-11-09T04:15:28+00:00,data/raw/rss/MSFT.xml,https://news.microsoft.com/feed/,61766,748e63f25a6c962c78ccbb1e1adcecc708c81bd90e61aa8bff6a5157afc6a33e
+2026-11-09T04:15:30+00:00,data/raw/nasdaq_cal/2026-08-15.json,api.nasdaq.com calendar/earnings date=2026-08-15,146,a364ec20090f0e8fa51ee1f0504cbb29fbc74290234d7945595d70288e28db8b
+2026-11-09T04:15:32+00:00,data/raw/nasdaq_cal/2026-08-16.json,api.nasdaq.com calendar/earnings date=2026-08-16,146,4a8be101f5903bfe3fe0d4705777bc0bf7a993b8b6d70afb526e261d82632849
+2026-11-09T04:15:33+00:00,data/raw/rss/MU.xml,https://investors.micron.com/rss/pressrelease.aspx,4122,57270b1cbdc54d46d75177516b3ce7260aeb2850766d2769e7a2979ceb3e4f7e
+2026-11-09T04:15:36+00:00,data/raw/nasdaq_cal/2026-08-17.json,api.nasdaq.com calendar/earnings date=2026-08-17,4823,c9cb9bb2c80290aa5ef2b7b5aa01abf5cd47743d8839c55b3f54c8c57f2d0e5e
+2026-11-09T04:15:39+00:00,data/raw/nasdaq_cal/2026-08-18.json,api.nasdaq.com calendar/earnings date=2026-08-18,8489,6296841303b06987e8fff1a8b86bc3ee3bc090b4ec1a9bf3e83f80b0530b25e2
+2026-11-09T04:15:41+00:00,data/raw/rss/NET.xml,https://cloudflare.net/rss/pressrelease.aspx,4026,3220d300237c0c0b8b287d4f557b1132ff71b8da657fbd832e130ee924d1e674
+2026-11-09T04:15:41+00:00,data/raw/nasdaq_cal/2026-08-19.json,api.nasdaq.com calendar/earnings date=2026-08-19,11370,275d5a58dbaf7665dcfe6c3c8d004c966541260ea6224e19108277c86850285e
+2026-11-09T04:15:43+00:00,data/raw/nasdaq_cal/2026-08-20.json,api.nasdaq.com calendar/earnings date=2026-08-20,6926,d2875317d6876b9ab16aa89c501737856fe68d2ed58c929b9e755c550a96c10e
+2026-11-09T04:15:45+00:00,data/raw/nasdaq_cal/2026-08-21.json,api.nasdaq.com calendar/earnings date=2026-08-21,2566,4e37a1a6f78557bdb8a81a29b43165c55da5c6c2f0ff9477990f68ba052b1c6b
+2026-11-09T04:15:47+00:00,data/raw/nasdaq_cal/2026-08-22.json,api.nasdaq.com calendar/earnings date=2026-08-22,146,a4ae7016536394a70cd91fa5d5adec59f9c1d4dd183257ad08a9d9ad6c271028
+2026-11-09T04:15:51+00:00,data/raw/nasdaq_cal/2026-08-23.json,api.nasdaq.com calendar/earnings date=2026-08-23,146,96801f7568a8662c0eff4ea4aee52e5a84dba0e5fa7bdb4eab0f7549d075ed82
+2026-11-09T04:15:54+00:00,data/raw/nasdaq_cal/2026-08-24.json,api.nasdaq.com calendar/earnings date=2026-08-24,2782,2aba24b6f9b390677fde9111b3b99301d71020fb05ad576928341425d942a1ce
+2026-11-09T04:15:56+00:00,data/raw/nasdaq_cal/2026-08-25.json,api.nasdaq.com calendar/earnings date=2026-08-25,6080,956c9ddad600157f01d8e444682694fc9bee9f29996e2bdd13e116cb301a2d14
+2026-11-09T04:15:57+00:00,data/raw/nasdaq_cal/2026-08-26.json,api.nasdaq.com calendar/earnings date=2026-08-26,7321,cc6e7a100a1eeffba751339d7af0a5caa68f5edeb76b0a34bcde58c77c695b34
+2026-11-09T04:15:58+00:00,data/raw/nasdaq_cal/2026-08-27.json,api.nasdaq.com calendar/earnings date=2026-08-27,8335,8b35c31014afe2c002a395ac1d69633ba93522ff515d55e1762c39d22c41f015
+2026-11-09T04:16:02+00:00,data/raw/nasdaq_cal/2026-08-28.json,api.nasdaq.com calendar/earnings date=2026-08-28,2168,a1e8720d10adaf2b844de96d80c46ebde8439f1a05fd078e502aed32c001e76d
+2026-11-09T04:16:04+00:00,data/raw/nasdaq_cal/2026-08-29.json,api.nasdaq.com calendar/earnings date=2026-08-29,146,f76441ebcd43bc4d52dfa068ce66bb22e7e9cd8928f8060245fc9bf02b29e878
+2026-11-09T04:16:08+00:00,data/raw/nasdaq_cal/2026-08-30.json,api.nasdaq.com calendar/earnings date=2026-08-30,146,91a0779f1687c6d59cca479fe758335aabafbaab8f8371e401897463404896db
+2026-11-09T04:16:10+00:00,data/raw/nasdaq_cal/2026-08-31.json,api.nasdaq.com calendar/earnings date=2026-08-31,2225,3f71b31e3b89fcfc760a25cc118a313ee5aab33e4d1c98f78ce8f8c40547a778
+2026-11-09T04:16:12+00:00,data/raw/nasdaq_cal/2026-09-01.json,api.nasdaq.com calendar/earnings date=2026-09-01,3234,f4fb05d5e1724215a171269cdd6ee3b83220eee46e29a7f99e7b1525b99c9ad8
+2026-11-09T04:16:13+00:00,data/raw/nasdaq_cal/2026-09-02.json,api.nasdaq.com calendar/earnings date=2026-09-02,6530,ff3218cb6c62dcd51e9b91a527bec8f14f5a04b4e186e644dc26a58e39a2090a
+2026-11-09T04:16:16+00:00,data/raw/nasdaq_cal/2026-09-03.json,api.nasdaq.com calendar/earnings date=2026-09-03,8210,1df08d430218e5511f53d3a96bc3a280e91856fc88d72ab7e3add80ae0a64013
+2026-11-09T04:16:17+00:00,data/raw/nasdaq_cal/2026-09-04.json,api.nasdaq.com calendar/earnings date=2026-09-04,1172,938801031318bd59e4cd88c82cf84061a45d2bb4f053e5ffd2952aa8abd0fa2c
+2026-11-09T04:16:19+00:00,data/raw/nasdaq_cal/2026-09-05.json,api.nasdaq.com calendar/earnings date=2026-09-05,145,de6a11692fa5af5c9560b3ef51b59c171b462c9d35707b65d3652d991f95c418
+2026-11-09T04:16:21+00:00,data/raw/nasdaq_cal/2026-09-06.json,api.nasdaq.com calendar/earnings date=2026-09-06,145,496d5aa9eb646f189b825efe39211df1412b1ca606ed0a29f65872f2481d5c37
+2026-11-09T04:16:23+00:00,data/raw/nasdaq_cal/2026-09-07.json,api.nasdaq.com calendar/earnings date=2026-09-07,145,6f26e042770e6ac7ee2340256c90c47cc8a8d482a8f19e4a63da81c68bbd01a3
+2026-11-09T04:16:25+00:00,data/raw/nasdaq_cal/2026-09-08.json,api.nasdaq.com calendar/earnings date=2026-09-08,4883,4d8a4e231ea90af3412fdc726e404151ae10ed9ee27d5da0287479199e71b890
+2026-11-09T04:16:27+00:00,data/raw/nasdaq_cal/2026-09-09.json,api.nasdaq.com calendar/earnings date=2026-09-09,6957,76dd9e768940593688db7060f926d6d84db11e508b1e1acb42e7ec6165317bbd
+2026-11-09T04:16:30+00:00,data/raw/nasdaq_cal/2026-09-10.json,api.nasdaq.com calendar/earnings date=2026-09-10,6081,0fc875e6373c78e7b9aefa6a3f9d361e90261e87ea50d6f490be4070ca18d685
+2026-11-09T04:16:33+00:00,data/raw/nasdaq_cal/2026-09-11.json,api.nasdaq.com calendar/earnings date=2026-09-11,2189,dc8a19bba32c6e84ffbf501825d7bf01253713c74c4524115eeb27b48f78aeee
+2026-11-09T04:16:37+00:00,data/raw/nasdaq_cal/2026-09-12.json,api.nasdaq.com calendar/earnings date=2026-09-12,146,12ad3842b81edd03db003ceb09e64b2b9248126817024c1ce3e008808bd6e4fa
+2026-11-09T04:16:39+00:00,data/raw/nasdaq_cal/2026-09-13.json,api.nasdaq.com calendar/earnings date=2026-09-13,146,1ad9383c82e15b459ea3e2942c84729a39b5da7534f83832de47330cddc4cfc0
+2026-11-09T04:16:40+00:00,data/raw/nasdaq_cal/2026-09-14.json,api.nasdaq.com calendar/earnings date=2026-09-14,4941,1e2f607d426c547290bf986ec3b3baf86866608b4a8cd76c520b47908b708e1d
+2026-11-09T04:16:41+00:00,data/raw/nasdaq_cal/2026-09-15.json,api.nasdaq.com calendar/earnings date=2026-09-15,2052,bf654ecd05e98ce77a013b36e789b476c3939f2b6ec233c555dabcf0f7a103bf
+2026-11-09T04:16:45+00:00,data/raw/nasdaq_cal/2026-09-16.json,api.nasdaq.com calendar/earnings date=2026-09-16,1375,502656c5d6806f9c6839b6d1eba71d8b850ecc30403bc7efe8341ee146191a85
+2026-11-09T04:16:46+00:00,data/raw/nasdaq_cal/2026-09-17.json,api.nasdaq.com calendar/earnings date=2026-09-17,1554,0d9e270d096e37ede839dd5955548ae6c92b107cdb7960aa1c68c8061e0c201a
+2026-11-09T04:16:50+00:00,data/raw/nasdaq_cal/2026-09-18.json,api.nasdaq.com calendar/earnings date=2026-09-18,800,4579832ac312099922822d013ed08ea69975e2cd5288a1632ebead950d5386ee
+2026-11-09T04:16:53+00:00,data/raw/nasdaq_cal/2026-09-19.json,api.nasdaq.com calendar/earnings date=2026-09-19,146,c9324c938733f24d90f8a790b89b12a23345943a931820e0b07db62debcf881e
+2026-11-09T04:16:55+00:00,data/raw/nasdaq_cal/2026-09-20.json,api.nasdaq.com calendar/earnings date=2026-09-20,146,7d17e46deab068f4ddab1bfba59c752fda07decd399ec91aefad6fe05e5161f6
+2026-11-09T04:16:57+00:00,data/raw/nasdaq_cal/2026-09-21.json,api.nasdaq.com calendar/earnings date=2026-09-21,1163,42008653ba4ee0b0c696001c41e19e07ab91fb14ccc934fdb498eeb4a81314b2
+2026-11-09T04:17:00+00:00,data/raw/nasdaq_cal/2026-09-22.json,api.nasdaq.com calendar/earnings date=2026-09-22,2193,6dff3af5695c25af95e1eb258c28d20f9d9105ec0cf0efda2ba26f2ec05c2333
+2026-11-09T04:17:03+00:00,data/raw/nasdaq_cal/2026-09-23.json,api.nasdaq.com calendar/earnings date=2026-09-23,2821,ce5ccbab82783d211ddca6a5edd0520da5b2042694151a26ebb68633daa70428
+2026-11-09T04:17:05+00:00,data/raw/nasdaq_cal/2026-09-24.json,api.nasdaq.com calendar/earnings date=2026-09-24,2844,34651d3ffc94d11fdbfa24038644f108980fd45769d0369cbca59f516f967216
+2026-11-09T04:17:06+00:00,data/raw/nasdaq_cal/2026-09-25.json,api.nasdaq.com calendar/earnings date=2026-09-25,1825,2f232d716b7c16e3c6d83bdc2f1ae36819a5b3d4361dc7bde2d3c753f9016936
+2026-11-09T04:17:10+00:00,data/raw/nasdaq_cal/2026-09-26.json,api.nasdaq.com calendar/earnings date=2026-09-26,146,9a5ef514e335b01b6421aa74ab97a71c8e163d59e6bc35ad114041d648ce0838
+2026-11-09T04:17:11+00:00,data/raw/nasdaq_cal/2026-09-27.json,api.nasdaq.com calendar/earnings date=2026-09-27,146,4c6d8623e47eb27cfb0507824f26b62cc281d480d1bd57db3ecdf68246f0bc31
+2026-11-09T04:17:14+00:00,data/raw/nasdaq_cal/2026-09-28.json,api.nasdaq.com calendar/earnings date=2026-09-28,4694,2b09d36f6b546170329a6ba4133b83624b6fda6bb1caeb662096acd80dca2760
+2026-11-09T04:17:17+00:00,data/raw/nasdaq_cal/2026-09-29.json,api.nasdaq.com calendar/earnings date=2026-09-29,1571,37ba6e58eaceafdf589b2fa2b5a12f3bd2a8615a3a309b963f47129af1b4a9da
+2026-11-09T04:17:19+00:00,data/raw/nasdaq_cal/2026-09-30.json,api.nasdaq.com calendar/earnings date=2026-09-30,2642,ed69032b1a7599f1f4b9a50e5a3a9ba8a88daec81a5a50bc1cf091149d1e1701
+2026-11-09T04:17:19+00:00,data/raw/q4/AMZN_2025.json,https://ir.aboutamazon.com Q4 GetPressReleaseList year=2025,15568,1e9dc3b6036027aa002d3e69d599695b383ea01bc83d3b621064a7b73f7a3b58
+2026-11-09T04:17:19+00:00,data/raw/q4/AMZN_2026.json,https://ir.aboutamazon.com Q4 GetPressReleaseList year=2026,16906,b671bed82c9617d70082b867aadc27f232726758214e890b3bccbdd25c66f2b7
+2026-11-09T04:17:22+00:00,data/raw/nasdaq_cal/2026-10-01.json,api.nasdaq.com calendar/earnings date=2026-10-01,1394,4ce91ce1243420387861d90ecd72c52a3944935bc58478bb8f0853869b26304b
+2026-11-09T04:17:24+00:00,data/raw/nasdaq_cal/2026-10-02.json,api.nasdaq.com calendar/earnings date=2026-10-02,769,16bbde5039cb9dbfeb3e85a74e51a207c25cfadd45a7b51fd07f0645b3dd28ea
+2026-11-09T04:17:25+00:00,data/raw/nasdaq_cal/2026-10-03.json,api.nasdaq.com calendar/earnings date=2026-10-03,145,a1e876431d63666aeac717bc6b2ba46b311f74360730e6ccf2578023f8fb1875
+2026-11-09T04:17:28+00:00,data/raw/nasdaq_cal/2026-10-04.json,api.nasdaq.com calendar/earnings date=2026-10-04,145,dc1ec322add2ee25b0e98ed6f5e968a98fe444705d6c63390e80f8d33c46f7b3
+2026-11-09T04:17:30+00:00,data/raw/nasdaq_cal/2026-10-05.json,api.nasdaq.com calendar/earnings date=2026-10-05,145,90d6e99a4b3cb371ae18b9fb3d5835dfcdaa70928e8b70c0f357534cdd7e6c03
+2026-11-09T04:17:30+00:00,data/raw/q4/BE_2025.json,https://investor.bloomenergy.com Q4 GetPressReleaseList year=2025,20191,c3b7dd8863b1c98b9d2a906ec1054aa72d929c7382963997b3b19c7dde33a962
+2026-11-09T04:17:30+00:00,data/raw/q4/BE_2026.json,https://investor.bloomenergy.com Q4 GetPressReleaseList year=2026,28167,f13f74c3a11968d2a066f6a63f18115747f407180dc9c4e50da32535f0454682
+2026-11-09T04:17:30+00:00,data/raw/q4/COIN_2025.json,https://investor.coinbase.com Q4 GetPressReleaseList year=2025,21094,0f4e030e2ff86b4102f1126a943f184aa450401ee9cf2a02f8d4326217e658b5
+2026-11-09T04:17:30+00:00,data/raw/q4/COIN_2026.json,https://investor.coinbase.com Q4 GetPressReleaseList year=2026,14704,36cbeb310ca7c5c25d4830c784dc41ef0669244f4347ca2af4a5dcee64f3dfc0
+2026-11-09T04:17:30+00:00,data/raw/q4/COST_2025.json,https://investor.costco.com Q4 GetPressReleaseList year=2025,25618,b5c34c9ac57b42f4154d534e12e1876a6fa4a00baca56b340ab1a62e472f5d5a
+2026-11-09T04:17:30+00:00,data/raw/q4/COST_2026.json,https://investor.costco.com Q4 GetPressReleaseList year=2026,20645,ebab694bed61279795d0ff4858419577cebe0f6da3818345e79c45f7b2cf139f
+2026-11-09T04:17:30+00:00,data/raw/q4/CRCL_2025.json,https://investor.circle.com Q4 GetPressReleaseList year=2025,41011,005a282629dc6e8e1a9c5cdddce109a7f59f99a5a892101266aa0928549fcaff
+2026-11-09T04:17:30+00:00,data/raw/q4/CRCL_2026.json,https://investor.circle.com Q4 GetPressReleaseList year=2026,62491,1813c1175eb8397fb6ca0db5266e009d2d347a79c2a462abacc3011eb280a41b
+2026-11-09T04:17:30+00:00,data/raw/q4/CRWV_2025.json,https://investors.coreweave.com Q4 GetPressReleaseList year=2025,69363,ee568a71f297bdcffbd1bda6620b1c87ebd2a54febbee42273a3414dfe86d41a
+2026-11-09T04:17:30+00:00,data/raw/q4/CRWV_2026.json,https://investors.coreweave.com Q4 GetPressReleaseList year=2026,81215,ea74be0ed0684096c3ce709abb0ffc080c07ee39c5d5b7a4659512a7a67dad8b
+2026-11-09T04:17:32+00:00,data/raw/nasdaq_cal/2026-10-06.json,api.nasdaq.com calendar/earnings date=2026-10-06,2433,99a636aa416c675f250a80731a2e46c8d700ec42e7a596ce25e147d509c5a3d5
+2026-11-09T04:17:34+00:00,data/raw/q4/GLW_2025.json,https://investor.corning.com Q4 GetPressReleaseList year=2025,17597,fb24e1e46d3ad2a0fc16f7162160810aa2aaef17fb486a62a9b4f3ef59e35916
+2026-11-09T04:17:34+00:00,data/raw/q4/GLW_2026.json,https://investor.corning.com Q4 GetPressReleaseList year=2026,18460,408e640ce404b511fd29a445873e0c79a0f1536fe3287989fac71e701aae8cf8
+2026-11-09T04:17:34+00:00,data/raw/q4/GME_2025.json,https://investor.gamestop.com Q4 GetPressReleaseList year=2025,17984,77d14914c0f236d7ef5f6445737e14d8487d37bdb9db65adf0d26ca1d1560761
+2026-11-09T04:17:34+00:00,data/raw/q4/GME_2026.json,https://investor.gamestop.com Q4 GetPressReleaseList year=2026,14948,9efcb9979b0091e2003c90dc797d2d42f2ae69316feb17c0ff4072c854be7ab2
+2026-11-09T04:17:34+00:00,data/raw/q4/GOOGL_2025.json,https://abc.xyz Q4 GetPressReleaseList year=2025,15585,5428e61b21ecd7305fcdd5dbce1156a53c79103aeff348739e8bab9baa3b77ac
+2026-11-09T04:17:34+00:00,data/raw/q4/GOOGL_2026.json,https://abc.xyz Q4 GetPressReleaseList year=2026,18027,b9b13965fba3d643ed18db8b8f87fcfb6f97324ae30f918cf549734a4f44e0ab
+2026-11-09T04:17:34+00:00,data/raw/q4/HIMS_2025.json,https://investors.hims.com Q4 GetPressReleaseList year=2025,79045,a74ca97f5f012c0bff16b78164920617b1ae3e3b779fef614d10737c574a0c46
+2026-11-09T04:17:34+00:00,data/raw/q4/HIMS_2026.json,https://investors.hims.com Q4 GetPressReleaseList year=2026,81905,48a92942a43d55015b09aea7d519a2e631ff308089c9abf79f8b4f8e77041cf3
+2026-11-09T04:17:34+00:00,data/raw/q4/ICE_2025.json,https://ir.theice.com Q4 GetPressReleaseList year=2025,236029,d48e5c14c05a595d509a07119782ceacffe53d1f84307612d58966a7f592e8fc
+2026-11-09T04:17:34+00:00,data/raw/q4/ICE_2026.json,https://ir.theice.com Q4 GetPressReleaseList year=2026,219374,1c5460c856b162bf97494785523ac204bc0731615f643e6e10bedee6049c75ed
+2026-11-09T04:17:35+00:00,data/raw/nasdaq_cal/2026-10-07.json,api.nasdaq.com calendar/earnings date=2026-10-07,1613,35d9e87b9c7178cd2768c7b76a561f1014a5afb15f3ee7eeab6935b6502b3e35
+2026-11-09T04:17:38+00:00,data/raw/nasdaq_cal/2026-10-08.json,api.nasdaq.com calendar/earnings date=2026-10-08,2207,980248fa96f7a6923cac942c4e184aae64cab865834dec4b7c3aeabaecdba45f
+2026-11-09T04:17:39+00:00,data/raw/nasdaq_cal/2026-10-09.json,api.nasdaq.com calendar/earnings date=2026-10-09,1397,5c0e959f5e3a431e5ca7b4603ec94dd7a9d362f69741059fd50acd6adb7a8f66
+2026-11-09T04:17:40+00:00,data/raw/q4/LITE_2025.json,https://investor.lumentum.com Q4 GetPressReleaseList year=2025,49458,486ac605412aa744a6e92997ee41ea4e3cf03063872d307e754eb57ccb51f6ba
+2026-11-09T04:17:40+00:00,data/raw/q4/LITE_2026.json,https://investor.lumentum.com Q4 GetPressReleaseList year=2026,39598,249799e73babeadc46f81562e12ad3e6272125fc70c62c26d8d9e50808011208
+2026-11-09T04:17:40+00:00,data/raw/q4/META_2025.json,https://investor.atmeta.com Q4 GetPressReleaseList year=2025,23004,b65b32546a59ad8c5d00d38ee03004ab65dd5aa0619cb654b2bc90d6e62bdd26
+2026-11-09T04:17:40+00:00,data/raw/q4/META_2026.json,https://investor.atmeta.com Q4 GetPressReleaseList year=2026,22684,bffa6296f18f338eb479505957e2ab59cf48a511ae8fb8898d6b54902f4a0307
+2026-11-09T04:17:43+00:00,data/raw/nasdaq_cal/2026-10-10.json,api.nasdaq.com calendar/earnings date=2026-10-10,146,0d8870638f41e6c810c1ee0bf190e3cb7099dd365a3c5b2adb6b0b3bcdaade1c
+2026-11-09T04:17:44+00:00,data/raw/nasdaq_cal/2026-10-11.json,api.nasdaq.com calendar/earnings date=2026-10-11,146,2f61018ed256ccc2dccb7100a0452e9896a8e48ef34b1d66170ca1482c99c0e3
+2026-11-09T04:17:48+00:00,data/raw/nasdaq_cal/2026-10-12.json,api.nasdaq.com calendar/earnings date=2026-10-12,578,17c197ee43555abab45194e81899acd1ada484776e4c80dcd07110f3fd91f0d2
+2026-11-09T04:17:49+00:00,data/raw/nasdaq_cal/2026-10-13.json,api.nasdaq.com calendar/earnings date=2026-10-13,3043,3f1d75e37baec213c73e9303b727d4458e815f80f95aec2aac645968b3064bb0
+2026-11-09T04:17:52+00:00,data/raw/nasdaq_cal/2026-10-14.json,api.nasdaq.com calendar/earnings date=2026-10-14,3689,20f6604af1f4e0f43ebe811fefa6e8d4e4d6ac8c92655f586b399018590e7c39
+2026-11-09T04:17:55+00:00,data/raw/q4/MU_2025.json,https://investors.micron.com Q4 GetPressReleaseList year=2025,64887,96699f1a54730cb97b2ea249aee86a44b4d5b7fc8be32398481117bc8b2be922
+2026-11-09T04:17:55+00:00,data/raw/q4/MU_2026.json,https://investors.micron.com Q4 GetPressReleaseList year=2026,60441,174ed704490b23495c50c10b08629e5d2bc4a5a65d1f033d52c21872dfd88164
+2026-11-09T04:17:56+00:00,data/raw/nasdaq_cal/2026-10-15.json,api.nasdaq.com calendar/earnings date=2026-10-15,6581,4832972b0eb6eede7436629171d63fe1c9ce0c91d0903f65830193b379f11f85
+2026-11-09T04:17:57+00:00,data/raw/q4/NET_2025.json,https://cloudflare.net Q4 GetPressReleaseList year=2025,44711,ff04db5e490de1f01c179d02a900d5fb89a6de94c243ec866764926ec879af3f
+2026-11-09T04:17:57+00:00,data/raw/q4/NET_2026.json,https://cloudflare.net Q4 GetPressReleaseList year=2026,46614,4f20755732a2204f7e292ac8d31b1f77355730da9b23037267798fb73edf7b65
+2026-11-09T04:17:57+00:00,data/raw/q4/NOW_2025.json,https://investor.servicenow.com Q4 GetPressReleaseList year=2025,41185,db5c8e85dfa27aa0ac8bb7cf9af161bca1f0657e99ece1a0f9f308d2656e8a76
+2026-11-09T04:17:57+00:00,data/raw/q4/NOW_2026.json,https://investor.servicenow.com Q4 GetPressReleaseList year=2026,119518,dea62a5c320f1a610ae2d394d4c37e428ce817fa5a5babe4e732d233409d5485
+2026-11-09T04:17:59+00:00,data/raw/nasdaq_cal/2026-10-16.json,api.nasdaq.com calendar/earnings date=2026-10-16,2276,ed4b35574f1ecc03f26b61d2d5c81b3e93d8b8bbf9e139a0e789d3eeb4d8fd78
+2026-11-09T04:18:01+00:00,data/raw/nasdaq_cal/2026-10-17.json,api.nasdaq.com calendar/earnings date=2026-10-17,773,a9c838226d656a62f9bb56959dee9296baeacf64a39d6ecab5ab0174cc61982d
+2026-11-09T04:18:04+00:00,data/raw/nasdaq_cal/2026-10-18.json,api.nasdaq.com calendar/earnings date=2026-10-18,146,fb740a8f6d936d91c17605a752469a41f7935da2f36c6e47af6f8b01fe7fa5e7
+2026-11-09T04:18:04+00:00,data/raw/q4/NVDA_2025.json,https://investor.nvidia.com Q4 GetPressReleaseList year=2025,124656,1f9e6ab558f116bf0ecc9b7cf1ab4de84567018082a7b511ab7b62ff70e20da5
+2026-11-09T04:18:04+00:00,data/raw/q4/NVDA_2026.json,https://investor.nvidia.com Q4 GetPressReleaseList year=2026,139099,8e3873f923a8e75f2841744c50438fc5cb4a19bd0de17d7d7120cc810eefd8de
+2026-11-09T04:18:04+00:00,data/raw/q4/ORCL_2025.json,https://investor.oracle.com Q4 GetPressReleaseList year=2025,13593,7ea53bb920f7864d9251badd81d39302b5e4d4260a1136159713a260cdf1ef1d
+2026-11-09T04:18:04+00:00,data/raw/q4/ORCL_2026.json,https://investor.oracle.com Q4 GetPressReleaseList year=2026,15121,53b5a62f83b71fe93873f0c26d51233ebcb7cd56804b99083806ff63aad0e3f7
+2026-11-09T04:18:04+00:00,data/raw/q4/PLTR_2025.json,https://investors.palantir.com Q4 GetPressReleaseList year=2025,96680,3bca8226bc9cc3c6d90a19283ecd28724e2b5ea66f9ef0d3d5f2d74ad834070f
+2026-11-09T04:18:04+00:00,data/raw/q4/PLTR_2026.json,https://investors.palantir.com Q4 GetPressReleaseList year=2026,110328,defa37773c28bbbf69609c6b1139b588780f8c898d706bb08b1cde24603f01cd
+2026-11-09T04:18:08+00:00,data/raw/nasdaq_cal/2026-10-19.json,api.nasdaq.com calendar/earnings date=2026-10-19,5805,b73e2a5e8d634a2228461392f61e0e32d00292e3847c60782814c461c61adbf0
+2026-11-09T04:18:08+00:00,data/raw/q4/QCOM_2025.json,https://investor.qualcomm.com Q4 GetPressReleaseList year=2025,16630,ce0c60801bd4d5e875e115113cc6630abdbf15ca1c3ee5281a935d9cf78f6213
+2026-11-09T04:18:08+00:00,data/raw/q4/QCOM_2026.json,https://investor.qualcomm.com Q4 GetPressReleaseList year=2026,20727,71617b237b36587f701ffcb886111ce0853ce932ebe032cd8cbe40e61850a000
+2026-11-09T04:18:08+00:00,data/raw/q4/RDDT_2025.json,https://investor.redditinc.com Q4 GetPressReleaseList year=2025,13294,75ad8393ce0cdac01e9cdced37eb957f4b8380524a0e234d4522add6813202fe
+2026-11-09T04:18:08+00:00,data/raw/q4/RDDT_2026.json,https://investor.redditinc.com Q4 GetPressReleaseList year=2026,17050,6fad06c80eaf68c7afdf57ff90e120c11a7017fcd6c142b1eb9f0897b4cb9616
+2026-11-09T04:18:09+00:00,data/raw/nasdaq_cal/2026-10-20.json,api.nasdaq.com calendar/earnings date=2026-10-20,11600,5e86c6d9c85bba87b78cf56a6e3c48d37650dab9215ff951ec9eee1379c63a54
+2026-11-09T04:18:12+00:00,data/raw/nasdaq_cal/2026-10-21.json,api.nasdaq.com calendar/earnings date=2026-10-21,22331,33c996df950ed969f864033d8d5f3cf90fc6956f85603bd28a3ce94add02cadc
+2026-11-09T04:18:14+00:00,data/raw/nasdaq_cal/2026-10-22.json,api.nasdaq.com calendar/earnings date=2026-10-22,27039,c8452be051f17934150e1ffae835ce833ad1682e0b8b0f50822ab28d44cd3940
+2026-11-09T04:18:17+00:00,data/raw/nasdaq_cal/2026-10-23.json,api.nasdaq.com calendar/earnings date=2026-10-23,5966,68a61b0eac36614334fa0324a92922237f97775a83901fa1d3c0e817b8176147
+2026-11-09T04:18:20+00:00,data/raw/q4/SNAP_2025.json,https://investor.snap.com Q4 GetPressReleaseList year=2025,30248,79079d3cd31b15a2dc9f06312eff147426ef66fbef88d36fa730e033fae2f54b
+2026-11-09T04:18:20+00:00,data/raw/q4/SNAP_2026.json,https://investor.snap.com Q4 GetPressReleaseList year=2026,46831,b10d88d477200c214ca5bd422ab69d17f3e69dbebc2190d8f216c6c7e23bcfa2
+2026-11-09T04:18:20+00:00,data/raw/q4/SPCX_2025.json,https://ir.spacex.com Q4 GetPressReleaseList year=2025,32,b242523a8c0b9fae5a74815ac606c132e47513665b85550d37d765ca84a196a3
+2026-11-09T04:18:20+00:00,data/raw/q4/SPCX_2026.json,https://ir.spacex.com Q4 GetPressReleaseList year=2026,14814,e3a536e8ebc2f816869e2a659a4b944364839beecf55d78a5a1ee5f32b7f6ec7
+2026-11-09T04:18:20+00:00,data/raw/q4/STX_2025.json,https://investors.seagate.com Q4 GetPressReleaseList year=2025,57760,32b576187e13b066168613186a2de331954b4702d20630176ede1691a06b8a94
+2026-11-09T04:18:20+00:00,data/raw/q4/STX_2026.json,https://investors.seagate.com Q4 GetPressReleaseList year=2026,46210,b6edd7afcbf0e0d4f76baa2dad21b2a61b36185798bf5ee096a35cc1e1ad9968
+2026-11-09T04:18:21+00:00,data/raw/nasdaq_cal/2026-10-24.json,api.nasdaq.com calendar/earnings date=2026-10-24,146,055963e7400a453c14e36beb530eb8617ff847556ffe94ef91d799c440adcb9a
+2026-11-09T04:18:24+00:00,data/raw/nasdaq_cal/2026-10-25.json,api.nasdaq.com calendar/earnings date=2026-10-25,146,b1c934497e4990e1eaec4bf83589ebe72fc83c65817772db0f4d06da5af66b1e
+2026-11-09T04:18:27+00:00,data/raw/nasdaq_cal/2026-10-26.json,api.nasdaq.com calendar/earnings date=2026-10-26,15160,b816844bbcdbda642b15eb24503fc428813527e7d59d41d67228847cbd7b678b
+2026-11-09T04:18:29+00:00,data/raw/nasdaq_cal/2026-10-27.json,api.nasdaq.com calendar/earnings date=2026-10-27,36208,b439c111c9a2396edbc89cc788b0206033638627b2029f405ef8dcd7f4780cba
+2026-11-09T04:18:31+00:00,data/raw/nasdaq_cal/2026-10-28.json,api.nasdaq.com calendar/earnings date=2026-10-28,51552,a9c8b944922455c9797168f13df76ebd1b38d54f51b0bcb594593f50cd558ac1
+2026-11-09T04:18:33+00:00,data/raw/nasdaq_cal/2026-10-29.json,api.nasdaq.com calendar/earnings date=2026-10-29,64620,d5de8d192454438348faafe0929b054ead842d8f1338d02dacf1e94ab708eaa8
+2026-11-09T04:18:36+00:00,data/raw/nasdaq_cal/2026-10-30.json,api.nasdaq.com calendar/earnings date=2026-10-30,14125,6d42097338d8168ca42b467ec0217131d5c98771b3423eb6d19f5ae0b15b19dc
+2026-11-09T04:18:37+00:00,data/raw/nasdaq_cal/2026-10-31.json,api.nasdaq.com calendar/earnings date=2026-10-31,146,251f368df00cbc2002c2a8472fe77e1dfcf424e0ec72be09e7fb39bd6eed7fb2
+2026-11-09T04:18:41+00:00,data/raw/nasdaq_cal/2026-11-01.json,api.nasdaq.com calendar/earnings date=2026-11-01,145,982c5f2ec5ca8278b19386f29cb16f33d8ad90e3816fac10d441ca717bb09f0b
+2026-11-09T04:18:44+00:00,data/raw/nasdaq_cal/2026-11-02.json,api.nasdaq.com calendar/earnings date=2026-11-02,29889,b238a2be23e803603622dc2d59d944a0d30aff655d3006492357a74780be7c68
+2026-11-09T04:18:48+00:00,data/raw/nasdaq_cal/2026-11-03.json,api.nasdaq.com calendar/earnings date=2026-11-03,53153,dff1070927a7c421602edf64f090f2f51a6fee5a72da444c3d2750ef30c2069a
+2026-11-09T04:18:49+00:00,data/raw/nasdaq_cal/2026-11-04.json,api.nasdaq.com calendar/earnings date=2026-11-04,101339,7c2bb5cc905366a067595cd56ef00c49ccb1efb57c9383d2e2bb3270aa566844
+2026-11-09T04:18:52+00:00,data/raw/nasdaq_cal/2026-11-05.json,api.nasdaq.com calendar/earnings date=2026-11-05,129388,7746962902eb45c1667645fcf52a1b0f1fc1b3f79f4a081b27d23a1e087fdd12
+2026-11-09T04:18:54+00:00,data/raw/nasdaq_cal/2026-11-06.json,api.nasdaq.com calendar/earnings date=2026-11-06,26881,d13f4fb7989ae0def77db2cbef8756d4a9bf9bcb230ef9bb29a56ec14dfa931f
+2026-11-09T04:18:58+00:00,data/raw/nasdaq_cal/2026-11-07.json,api.nasdaq.com calendar/earnings date=2026-11-07,778,285cf2d56b4498e5dc5fa153998a27d4ae15023f9c8667ecddf0861a0bfa84f2
+2026-11-09T04:18:59+00:00,data/raw/nasdaq_cal/2026-11-08.json,api.nasdaq.com calendar/earnings date=2026-11-08,145,90c5359dd1e0a300e4df4d59fead7a51db6fba53d0dfe4f5626cab1c03177b1d
+2026-11-09T04:19:01+00:00,data/raw/nasdaq_cal/2026-11-09.json,api.nasdaq.com calendar/earnings date=2026-11-09,54137,50732c0cb5ce7d23d3a20f049c0a6c56d1fc596885555c56ee380b488ac62f79
+2026-11-09T04:19:02+00:00,data/raw/nasdaq_cal/2026-11-10.json,api.nasdaq.com calendar/earnings date=2026-11-10,39672,4c09a501bba9087ba28ec54a4fae30aff86c4fb0b28413fc950daf1790204f0a
+2026-11-09T04:19:06+00:00,data/raw/nasdaq_cal/2026-11-11.json,api.nasdaq.com calendar/earnings date=2026-11-11,46740,4df5da9e73a0b714e21ae36ac8f24be5990456af55c66d6c24347c42f7cae9c7
+2026-11-09T04:19:08+00:00,data/raw/nasdaq_cal/2026-11-12.json,api.nasdaq.com calendar/earnings date=2026-11-12,79231,68eeb28dc2dda336e1a7d014f04cdc842513e377ac15363ae2a4e55ff4f0b6f1
+2026-11-09T04:19:11+00:00,data/raw/hl/candles/1m/xyz_NFLX.json,HL candleSnapshot xyz:NFLX 1m,782311,0b77d76e5adf8d5fff7a2db89899e37706fbc7afb0f366bf22c7c33381b3e15e
+2026-11-09T04:19:11+00:00,data/raw/nasdaq_cal/2026-11-13.json,api.nasdaq.com calendar/earnings date=2026-11-13,45441,4517baff1822a5bb21a26064978290ecc69f661f91d412375533ae47e400c4c9
+2026-11-09T04:19:13+00:00,data/raw/nasdaq_cal/2026-11-14.json,api.nasdaq.com calendar/earnings date=2026-11-14,146,eea946c681ae9fe13187442e030cb74edb18c16e918e700e6aa6b76dfa95c32f
+2026-11-09T04:19:13+00:00,data/raw/hl/candles/15m/xyz_NFLX.json,HL candleSnapshot xyz:NFLX 15m,771922,e8df3543b301308307e82ec61b076a430ec30964f560eb1fc975f9b7696d2975
+2026-11-09T04:19:14+00:00,data/raw/hl/candles/1h/xyz_NFLX.json,HL candleSnapshot xyz:NFLX 1h,770090,0724a381f7ca0a271f40ae38001809dd6cb4c22c9ccf76c02154ff52d1a14d4a
+2026-11-09T04:19:15+00:00,data/raw/hl/candles/1d/xyz_NFLX.json,HL candleSnapshot xyz:NFLX 1d,52963,4941a4ef816244d976eac9645f075a2117b586757e9858d9d5a696a839a0e8d3
+2026-11-09T04:19:15+00:00,data/raw/nasdaq_cal/2026-11-15.json,api.nasdaq.com calendar/earnings date=2026-11-15,146,23a527f41db5c091efb808540f304a84dec699e2de7f158becf53d64f989dcb1
+2026-11-09T04:19:16+00:00,data/raw/nasdaq_cal/2026-11-16.json,api.nasdaq.com calendar/earnings date=2026-11-16,13876,2579cae7e904baceada6eed77d90fa39377bc19ded0e7c87bcff708e5d412248
+2026-11-09T04:19:19+00:00,data/raw/nasdaq_cal/2026-11-17.json,api.nasdaq.com calendar/earnings date=2026-11-17,10562,43667c79877544897c200d180d125b67583dc993efd322a76e2ee2e0a07b7a2a
+2026-11-09T04:19:21+00:00,data/raw/nasdaq_cal/2026-11-18.json,api.nasdaq.com calendar/earnings date=2026-11-18,16383,0a8a2f72c64ff3fd730483ea48bc27592761f1c02924e16f745d712487c580c5
+2026-11-09T04:19:25+00:00,data/raw/nasdaq_cal/2026-11-19.json,api.nasdaq.com calendar/earnings date=2026-11-19,11012,20e3c92fe7bc5f6a59b45666b2f3ad1703e3c5c202d898dba4682b8ecb83d5ce
+2026-11-09T04:19:27+00:00,data/raw/hl/funding/xyz_NFLX.json,HL fundingHistory xyz:NFLX,823104,002d1b95c2846b778ed3c52524206affb1883d132b3fe2392c9f45acbb61981b
+2026-11-09T04:19:28+00:00,data/raw/nasdaq_cal/2026-11-20.json,api.nasdaq.com calendar/earnings date=2026-11-20,2976,f9df0b11f47055b94b4080a7dfebf5274c859dfd55103375285fb1a6a4e3c368
+2026-11-09T04:19:30+00:00,data/raw/nasdaq_cal/2026-11-21.json,api.nasdaq.com calendar/earnings date=2026-11-21,146,b2dc12d5e3d09ae532dee997db4b838481bc3b8e7902b9f82c4f809fa4a73b74
+2026-11-09T04:19:33+00:00,data/raw/nasdaq_cal/2026-11-22.json,api.nasdaq.com calendar/earnings date=2026-11-22,146,a2b72c7a793d9b08602c2f7bad0a910f2a7b57398ad35215ca0b247f954f634e
+2026-11-09T04:19:35+00:00,data/raw/nasdaq_cal/2026-11-23.json,api.nasdaq.com calendar/earnings date=2026-11-23,6439,a5d33c84558ecec720e7766f0dc1448337c2eab09876c9150d4f016c2f133c81
+2026-11-09T04:19:38+00:00,data/raw/nasdaq_cal/2026-11-24.json,api.nasdaq.com calendar/earnings date=2026-11-24,9692,88ec640989159b52138c852714c0b478ddf11b8346bd96d076e7d9cba0eda15a
+2026-11-09T04:19:39+00:00,data/raw/nasdaq_cal/2026-11-25.json,api.nasdaq.com calendar/earnings date=2026-11-25,4330,84ff35ecb88fa1af7d205cfc48bde0ac0a4c650ea3067fe7d153fb0a951aebd1
+2026-11-09T04:19:43+00:00,data/raw/nasdaq_cal/2026-11-26.json,api.nasdaq.com calendar/earnings date=2026-11-26,146,7ac52c1493e5b8aad7f0df2d197e032ac25f6e463480699a654f87f301b6f2f4
+2026-11-09T04:19:44+00:00,data/raw/nasdaq_cal/2026-11-27.json,api.nasdaq.com calendar/earnings date=2026-11-27,1715,046b01238c37a727b9a9f1b9b7ffb18bbe8a135131a2ed5d18d1b34c0de5b8f0
+2026-11-09T04:19:46+00:00,data/raw/nasdaq_cal/2026-11-28.json,api.nasdaq.com calendar/earnings date=2026-11-28,146,29dc3539ccdce16dffd31b3fde9ab865f00c739a46b351e0290029213ae7567d
+2026-11-09T04:19:50+00:00,data/raw/nasdaq_cal/2026-11-29.json,api.nasdaq.com calendar/earnings date=2026-11-29,146,6ff801ac35610fe6e24a1f60a2bec40acb3c4d6709aa0a75199d837752ea8807
+2026-11-09T04:19:52+00:00,data/raw/nasdaq_cal/2026-11-30.json,api.nasdaq.com calendar/earnings date=2026-11-30,623,2af8ba23cc29b8f362c332cecb6a837089829c322e031eb12b5bf89bda4dd65b
+2026-11-09T04:19:54+00:00,data/raw/nasdaq_cal/2026-12-01.json,api.nasdaq.com calendar/earnings date=2026-12-01,3486,03e3d4dc9838ef0eb5ed53e72e26169c97cde300ba81cca6ef254e6a95f6b5ae
+2026-11-09T04:19:57+00:00,data/raw/nasdaq_cal/2026-12-02.json,api.nasdaq.com calendar/earnings date=2026-12-02,6765,a953164f473a2eefe27aad29c9ed42f11b0b775dd6670d50a77d65d9f8830da0
+2026-11-09T04:19:59+00:00,data/raw/nasdaq_cal/2026-12-03.json,api.nasdaq.com calendar/earnings date=2026-12-03,8480,1ba2bcd34334885e6313831f11315087c962c7a4875cfd69ab905ff977fb0b13
+2026-11-09T04:20:01+00:00,data/raw/nasdaq_cal/2026-12-04.json,api.nasdaq.com calendar/earnings date=2026-12-04,1256,2d004d2b9277e4195254ecd8891f4fa0f668c22620b1953fe597c9474e9f4dfb
+2026-11-09T04:20:03+00:00,data/raw/nasdaq_cal/2026-12-05.json,api.nasdaq.com calendar/earnings date=2026-12-05,145,5c082aeb398407a2fa5fe4090eb2192c9f2c046cb9d2fc065fda7ffd455dc18a
+2026-11-09T04:20:05+00:00,data/raw/nasdaq_cal/2026-12-06.json,api.nasdaq.com calendar/earnings date=2026-12-06,145,6bd2e2e8cf1b53ae15d5c485e4e8535fa179b44e13bdd240d66dba928191e0a9
+2026-11-09T04:20:08+00:00,data/raw/nasdaq_cal/2026-12-07.json,api.nasdaq.com calendar/earnings date=2026-12-07,1936,1ad239f90f2d17e3e20526d2bccd458d3d23c192b3da5fceb41061eff6a84885
+2026-11-09T04:20:12+00:00,data/raw/nasdaq_cal/2026-12-08.json,api.nasdaq.com calendar/earnings date=2026-12-08,7354,642bc600b7f17643c6c82d4530256a05480f96fcaea151494e24729d4cdb5d78
+2026-11-09T04:20:14+00:00,data/raw/nasdaq_cal/2026-12-09.json,api.nasdaq.com calendar/earnings date=2026-12-09,5246,afe72e5bef311a6dba1a9639a9a856994f8b6081c42c7015526092953161cea3
+2026-11-09T04:20:18+00:00,data/raw/nasdaq_cal/2026-12-10.json,api.nasdaq.com calendar/earnings date=2026-12-10,6192,fca3cfa9a298b82764f6f38bff3dc178421d2dbcccf8d37722951452ce4e6dc9
+2026-11-09T04:20:21+00:00,data/raw/nasdaq_cal/2026-12-11.json,api.nasdaq.com calendar/earnings date=2026-12-11,2144,b89a163d076d75abcf6c54693abd9f945469384e4dcbc2d3e3aafd63bab2de13
+2026-11-09T04:20:22+00:00,data/raw/nasdaq_cal/2026-12-12.json,api.nasdaq.com calendar/earnings date=2026-12-12,146,24bcaad0ec18cef5f144b8f366520b6e0f68143f15e731da89cb4127f24d6354
+2026-11-09T04:20:24+00:00,data/raw/nasdaq_cal/2026-12-13.json,api.nasdaq.com calendar/earnings date=2026-12-13,146,4f9420810a2e78c6dc92dc0728a91ae4590cbb86997f34ce8328c690de35ac38
+2026-11-09T04:20:27+00:00,data/raw/nasdaq_cal/2026-12-14.json,api.nasdaq.com calendar/earnings date=2026-12-14,2800,6f71e0852569d93a7e85c8a94c55462cc11c5f312ca41631e18e624e53e78451
+2026-11-09T04:20:28+00:00,data/raw/q4/NFLX_2025.json,https://ir.netflix.net Q4 GetPressReleaseList year=2025,29304,ddef743007f9096a8dfd34926fd827a958b17589c650426e322aef1460cdfb65
+2026-11-09T04:20:28+00:00,data/raw/q4/NFLX_2026.json,https://ir.netflix.net Q4 GetPressReleaseList year=2026,11965,47bc9f0029bc599be9c129f4586f99eac1ab4d38720050db785374f99825593a
+2026-11-09T04:20:31+00:00,data/raw/nasdaq_cal/2026-12-15.json,api.nasdaq.com calendar/earnings date=2026-12-15,2406,c82a605f1deeed01d5ffc268d825bd355979d1b45ea945780fe060839742c730
+2026-11-09T04:20:56+00:00,data/raw/rss/MSFT.xml,https://news.microsoft.com/feed/,61766,748e63f25a6c962c78ccbb1e1adcecc708c81bd90e61aa8bff6a5157afc6a33e
+2026-11-09T04:24:32+00:00,data/raw/rss/SKHY.xml,https://news.skhynix.com/feed/,22395,bc55812b0462a092fcefb510238fb29bca0b7ef3c40a1f3d060aa8fdacbfe76e
+2026-11-09T04:24:51+00:00,data/raw/rss/TTWO.xml,https://ir.take2games.com/rss/news-releases.xml,7893,8bdd77f9bbacf244a5f1f6527bbccda2149c4b6117e54b61d88269eec28b7278
+2026-11-09T04:28:27+00:00,data/raw/ws/20261109/03_activeAssetCtx.jsonl.gz,HL websocket (record_ws.py),989469,9477c3f73372bf6805f569834954e729d99c2e56f8d4d0384b79845e77f2c439
+2026-11-09T04:28:27+00:00,data/raw/ws/20261109/03_l2Book.jsonl.gz,HL websocket (record_ws.py),3866580,66607e861e108dceddacf1f09e024dc10e7dd6322f910053b8b363555096f552
+2026-11-09T04:28:27+00:00,data/raw/ws/20261109/03_trades.jsonl.gz,HL websocket (record_ws.py),1553245,a307c670ee44d94c1ad4c14a5e37f7b65b57b4659081be5aed864d30143df5fd

@@ -1,0 +1,7 @@
+utc,step,what,result,note
+2026-11-09T04:26:25Z,freeze,config+universe hashed,ok,before any price-based calc
+2026-11-09T04:31:49Z,events,events.py (E1 from Nasdaq calendar + Q4/RSS t0),110 dev+holdout after filters; t0 coverage 0.373,no price used in selection
+2026-11-09T04:31:49Z,timestamps,power.py part 1 (4 sigma jump vs t0; 1h/15m; all samples; diagnostic),23/34 in t0 bar; GOOGL PT offset found,t0 not changed
+2026-11-09T04:31:49Z,power,power.py part 2 (sigma r_rest dev 1h proxy; std only),n=8 sigma=5.6%,no mean/sign computed
+2026-11-09T04:31:49Z,costs,costs.py (live l2Book W2; CS on 1m; funding),S1 ~11.8 bp W1,CS unusable off-hours
+2026-11-09T04:31:49Z,verdict,C0 fails (coverage 37%; MDE>2x cost all windows),DATA INSUFFICIENT,holdout not opened; no trading model run

@@ -1,0 +1,96 @@
+# Stage N1 — frozen config. Frozen before any dev-period return/sigma calculation.
+# Changes after freezing go to logs/N1/attempts.csv with a reason; this file is never edited in place.
+stage: N1
+base_commit: 610db45
+data_policy:
+  edgar: false              # user decision 2026-11-09: no SEC EDGAR
+  paid_history: false       # user decision 2026-11-09: free data only (no S3 requester-pays / Dwellir / 0xArchive)
+
+markets:
+  dex: xyz
+  universe_file: data/ref/universe_stocks.txt   # US single stocks: 24/5 external session, common stock/ADS/ordinary share, not ETF
+  factor_primary: xyz:XYZ100
+  factor_fallback: xyz:SP500
+  min_listed_days: 30        # first 1d candle >= 30 days before t0
+  min_adv_usd: 1000000       # mean daily notional (1d candles, v*c) over 30 UTC days fully before t0's UTC date
+
+events:
+  E1:
+    source_priority: [q4_ir_feed, ir_rss]      # earliest found timestamp = t0; EDGAR excluded by user
+    calendar_check: nasdaq_calendar            # dates only, denominator for t0 coverage
+    headline_regex: '(?i)(reports?|announces?|posts?|delivers?)\b.*\b(results|quarter|earnings)'
+    headline_exclude: '(?i)(to report|to announce|conference call|webcast|will report|date|schedule|to host|to release|dividend)'
+    date_match_days: 1         # Q4 release date within +-1 calendar day of a Nasdaq calendar date
+  E2: not_built                # needs 8-K item numbers (EDGAR) — excluded by user decision
+  selection_uses_price: false
+
+windows_et:                    # see reports/N1_oracle_windows.md
+  W1: "weekday 16:00-20:00"
+  W2: "Sun 20:05 (20:00 before 2026-08-13) .. 04:00, weekday nights 20:00-04:00"
+  W3: "weekday 04:00-09:30"
+  W4: "Fri 20:00 .. Sun 20:05 (20:00 before 2026-08-13); NYSE holiday: prev trading day 20:00 .. holiday 20:05"
+  RTH: "09:30-16:00 trading day -> not an off-hours event, excluded"
+nyse_holidays:   # official NYSE calendar
+  - 2025-11-27
+  - 2025-12-25
+  - 2026-01-01
+  - 2026-01-19
+  - 2026-02-16
+  - 2026-04-03
+  - 2026-05-25
+  - 2026-06-19
+  - 2026-07-03
+  - 2026-09-07
+  - 2026-11-26
+  - 2026-12-25
+nyse_early_close_13h: [2025-11-28, 2025-12-24, 2026-11-27, 2026-12-24]
+
+model:
+  tau_s: [0, 30, 120, 300, 900]
+  tau_main_s: 300
+  exits:
+    X1: open + 5 min (09:35 ET next regular session open)
+    X2: open + 30 min
+    X3: t_in + 60 min (X1 if open is sooner)
+    HB_X0: first external price (Sun 20:05 ET) + 5 min
+  exit_main: X1
+  theta: [0, 1, 2]           # |r_early| > theta * sigma_30d
+  sigma_window_days: 30
+  beta_window_days: 30
+  leverage: [1, 2, 3]
+  leverage_main: 2
+  liquidation: adverse mark move >= 1/L (mark high/low)
+  capacity: min(capital*L, 1% of 24h notional before event, book depth within 20 bp of mid where recorded)
+  capital_ladder_usd: [100, 1000, 10000, 100000, 1000000]
+  alternative_rate: 0.05
+
+costs:
+  fee_tier: 0                       # private trader, no staking / referral
+  standard: {taker: 0.00090, maker: 0.00030}
+  growth:   {taker: 0.00009, maker: 0.00003}
+  growth_rule: growth if growthMode == enabled and lastFeeScaleChangeTime < t0, else standard
+  scenarios:
+    S0: none
+    S1: taker in + taker out (main)
+    S2: taker in + maker out
+    S3: S1 with 2x slippage
+  slippage_hist: Corwin-Schultz on 1m candles (estimate) where 1m exists; else live-record median for that market
+  funding: actual hourly fundingHistory while open
+
+samples:
+  dev: [2025-10-13, 2026-06-30]
+  holdout: [2026-07-01, 2026-11-09]
+  live: from 2026-11-09T03:44Z
+
+power:
+  alpha_one_sided: 0.05
+  power: 0.80
+  sigma_source: dev events, std of market-adjusted r_rest only (no mean, no sign)
+  sigma_proxy_if_no_minute_data: 1h candles — P(t) = close of the 1h bar containing t
+  c0_rule: MDE_holdout <= 2 x S1 round-trip cost (median market) in at least one window
+
+criteria:
+  C0: {t0_coverage_E1: 0.80, mde_vs_cost: 2.0}
+  C1: {oracle_apr_10k: 0.15, oracle_per_trade_vs_cost: 2.0}
+  C2: {ci90_low: 0, min_trades: 30, ex_top3: 0, liquidations: 0}
+  C3: {apr_10k: 0.08}

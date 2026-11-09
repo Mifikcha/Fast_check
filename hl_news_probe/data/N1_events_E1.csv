@@ -1,0 +1,326 @@
+sym,cal_date,fq,t0,t0_sources,headline,window,sample,passes_filter,adv30_usd
+ASML,2025-10-15,Sep/2025,,,,,dev,False,
+TSM,2025-10-16,Sep/2025,,,,,dev,False,
+NFLX,2025-10-21,Sep/2025,,,,,dev,False,
+GEV,2025-10-22,Sep/2025,,,,,dev,False,
+IBM,2025-10-22,Sep/2025,,,,,dev,False,
+LRCX,2025-10-22,Sep/2025,,,,,dev,False,
+TSLA,2025-10-22,Sep/2025,,,,,dev,False,
+INTC,2025-10-23,Sep/2025,,,,,dev,False,
+NOK,2025-10-23,Sep/2025,,,,,dev,False,
+BE,2025-10-28,Sep/2025,2025-10-28 20:05:00+00:00,q4@2025-10-28T20:05:00+00:00,Bloom Energy Reports Third Quarter 2025 Financial Results,W1,dev,False,
+GLW,2025-10-28,Sep/2025,2025-10-28 11:00:00+00:00,q4@2025-10-28T11:00:00+00:00,Corning Announces Third-Quarter 2025 Financial Results(1) with Record Core Sales and Core EPS,W3,dev,False,
+STX,2025-10-28,Sep/2025,2025-10-28 20:05:00+00:00,q4@2025-10-28T20:05:00+00:00,Seagate Technology Reports Fiscal First Quarter 2026 Financial Results,W1,dev,False,
+GOOGL,2025-10-29,Sep/2025,2025-10-29 17:01:00+00:00,q4@2025-10-29T17:01:00+00:00,Alphabet Announces Third Quarter 2025 Results,RTH,dev,False,
+MELI,2025-10-29,Sep/2025,,,,,dev,False,
+META,2025-10-29,Sep/2025,2025-10-29 20:05:00+00:00,q4@2025-10-29T20:05:00+00:00,Meta Reports Third Quarter 2025 Results,W1,dev,False,
+MSFT,2025-10-29,Sep/2025,,,,,dev,False,
+NOW,2025-10-29,Sep/2025,2025-10-29 20:10:00+00:00,q4@2025-10-29T20:10:00+00:00,ServiceNow Reports Third Quarter 2025 Financial Results; Board of Directors Authorizes Five-for-One Stock Split,W1,dev,False,
+UMC,2025-10-29,Sep/2025,,,,,dev,False,
+AAPL,2025-10-30,Sep/2025,,,,,dev,False,
+AMZN,2025-10-30,Sep/2025,2025-10-30 20:01:00+00:00,q4@2025-10-30T20:01:00+00:00,Amazon.com Announces Third Quarter Results,W1,dev,False,
+COIN,2025-10-30,Sep/2025,,,,,dev,False,
+ICE,2025-10-30,Sep/2025,2025-10-30 11:30:00+00:00,q4@2025-10-30T11:30:00+00:00,Intercontinental Exchange Reports Strong Third Quarter 2025,W3,dev,False,
+LLY,2025-10-30,Sep/2025,,,,,dev,False,
+MSTR,2025-10-30,Sep/2025,,,,,dev,False,
+NET,2025-10-30,Sep/2025,2025-10-30 20:15:00+00:00,q4@2025-10-30T20:15:00+00:00,Cloudflare Announces Third Quarter 2025 Financial Results,W1,dev,False,
+RDDT,2025-10-30,Sep/2025,2025-10-30 20:07:00+00:00,q4@2025-10-30T20:07:00+00:00,Reddit Announces Third Quarter 2025 Results,W1,dev,False,
+WDC,2025-10-30,Sep/2025,,,,,dev,False,
+CVX,2025-10-31,Sep/2025,,,,,dev,False,
+HIMS,2025-11-03,Sep/2025,2025-11-03 21:05:00+00:00,q4@2025-11-03T21:05:00+00:00,"Hims & Hers Health, Inc. Reports Third Quarter 2025 Financial Results",W1,dev,False,
+PLTR,2025-11-03,Sep/2025,,,,,dev,False,
+AMD,2025-11-04,Sep/2025,,,,,dev,False,
+LITE,2025-11-04,Sep/2025,2025-11-04 21:03:00+00:00,q4@2025-11-04T21:03:00+00:00,Lumentum Announces First Quarter of Fiscal Year 2026 Financial Results,W1,dev,False,
+RIVN,2025-11-04,Sep/2025,,,,,dev,False,
+ARM,2025-11-05,Sep/2025,,,,,dev,False,
+HOOD,2025-11-05,Sep/2025,,,,,dev,False,
+QCOM,2025-11-05,Sep/2025,,,,,dev,False,
+SNAP,2025-11-05,Sep/2025,2025-11-05 21:10:00+00:00,q4@2025-11-05T21:10:00+00:00,Snap Inc. Announces Third Quarter 2025 Financial Results,W1,dev,False,
+AAOI,2025-11-06,Sep/2025,,,,,dev,False,
+IREN,2025-11-06,Sep/2025,,,,,dev,False,
+MRNA,2025-11-06,Sep/2025,,,,,dev,False,
+SNDK,2025-11-06,Sep/2025,,,,,dev,False,
+TTWO,2025-11-06,Sep/2025,,,,,dev,False,
+USAR,2025-11-06,Sep/2025,,,,,dev,False,
+CRWV,2025-11-10,Sep/2025,2025-11-10 21:09:00+00:00,q4@2025-11-10T21:09:00+00:00,CoreWeave Reports Strong Third Quarter 2025 Results,W1,dev,False,
+RKLB,2025-11-10,Sep/2025,,,,,dev,False,
+NBIS,2025-11-11,Sep/2025,,,,,dev,False,
+CRCL,2025-11-12,Sep/2025,2025-11-12 11:25:00+00:00,q4@2025-11-12T11:25:00+00:00,Circle Reports Third Quarter 2025 Results,W3,dev,False,
+AMAT,2025-11-13,Oct/2025,,,,,dev,False,
+NU,2025-11-13,Sep/2025,,,,,dev,False,
+TWST,2025-11-14,Sep/2025,,,,,dev,False,
+NVDA,2025-11-19,Oct/2025,2025-11-19 21:20:00+00:00,q4@2025-11-19T21:20:00+00:00,NVIDIA Announces Financial Results for Third Quarter Fiscal 2026,W1,dev,False,
+PANW,2025-11-19,Oct/2025,,,,,dev,False,
+BABA,2025-11-25,Sep/2025,,,,,dev,False,
+DELL,2025-11-25,Oct/2025,,,,,dev,False,
+CRWD,2025-12-02,Oct/2025,,,,,dev,False,
+MRVL,2025-12-02,Oct/2025,,,,,dev,False,
+GME,2025-12-09,Oct/2025,,,,,dev,False,
+ORCL,2025-12-10,Nov/2025,2025-12-10 21:05:00+00:00,q4@2025-12-10T21:05:00+00:00,Oracle Announces Fiscal Year 2026 Second Quarter Financial Results,W1,dev,False,
+AVGO,2025-12-11,Oct/2025,,,,,dev,False,
+COST,2025-12-11,Nov/2025,2025-12-11 21:15:00+00:00,q4@2025-12-11T21:15:00+00:00,Costco Wholesale Corporation Reports First Quarter Fiscal Year 2026 Operating Results,W1,dev,False,
+MU,2025-12-17,Nov/2025,2025-12-17 21:01:00+00:00,q4@2025-12-17T21:01:00+00:00,"Micron Technology, Inc. Reports Results for the First Quarter of Fiscal 2026",W1,dev,False,
+ACN,2025-12-18,Nov/2025,,,,,dev,False,
+BMNR,2026-01-13,Nov/2025,,,,,dev,False,
+TSM,2026-01-15,Dec/2025,,,,,dev,False,
+NFLX,2026-01-20,Dec/2025,,,,,dev,False,472832.29142130003
+STX,2026-01-20,Dec/2025,,,,,dev,False,
+INTC,2026-01-22,Dec/2025,,,,,dev,True,4581974.581531333
+STX,2026-01-27,Dec/2025,2026-01-27 21:05:00+00:00,q4@2026-01-27T21:05:00+00:00,Seagate Technology Reports Fiscal Second Quarter 2026 Financial Results,W1,dev,False,
+ASML,2026-01-28,Dec/2025,,,,,dev,False,
+GEV,2026-01-28,Dec/2025,,,,,dev,False,
+GLW,2026-01-28,Dec/2025,2026-01-28 12:03:00+00:00,q4@2026-01-28T12:03:00+00:00,Corning Announces Outstanding 2025 Financial Results (1) – Upgrades Springboard Plan for Faster Sales Growth on Significantly Enhanced Financial Profile,W3,dev,False,
+IBM,2026-01-28,Dec/2025,,,,,dev,False,
+LRCX,2026-01-28,Dec/2025,,,,,dev,False,
+META,2026-01-28,Dec/2025,2026-01-28 21:01:00+00:00,q4@2026-01-28T21:01:00+00:00,Meta Reports Fourth Quarter and Full Year 2025 Results,W1,dev,True,2483755.9214986665
+MSFT,2026-01-28,Dec/2025,,,,,dev,True,1242176.0342093334
+NOW,2026-01-28,Dec/2025,2026-01-28 21:10:00+00:00,q4@2026-01-28T21:10:00+00:00,ServiceNow Reports Fourth Quarter and Full-Year 2025 Financial Results; Board of Directors Authorizes Additional $5B for Share Repurchase Program,W1,dev,False,
+TSLA,2026-01-28,Dec/2025,,,,,dev,True,10612183.306747667
+UMC,2026-01-28,Dec/2025,,,,,dev,False,
+AAPL,2026-01-29,Dec/2025,,,,,dev,True,1734037.1444486668
+NOK,2026-01-29,Dec/2025,,,,,dev,False,
+SNDK,2026-01-29,Dec/2025,,,,,dev,False,
+WDC,2026-01-29,Dec/2025,,,,,dev,False,
+CVX,2026-01-30,Dec/2025,,,,,dev,False,
+PLTR,2026-02-02,Dec/2025,,,,,dev,True,4842421.902326333
+TWST,2026-02-02,Dec/2025,,,,,dev,False,
+AMD,2026-02-03,Dec/2025,,,,,dev,True,2739722.145220666
+LITE,2026-02-03,Dec/2025,2026-02-03 21:03:00+00:00,q4@2026-02-03T21:03:00+00:00,Lumentum Announces Second Quarter of Fiscal Year 2026 Financial Results,W1,dev,False,
+TTWO,2026-02-03,Dec/2025,,,,,dev,False,
+ARM,2026-02-04,Dec/2025,,,,,dev,False,
+GOOGL,2026-02-04,Dec/2025,2026-02-04 18:01:00+00:00,q4@2026-02-04T18:01:00+00:00,Alphabet Announces Fourth Quarter 2025 and Fiscal Year Results,RTH,dev,True,7563179.249177665
+LLY,2026-02-04,Dec/2025,,,,,dev,False,
+QCOM,2026-02-04,Dec/2025,,,,,dev,False,
+SNAP,2026-02-04,Dec/2025,2026-02-04 21:10:00+00:00,q4@2026-02-04T21:10:00+00:00,Snap Inc. Announces Fourth Quarter and Full Year 2025 Financial Results,W1,dev,False,
+AMZN,2026-02-05,Dec/2025,2026-02-05 21:01:00+00:00,q4@2026-02-05T21:01:00+00:00;rss@2026-02-05T21:01:00+00:00,Amazon.com Announces Fourth Quarter Results,W1,dev,True,4211556.405382
+BE,2026-02-05,Dec/2025,2026-02-05 21:20:00+00:00,q4@2026-02-05T21:20:00+00:00,Bloom Energy Reports Fourth Quarter and Full Year 2025 Financial Results with Record Full Year Revenues,W1,dev,False,
+ICE,2026-02-05,Dec/2025,2026-02-05 12:30:00+00:00,q4@2026-02-05T12:30:00+00:00,Intercontinental Exchange Reports Strong Full Year 2025 Results,W3,dev,False,
+IREN,2026-02-05,Dec/2025,,,,,dev,False,
+MSTR,2026-02-05,Dec/2025,,,,,dev,True,8067886.056098999
+RDDT,2026-02-05,Dec/2025,2026-02-05 21:06:00+00:00,q4@2026-02-05T21:06:00+00:00,Reddit Reports Fourth Quarter and Full Year 2025 Results; Announces $1 Billion Share Repurchase Program,W1,dev,False,
+HOOD,2026-02-10,Dec/2025,,,,,dev,True,9608346.586334469
+NET,2026-02-10,Dec/2025,2026-02-10 21:15:00+00:00,q4@2026-02-10T21:15:00+00:00,Cloudflare Announces Fourth Quarter and Fiscal Year 2025 Financial Results,W1,dev,False,
+AMAT,2026-02-12,Jan/2026,,,,,dev,False,
+COIN,2026-02-12,Dec/2025,,,,,dev,True,6038590.762113
+NBIS,2026-02-12,Dec/2025,,,,,dev,False,
+RIVN,2026-02-12,Dec/2025,,,,,dev,False,
+MRNA,2026-02-13,Dec/2025,,,,,dev,False,
+PANW,2026-02-17,Jan/2026,,,,,dev,False,
+BABA,2026-02-19,Dec/2025,,,,,dev,True,1089261.7042133333
+MELI,2026-02-19,Dec/2025,,,,,dev,False,
+NU,2026-02-19,Dec/2025,,,,,dev,False,
+USAR,2026-02-19,Dec/2025,,,,,dev,False,
+HIMS,2026-02-23,Dec/2025,2026-02-23 21:05:00+00:00,q4@2026-02-23T21:05:00+00:00,"Hims & Hers Health, Inc. Reports Fourth Quarter and Full Year 2025 Financial Results",W1,dev,False,
+MELI,2026-02-24,Dec/2025,,,,,dev,False,
+CRCL,2026-02-25,Dec/2025,2026-02-25 11:25:00+00:00,q4@2026-02-25T11:25:00+00:00,Circle Reports Fourth Quarter and Full Fiscal Year 2025 Financial Results,W3,dev,True,2809966.579702132
+NU,2026-02-25,Dec/2025,,,,,dev,False,
+NVDA,2026-02-25,Jan/2026,2026-02-25 21:31:00+00:00,q4@2026-02-25T21:31:00+00:00,NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026,W1,dev,True,16961231.764296
+AAOI,2026-02-26,Dec/2025,,,,,dev,False,
+CRWV,2026-02-26,Dec/2025,2026-02-26 21:07:00+00:00,q4@2026-02-26T21:07:00+00:00,CoreWeave Reports Strong Fourth Quarter and Fiscal Year 2025 Results,W1,dev,False,715383.074803
+DELL,2026-02-26,Jan/2026,,,,,dev,False,
+RKLB,2026-02-26,Dec/2025,,,,,dev,False,
+CRWD,2026-03-03,Jan/2026,,,,,dev,False,
+AVGO,2026-03-04,Jan/2026,,,,,dev,False,
+COST,2026-03-05,Feb/2026,,,,,dev,False,
+MRVL,2026-03-05,Jan/2026,,,,,dev,False,
+ORCL,2026-03-10,Feb/2026,2026-03-10 20:05:00+00:00,q4@2026-03-10T20:05:00+00:00,Oracle Announces Fiscal Year 2026 Third Quarter Financial Results,W1,dev,True,2543644.405457333
+MU,2026-03-18,Feb/2026,2026-03-18 20:01:00+00:00,q4@2026-03-18T20:01:00+00:00,"Micron Technology, Inc. Reports Results for the Second Quarter of Fiscal 2026",W1,dev,True,10356650.083111666
+ACN,2026-03-19,Feb/2026,,,,,dev,False,
+BABA,2026-03-19,Dec/2025,,,,,dev,True,2369114.041864666
+GME,2026-03-24,Jan/2026,2026-03-24 20:02:00+00:00,q4@2026-03-24T20:02:00+00:00,GameStop Reports Fourth Quarter and Fiscal Year 2025 Results,W1,dev,False,
+USAR,2026-03-30,Dec/2025,,,,,dev,True,1174622.5624799998
+BMNR,2026-04-14,Feb/2026,,,,,dev,False,
+ASML,2026-04-15,Mar/2026,,,,,dev,False,
+NFLX,2026-04-16,Mar/2026,,,,,dev,True,1320220.448651933
+TSM,2026-04-16,Mar/2026,,,,,dev,True,1524459.647029
+GEV,2026-04-22,Mar/2026,,,,,dev,False,
+IBM,2026-04-22,Mar/2026,,,,,dev,False,
+LRCX,2026-04-22,Mar/2026,,,,,dev,False,
+NOW,2026-04-22,Mar/2026,2026-04-22 20:10:00+00:00,q4@2026-04-22T20:10:00+00:00,ServiceNow Reports First Quarter 2026 Financial Results,W1,dev,False,
+TSLA,2026-04-22,Mar/2026,,,,,dev,True,19722527.876004
+INTC,2026-04-23,Mar/2026,,,,,dev,True,8563424.513329333
+NOK,2026-04-23,Mar/2026,,,,,dev,False,
+BE,2026-04-28,Mar/2026,2026-04-28 20:05:00+00:00,q4@2026-04-28T20:05:00+00:00,Bloom Energy Reports Record First Quarter 2026 Results and Raises Full Year 2026 Guidance,W1,dev,False,
+GLW,2026-04-28,Mar/2026,2026-04-28 11:01:00+00:00,q4@2026-04-28T11:01:00+00:00;rss@2026-04-28T11:01:00+00:00,Corning Announces Strong First-Quarter 2026 Financial Results (1),W3,dev,False,
+HOOD,2026-04-28,Mar/2026,,,,,dev,True,9527354.743569499
+STX,2026-04-28,Mar/2026,2026-04-28 20:05:00+00:00,q4@2026-04-28T20:05:00+00:00,Seagate Technology Reports Fiscal Third Quarter 2026 Financial Results,W1,dev,False,
+AMZN,2026-04-29,Mar/2026,2026-04-29 20:01:00+00:00,q4@2026-04-29T20:01:00+00:00;rss@2026-04-29T20:01:00+00:00,Amazon.com Announces First Quarter Results,W1,dev,True,4204548.432134001
+GOOGL,2026-04-29,Mar/2026,2026-04-29 17:01:00+00:00,rss@2026-04-29T17:01:00+00:00;q4@2026-04-29T17:01:00+00:00,Alphabet Announces First Quarter 2026 Results,RTH,dev,True,6553263.695469667
+META,2026-04-29,Mar/2026,2026-04-29 20:01:00+00:00,q4@2026-04-29T20:01:00+00:00,Meta Reports First Quarter 2026 Results,W1,dev,True,2728382.566964334
+MSFT,2026-04-29,Mar/2026,,,,,dev,True,4051164.5299390005
+QCOM,2026-04-29,Mar/2026,,,,,dev,False,
+UMC,2026-04-29,Mar/2026,,,,,dev,False,
+AAPL,2026-04-30,Mar/2026,,,,,dev,True,3248323.2681036666
+ICE,2026-04-30,Mar/2026,2026-04-30 11:30:00+00:00,q4@2026-04-30T11:30:00+00:00,Intercontinental Exchange Reports Record First Quarter 2026,W3,dev,False,
+LLY,2026-04-30,Mar/2026,,,,,dev,False,423219.34745663323
+RDDT,2026-04-30,Mar/2026,2026-04-30 20:07:00+00:00,q4@2026-04-30T20:07:00+00:00,Reddit Reports First Quarter 2026 Results,W1,dev,False,
+RIVN,2026-04-30,Mar/2026,,,,,dev,False,701927.8315353334
+SNDK,2026-04-30,Mar/2026,,,,,dev,True,20235084.237460993
+WDC,2026-04-30,Mar/2026,,,,,dev,False,
+CVX,2026-05-01,Mar/2026,,,,,dev,False,
+MRNA,2026-05-01,Mar/2026,,,,,dev,False,
+PLTR,2026-05-04,Mar/2026,,,,,dev,True,5277683.436839333
+TWST,2026-05-04,Mar/2026,,,,,dev,False,
+AMD,2026-05-05,Mar/2026,,,,,dev,True,4205970.240174334
+LITE,2026-05-05,Mar/2026,2026-05-05 20:03:00+00:00,q4@2026-05-05T20:03:00+00:00,Lumentum Announces Third Quarter of Fiscal Year 2026 Financial Results,W1,dev,False,
+MSTR,2026-05-05,Mar/2026,,,,,dev,True,9912692.873344665
+ARM,2026-05-06,Mar/2026,,,,,dev,False,
+SNAP,2026-05-06,Mar/2026,2026-05-06 20:10:00+00:00,q4@2026-05-06T20:10:00+00:00,Snap Inc. Announces First Quarter 2026 Financial Results,W1,dev,False,
+AAOI,2026-05-07,Mar/2026,,,,,dev,False,
+COIN,2026-05-07,Mar/2026,,,,,dev,True,6805082.919679
+CRWV,2026-05-07,Mar/2026,2026-05-07 20:07:00+00:00,q4@2026-05-07T20:07:00+00:00,CoreWeave Reports Strong First Quarter 2026 Results,W1,dev,True,2437085.546799333
+IREN,2026-05-07,Mar/2026,,,,,dev,False,
+MELI,2026-05-07,Mar/2026,,,,,dev,False,
+NET,2026-05-07,Mar/2026,2026-05-07 20:15:00+00:00,q4@2026-05-07T20:15:00+00:00,Cloudflare Announces First Quarter 2026 Financial Results,W1,dev,False,
+RKLB,2026-05-07,Mar/2026,,,,,dev,False,
+CRCL,2026-05-11,Mar/2026,2026-05-11 10:25:00+00:00,q4@2026-05-11T10:25:00+00:00,Circle Reports First Quarter 2026 Results,W3,dev,True,19793326.300942365
+HIMS,2026-05-11,Mar/2026,2026-05-11 20:05:00+00:00,q4@2026-05-11T20:05:00+00:00,"Hims & Hers Health, Inc. Reports First Quarter 2026 Financial Results",W1,dev,True,3672611.921058667
+BABA,2026-05-13,Mar/2026,,,,,dev,True,1894299.372542
+NBIS,2026-05-13,Mar/2026,,,,,dev,False,
+USAR,2026-05-13,Mar/2026,,,,,dev,True,1568062.664333333
+AMAT,2026-05-14,Apr/2026,,,,,dev,False,
+NU,2026-05-14,Mar/2026,,,,,dev,False,
+NVDA,2026-05-20,Apr/2026,2026-05-20 20:20:00+00:00,q4@2026-05-20T20:20:00+00:00,NVIDIA Announces Financial Results for First Quarter Fiscal 2027,W1,dev,True,42736886.19608
+TTWO,2026-05-21,Mar/2026,2026-05-21 20:05:00+00:00,rss@2026-05-21T20:05:00+00:00,"Take-Two Interactive Software, Inc. Reports Results for Fourth Quarter and Fiscal Year 2026",W1,dev,False,
+MRVL,2026-05-27,Apr/2026,,,,,dev,False,
+COST,2026-05-28,May/2026,,,,,dev,False,141568.58592153332
+DELL,2026-05-28,Apr/2026,,,,,dev,False,
+GME,2026-06-02,Apr/2026,,,,,dev,False,
+PANW,2026-06-02,Apr/2026,,,,,dev,False,
+AVGO,2026-06-03,Apr/2026,,,,,dev,False,
+CRWD,2026-06-03,Apr/2026,,,,,dev,False,
+ORCL,2026-06-10,May/2026,2026-06-10 20:05:00+00:00,q4@2026-06-10T20:05:00+00:00,Oracle Announces Record Q4 and FY 2026 Results Driven by Cloud Infrastructure & Cloud Applications,W1,dev,True,11630122.669941334
+ACN,2026-06-18,May/2026,,,,,dev,False,
+CBRS,2026-06-23,Mar/2026,,,,,dev,True,11467061.313343337
+MU,2026-06-24,May/2026,2026-06-24 20:01:00+00:00,q4@2026-06-24T20:01:00+00:00,"Micron Technology, Inc. Reports Record Results for the Third Quarter of Fiscal 2026",W1,dev,True,167617365.23777768
+BMNR,2026-07-14,May/2026,,,,,holdout,False,
+ASML,2026-07-15,Jun/2026,,,,,holdout,False,624690.8124266668
+NFLX,2026-07-16,Jun/2026,,,,,holdout,True,1342221.2963055999
+TSM,2026-07-16,Jun/2026,,,,,holdout,True,3752399.6373403342
+GEV,2026-07-22,Jun/2026,,,,,holdout,False,
+GOOGL,2026-07-22,Jun/2026,2026-07-22 17:01:00+00:00,rss@2026-07-22T17:01:00+00:00;q4@2026-07-22T17:01:00+00:00,Alphabet Announces Second Quarter 2026 Results,RTH,holdout,True,14846854.747030001
+IBM,2026-07-22,Jun/2026,,,,,holdout,True,4349024.826723333
+NOW,2026-07-22,Jun/2026,2026-07-22 20:10:00+00:00,q4@2026-07-22T20:10:00+00:00,ServiceNow Reports Second Quarter 2026 Financial Results,W1,holdout,False,748384.0364576668
+TSLA,2026-07-22,Jun/2026,,,,,holdout,True,18051157.569366
+INTC,2026-07-23,Jun/2026,2026-07-23 20:01:00+00:00,rss@2026-07-23T20:01:00+00:00,Intel Reports Second-Quarter 2026 Financial Results,W1,holdout,True,37244298.79631
+NOK,2026-07-23,Jun/2026,,,,,holdout,True,1814600.2969483333
+BE,2026-07-28,Jun/2026,2026-07-28 20:05:00+00:00,q4@2026-07-28T20:05:00+00:00,Bloom Energy Reports Record Second Quarter 2026 Financial Results and Raises Full Year 2026 Guidance,W1,holdout,True,2464195.63161
+GLW,2026-07-28,Jun/2026,,,,,holdout,False,
+STX,2026-07-28,Jun/2026,2026-07-28 20:05:00+00:00,q4@2026-07-28T20:05:00+00:00,Seagate Technology Reports Fiscal Fourth Quarter and Fiscal Year 2026 Financial Results,W1,holdout,False,
+ARM,2026-07-29,Jun/2026,,,,,holdout,True,2688740.8173133335
+HOOD,2026-07-29,Jun/2026,,,,,holdout,True,7090465.558126301
+LRCX,2026-07-29,Jun/2026,,,,,holdout,False,
+META,2026-07-29,Jun/2026,2026-07-29 20:01:00+00:00,q4@2026-07-29T20:01:00+00:00;rss@2026-07-29T20:01:00+00:00,Meta Reports Second Quarter 2026 Results,W1,holdout,True,25879107.45596467
+MSFT,2026-07-29,Jun/2026,,,,,holdout,True,16324538.823146667
+QCOM,2026-07-29,Jun/2026,,,,,holdout,True,1432446.7642433334
+SKHY,2026-07-29,Jun/2026,,,,,holdout,False,
+UMC,2026-07-29,Jun/2026,,,,,holdout,False,
+AAPL,2026-07-30,Jun/2026,,,,,holdout,True,23361746.414031666
+AMZN,2026-07-30,Jun/2026,2026-07-30 20:01:00+00:00,rss@2026-07-30T20:01:00+00:00;q4@2026-07-30T20:01:00+00:00,Amazon.com Announces Second Quarter Results,W1,holdout,True,9058978.811299
+COIN,2026-07-30,Jun/2026,,,,,holdout,True,4663225.612446333
+ICE,2026-07-30,Jun/2026,2026-07-30 11:30:00+00:00,q4@2026-07-30T11:30:00+00:00,Intercontinental Exchange Reports Second Quarter 2026,W3,holdout,False,
+MSTR,2026-07-30,Jun/2026,,,,,holdout,True,16030712.083386932
+RDDT,2026-07-30,Jun/2026,2026-07-30 20:07:00+00:00,q4@2026-07-30T20:07:00+00:00,Reddit Reports Second Quarter 2026 Results,W1,holdout,False,
+RIVN,2026-07-30,Jun/2026,,,,,holdout,False,964578.9562726667
+CVX,2026-07-31,Jun/2026,,,,,holdout,False,
+MRNA,2026-07-31,Jun/2026,,,,,holdout,False,
+PLTR,2026-08-03,Jun/2026,,,,,holdout,True,3219670.435953334
+SNAP,2026-08-03,Jun/2026,2026-08-03 20:10:00+00:00,q4@2026-08-03T20:10:00+00:00,Snap Inc. Announces Second Quarter 2026 Financial Results,W1,holdout,False,
+TWST,2026-08-03,Jun/2026,,,,,holdout,False,
+AMD,2026-08-04,Jun/2026,2026-08-04 20:15:00+00:00,rss@2026-08-04T20:15:00+00:00,AMD Reports Second Quarter 2026 Financial Results,W1,holdout,True,29310809.837704666
+SPCX,2026-08-04,Jun/2026,2026-08-04 20:05:00+00:00,q4@2026-08-04T20:05:00+00:00,SpaceX Reports Second Quarter 2026 Results,W1,holdout,True,152356976.39003667
+CRCL,2026-08-05,Jun/2026,2026-08-05 10:10:00+00:00,q4@2026-08-05T10:10:00+00:00,CIRCLE REPORTS SECOND QUARTER 2026 RESULTS,W3,holdout,True,29640052.290503893
+LLY,2026-08-05,Jun/2026,,,,,holdout,True,1353088.7398323333
+MELI,2026-08-05,Jun/2026,,,,,holdout,False,
+SNDK,2026-08-05,Jun/2026,,,,,holdout,True,345516305.67869
+WDC,2026-08-05,Jun/2026,,,,,holdout,True,1567324.299048667
+AAOI,2026-08-06,Jun/2026,,,,,holdout,False,
+NET,2026-08-06,Jun/2026,2026-08-06 20:15:00+00:00,q4@2026-08-06T20:15:00+00:00,Cloudflare Announces Second Quarter 2026 Financial Results,W1,holdout,False,
+TTWO,2026-08-07,Jun/2026,2026-08-07 11:30:00+00:00,rss@2026-08-07T11:30:00+00:00,"Take-Two Interactive Software, Inc. Reports Results for Fiscal First Quarter 2027",W3,holdout,False,
+HIMS,2026-08-10,Jun/2026,2026-08-10 20:05:00+00:00,rss@2026-08-10T20:05:00+00:00;q4@2026-08-10T20:05:00+00:00,"Hims &amp; Hers Health, Inc. Reports Second Quarter 2026 Financial Results",W1,holdout,True,1649142.0937663333
+RKLB,2026-08-10,Jun/2026,,,,,holdout,True,3055627.7235276676
+USAR,2026-08-10,Jun/2026,,,,,holdout,False,672442.252303
+CRWV,2026-08-11,Jun/2026,2026-08-11 20:10:00+00:00,q4@2026-08-11T20:10:00+00:00,CoreWeave Reports Strong Second Quarter 2026 Results,W1,holdout,True,5063333.250993667
+LITE,2026-08-11,Jun/2026,2026-08-11 20:03:00+00:00,rss@2026-08-11T20:03:00+00:00;q4@2026-08-11T20:03:00+00:00,Lumentum Announces Fourth Quarter and Full Fiscal Year 2026 Results,W1,holdout,True,5740541.845277666
+QNT,2026-08-11,Jun/2026,,,,,holdout,True,1562592.1796873333
+CBRS,2026-08-12,Jun/2026,,,,,holdout,True,13090328.679506669
+NBIS,2026-08-12,Jun/2026,,,,,holdout,True,20715933.481976673
+AMAT,2026-08-13,Jul/2026,,,,,holdout,False,830025.1983159999
+NU,2026-08-13,Jun/2026,,,,,holdout,False,
+BABA,2026-08-20,Jun/2026,,,,,holdout,True,2584877.1003213334
+CRWD,2026-08-26,Jul/2026,,,,,holdout,False,
+NVDA,2026-08-26,Jul/2026,2026-08-26 20:20:00+00:00,q4@2026-08-26T20:20:00+00:00,NVIDIA Announces Financial Results for Second Quarter Fiscal 2027,W1,holdout,True,57303472.265389994
+IREN,2026-08-27,Jun/2026,,,,,holdout,False,
+MRVL,2026-08-27,Jul/2026,,,,,holdout,True,23195604.633536663
+DELL,2026-09-01,Jul/2026,2026-09-01 20:05:00+00:00,rss@2026-09-01T20:05:00+00:00,Dell Technologies Delivers Second Quarter Fiscal 2027 Financial Results,W1,holdout,True,2772970.5714233327
+PANW,2026-09-01,Jul/2026,,,,,holdout,False,
+AVGO,2026-09-02,Jul/2026,,,,,holdout,True,1976478.3920933334
+GME,2026-09-08,Jul/2026,,,,,holdout,False,501502.0592276667
+ORCL,2026-09-10,Aug/2026,2026-09-10 20:10:00+00:00,q4@2026-09-10T20:10:00+00:00,Oracle Announces Q1 Results Driven by Triple Digit Growth in Cloud Infrastructure Revenues,W1,holdout,True,4444264.729315667
+COST,2026-09-24,Aug/2026,2026-09-24 20:15:00+00:00,q4@2026-09-24T20:15:00+00:00;rss@2026-09-24T20:15:00+00:00,Costco Wholesale Corporation Reports Fourth Quarter and Fiscal Year 2026 Operating Results,W1,holdout,False,202667.2809164
+MU,2026-09-30,Aug/2026,2026-09-30 20:01:00+00:00,q4@2026-09-30T20:01:00+00:00;rss@2026-09-30T20:01:00+00:00,"Micron Technology, Inc. Reports Record Fiscal Fourth-Quarter and Full-Year 2026 Results",W1,holdout,True,74658681.41972598
+ACN,2026-10-01,Aug/2026,,,,,holdout,False,
+ASML,2026-10-14,Sep/2026,,,,,holdout,False,535690.0026933334
+TSM,2026-10-15,Sep/2026,,,,,holdout,True,1695301.820165
+NFLX,2026-10-20,Sep/2026,,,,,holdout,True,1192197.3021711665
+SPCX,2026-10-20,Sep/2026,2026-10-20 04:00:00+00:00,q4@2026-10-20T04:00:00+00:00,SpaceX Reports Third Quarter 2026 Results,W2,holdout,True,72363745.95517333
+IBM,2026-10-21,Sep/2026,,,,,holdout,False,562598.1920900001
+LRCX,2026-10-21,Sep/2026,,,,,holdout,False,
+META,2026-10-21,Sep/2026,2026-10-21 20:01:00+00:00,rss@2026-10-21T20:01:00+00:00;q4@2026-10-21T20:01:00+00:00,Meta Reports Third Quarter 2026 Results,W1,holdout,True,51607534.607516326
+TSLA,2026-10-21,Sep/2026,,,,,holdout,True,35381115.26217099
+BE,2026-10-22,Sep/2026,2026-10-22 20:05:00+00:00,q4@2026-10-22T20:05:00+00:00;rss@2026-10-22T20:05:00+00:00,Bloom Energy Reports Record Third Quarter 2026 Financial Results and Raises Full Year 2026 Guidance,W1,holdout,True,3574953.09666
+NOK,2026-10-22,Sep/2026,,,,,holdout,False,642021.4846355998
+WDC,2026-10-22,Sep/2026,,,,,holdout,True,3403772.0662113335
+GLW,2026-10-27,Sep/2026,2026-10-27 11:01:00+00:00,q4@2026-10-27T11:01:00+00:00;rss@2026-10-27T11:01:00+00:00,Corning Delivers Outstanding Third-Quarter Results(1),W3,holdout,False,
+HOOD,2026-10-27,Sep/2026,,,,,holdout,True,9066798.3177446
+STX,2026-10-27,Sep/2026,2026-10-27 20:05:00+00:00,q4@2026-10-27T20:05:00+00:00,Seagate Technology Reports Fiscal First Quarter 2027 Financial Results,W1,holdout,False,
+GEV,2026-10-28,Sep/2026,,,,,holdout,False,148807.61882733332
+GOOGL,2026-10-28,Sep/2026,2026-10-28 17:01:00+00:00,rss@2026-10-28T17:01:00+00:00;q4@2026-10-28T17:01:00+00:00,Alphabet Announces Third Quarter 2026 Results,RTH,holdout,True,40069847.13247233
+MSFT,2026-10-28,Sep/2026,,,,,holdout,True,14250807.356407335
+NOW,2026-10-28,Sep/2026,2026-10-28 20:10:00+00:00,q4@2026-10-28T20:10:00+00:00,ServiceNow Reports Third Quarter 2026 Financial Results,W1,holdout,False,343044.84099333343
+SKHY,2026-10-28,Sep/2026,,,,,holdout,True,68934190.22057666
+UMC,2026-10-28,Sep/2026,,,,,holdout,False,
+AMZN,2026-10-29,Sep/2026,2026-10-29 20:01:00+00:00,q4@2026-10-29T20:01:00+00:00;rss@2026-10-29T20:01:00+00:00,Amazon.com Announces Third Quarter Results,W1,holdout,True,12438620.626103003
+COIN,2026-10-29,Sep/2026,,,,,holdout,True,4760431.416428667
+ICE,2026-10-29,Sep/2026,2026-10-29 11:30:00+00:00,q4@2026-10-29T11:30:00+00:00;rss@2026-10-29T11:30:00+00:00,Intercontinental Exchange Reports Third Quarter 2026,W3,holdout,False,
+INTC,2026-10-29,Sep/2026,2026-10-29 20:01:00+00:00,rss@2026-10-29T20:01:00+00:00,Intel Reports Third-Quarter 2026 Financial Results,W1,holdout,True,38512211.042907335
+LLY,2026-10-29,Sep/2026,,,,,holdout,True,1081220.4930663332
+MSTR,2026-10-29,Sep/2026,,,,,holdout,True,14580190.353008
+RDDT,2026-10-29,Sep/2026,2026-10-29 20:07:00+00:00,q4@2026-10-29T20:07:00+00:00,Reddit Reports Third Quarter 2026 Results,W1,holdout,False,186386.45451999997
+RIVN,2026-10-29,Sep/2026,,,,,holdout,False,344668.0241763332
+SNDK,2026-10-29,Sep/2026,,,,,holdout,True,131691248.34104666
+CVX,2026-10-30,Sep/2026,,,,,holdout,False,293151.55217333336
+AAPL,2026-11-02,Sep/2026,,,,,holdout,True,19259861.713114668
+LITE,2026-11-02,Sep/2026,2026-11-02 12:00:00+00:00,rss@2026-11-02T12:00:00+00:00;q4@2026-11-02T12:00:00+00:00,Lumentum Announces First Quarter of Fiscal Year 2027 Financial Results,W3,holdout,True,6189576.017717
+PLTR,2026-11-02,Sep/2026,,,,,holdout,True,4987052.759664333
+AMD,2026-11-03,Sep/2026,2026-11-03 21:15:00+00:00,rss@2026-11-03T21:15:00+00:00,AMD Reports Third Quarter 2026 Financial Results,W1,holdout,True,22428715.103144
+ARM,2026-11-04,Sep/2026,,,,,holdout,True,2352940.2789533334
+CRCL,2026-11-04,Sep/2026,2026-11-04 11:25:00+00:00,rss@2026-11-04T11:25:00+00:00;q4@2026-11-04T11:25:00+00:00,Circle Reports Third Quarter 2026 Results,W3,holdout,True,40139325.78870824
+MELI,2026-11-04,Sep/2026,,,,,holdout,False,
+QCOM,2026-11-04,Sep/2026,,,,,holdout,False,885082.33988
+SNAP,2026-11-04,Sep/2026,2026-11-04 21:10:00+00:00,q4@2026-11-04T21:10:00+00:00,Snap Inc. Announces Third Quarter 2026 Financial Results,W1,holdout,False,
+AAOI,2026-11-05,Sep/2026,,,,,holdout,True,3230001.284580667
+IREN,2026-11-05,Sep/2026,,,,,holdout,True,3534421.3214833336
+NET,2026-11-05,Sep/2026,2026-11-05 21:15:00+00:00,rss@2026-11-05T21:15:00+00:00;q4@2026-11-05T21:15:00+00:00,Cloudflare Announces Third Quarter 2026 Financial Results,W1,holdout,True,2242472.5683833337
+QNT,2026-11-05,Sep/2026,,,,,holdout,False,736195.4463983334
+MRNA,2026-11-06,Sep/2026,,,,,holdout,True,19394881.05708333
+HIMS,2026-11-09,Sep/2026,,,,,holdout,True,1449509.564149
+RKLB,2026-11-09,Sep/2026,,,,,holdout,True,7300311.663855333
+TTWO,2026-11-09,Sep/2026,,,,,holdout,False,
+USAR,2026-11-09,Sep/2026,,,,,holdout,False,878632.7157159334
+CRWV,2026-11-10,Sep/2026,,,,,future,True,21592286.635262
+AMAT,2026-11-12,Oct/2026,,,,,future,True,1344739.2450600003
+CBRS,2026-11-12,Sep/2026,,,,,future,True,13435914.344155356
+NBIS,2026-11-12,Sep/2026,,,,,future,True,25652685.2825
+NU,2026-11-12,Sep/2026,,,,,future,False,
+TWST,2026-11-12,Sep/2026,,,,,future,False,58892.00847142857
+NVDA,2026-11-17,Oct/2026,,,,,future,True,95539193.42428477
+PANW,2026-11-18,Oct/2026,,,,,future,False,
+BABA,2026-11-24,Sep/2026,,,,,future,True,3069609.439725
+DELL,2026-11-24,Oct/2026,,,,,future,True,3634316.179825
+CRWD,2026-12-01,Oct/2026,,,,,future,True,1091665.2631222222
+MRVL,2026-12-01,Oct/2026,,,,,future,True,20824488.279966667
+GME,2026-12-08,Oct/2026,,,,,future,False,114169.382155
+ORCL,2026-12-09,Nov/2026,,,,,future,False,732878.6393599999
+AVGO,2026-12-10,Oct/2026,,,,,future,False,
+COST,2026-12-10,Nov/2026,,,,,future,False,

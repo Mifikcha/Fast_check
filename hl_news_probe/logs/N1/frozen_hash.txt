@@ -1,0 +1,3 @@
+aebf3246f9c412dd9fdc82b40328c654946d0b2f8d392af23047d1979ec67c2e *configs/stageN1_frozen.yaml
+a8c437f9acfade7c62bdb1dcd0e7ee9801c8501df6005e8eaee8e5ac87b7bc42 *data/ref/universe_stocks.txt
+frozen_utc=2026-11-09T04:26:25Z
