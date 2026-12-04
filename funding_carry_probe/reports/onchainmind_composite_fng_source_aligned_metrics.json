@@ -1,0 +1,322 @@
+[
+  {
+    "variant": "primary_sma60_smoothed_exit_next_open",
+    "smoothing": "sma",
+    "exit": "smoothed",
+    "fill": "next UTC daily open",
+    "delay_days": 1,
+    "full": {
+      "start": "2019-01-01",
+      "end": "2026-11-19",
+      "days": 2880,
+      "total_return": 12.306546051810804,
+      "cagr": 0.38869464673287535,
+      "ann_vol": 0.37181068050166916,
+      "sharpe_vs_cash": 0.9454378594205538,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 15.304997530074218,
+      "buy_hold_cagr": 0.4249625670407793,
+      "alpha_cagr_vs_buy_hold": -0.036267920307903934,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.3575592164321545,
+        0.3282293439512415
+      ],
+      "trade_actions": 14,
+      "round_trips": 6
+    },
+    "dev": {
+      "start": "2019-01-01",
+      "end": "2023-12-31",
+      "days": 1826,
+      "total_return": 5.278834979062993,
+      "cagr": 0.4443921262476713,
+      "ann_vol": 0.4037033109412475,
+      "sharpe_vs_cash": 1.0035670963359682,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 10.135638928245998,
+      "buy_hold_cagr": 0.6198933171664236,
+      "alpha_cagr_vs_buy_hold": -0.17550119091875227,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.5855858038789167,
+        0.3548100119120212
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    },
+    "oos": {
+      "start": "2024-01-01",
+      "end": "2026-11-19",
+      "days": 1054,
+      "total_return": 1.0283212222394957,
+      "cagr": 0.27801314377689224,
+      "ann_vol": 0.3080795895349257,
+      "sharpe_vs_cash": 0.7901569218877209,
+      "max_drawdown": -0.28524176493481856,
+      "buy_hold_total_return": 0.40138046497408886,
+      "buy_hold_cagr": 0.1241786374669378,
+      "alpha_cagr_vs_buy_hold": 0.15383450630995443,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.24751661688546578,
+        0.5305029845776797
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    }
+  },
+  {
+    "variant": "sma60_raw_exit_next_open",
+    "smoothing": "sma",
+    "exit": "raw",
+    "fill": "next_open",
+    "delay_days": 1,
+    "full": {
+      "start": "2019-01-01",
+      "end": "2026-11-19",
+      "days": 2880,
+      "total_return": 1.276202703168575,
+      "cagr": 0.109987960221128,
+      "ann_vol": 0.16221648881439404,
+      "sharpe_vs_cash": 0.4230638374349209,
+      "max_drawdown": -0.18162409601800344,
+      "buy_hold_total_return": 15.304997530074218,
+      "buy_hold_cagr": 0.4249625670407793,
+      "alpha_cagr_vs_buy_hold": -0.3149746068196513,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.6733590054498786,
+        0.18634087712602002
+      ],
+      "trade_actions": 14,
+      "round_trips": 7
+    },
+    "dev": {
+      "start": "2019-01-01",
+      "end": "2023-12-31",
+      "days": 1826,
+      "total_return": 0.5711550006289208,
+      "cagr": 0.09463841654593419,
+      "ann_vol": 0.1441259047493488,
+      "sharpe_vs_cash": 0.3611289425427231,
+      "max_drawdown": -0.18162409601800344,
+      "buy_hold_total_return": 10.135638928245998,
+      "buy_hold_cagr": 0.6198933171664236,
+      "alpha_cagr_vs_buy_hold": -0.5252549006204894,
+      "alpha_log_return_bootstrap_95pct": [
+        -1.002074913209419,
+        0.21932780940420948
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    },
+    "oos": {
+      "start": "2024-01-01",
+      "end": "2026-11-19",
+      "days": 1054,
+      "total_return": 0.3865718058913006,
+      "cagr": 0.12004376859835109,
+      "ann_vol": 0.18783930857420406,
+      "sharpe_vs_cash": 0.436182171127977,
+      "max_drawdown": -0.13346402208400454,
+      "buy_hold_total_return": 0.40138046497408886,
+      "buy_hold_cagr": 0.1241786374669378,
+      "alpha_cagr_vs_buy_hold": -0.004134868868586716,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.5178459286947362,
+        0.5168884599374273
+      ],
+      "trade_actions": 7,
+      "round_trips": 4
+    }
+  },
+  {
+    "variant": "ema60_smoothed_exit_next_open",
+    "smoothing": "ema",
+    "exit": "smoothed",
+    "fill": "next_open",
+    "delay_days": 1,
+    "full": {
+      "start": "2019-01-01",
+      "end": "2026-11-19",
+      "days": 2880,
+      "total_return": 14.474132033804306,
+      "cagr": 0.41553868886121226,
+      "ann_vol": 0.3666122452625196,
+      "sharpe_vs_cash": 1.0057901334880461,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 15.304997530074218,
+      "buy_hold_cagr": 0.4249625670407793,
+      "alpha_cagr_vs_buy_hold": -0.009423878179567025,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.3389023415938288,
+        0.3417018356532849
+      ],
+      "trade_actions": 14,
+      "round_trips": 6
+    },
+    "dev": {
+      "start": "2019-01-01",
+      "end": "2023-12-31",
+      "days": 1826,
+      "total_return": 6.905119153345572,
+      "cagr": 0.5125323957397503,
+      "ann_vol": 0.39670352818203736,
+      "sharpe_vs_cash": 1.1303897171885198,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 10.135638928245998,
+      "buy_hold_cagr": 0.6198933171664236,
+      "alpha_cagr_vs_buy_hold": -0.1073609214266733,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.5376222192375327,
+        0.4031686446122843
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    },
+    "oos": {
+      "start": "2024-01-01",
+      "end": "2026-11-19",
+      "days": 1054,
+      "total_return": 0.873476889467854,
+      "cagr": 0.2432900716069748,
+      "ann_vol": 0.3067216462679586,
+      "sharpe_vs_cash": 0.7024828166644063,
+      "max_drawdown": -0.2852417649348187,
+      "buy_hold_total_return": 0.40138046497408886,
+      "buy_hold_cagr": 0.1241786374669378,
+      "alpha_cagr_vs_buy_hold": 0.119111434140037,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.28434057905756366,
+        0.5123732624492184
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    }
+  },
+  {
+    "variant": "sma60_smoothed_exit_two_day_open",
+    "smoothing": "sma",
+    "exit": "smoothed",
+    "fill": "next_open",
+    "delay_days": 2,
+    "full": {
+      "start": "2019-01-01",
+      "end": "2026-11-19",
+      "days": 2880,
+      "total_return": 12.411633421816594,
+      "cagr": 0.39008123635232694,
+      "ann_vol": 0.371963409537558,
+      "sharpe_vs_cash": 0.9478871343851735,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 15.304997530074218,
+      "buy_hold_cagr": 0.4249625670407793,
+      "alpha_cagr_vs_buy_hold": -0.03488133068845234,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.3565984259838098,
+        0.327044528520537
+      ],
+      "trade_actions": 14,
+      "round_trips": 6
+    },
+    "dev": {
+      "start": "2019-01-01",
+      "end": "2023-12-31",
+      "days": 1826,
+      "total_return": 5.370963611157561,
+      "cagr": 0.44860903639612326,
+      "ann_vol": 0.4040103679516477,
+      "sharpe_vs_cash": 1.0103252104814833,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 10.135638928245998,
+      "buy_hold_cagr": 0.6198933171664236,
+      "alpha_cagr_vs_buy_hold": -0.17128428077030033,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.5827254842313245,
+        0.3584180175241699
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    },
+    "oos": {
+      "start": "2024-01-01",
+      "end": "2026-11-19",
+      "days": 1054,
+      "total_return": 1.014777129011605,
+      "cagr": 0.2750465377259552,
+      "ann_vol": 0.307881104533826,
+      "sharpe_vs_cash": 0.7829344545581487,
+      "max_drawdown": -0.2852417649348188,
+      "buy_hold_total_return": 0.40138046497408886,
+      "buy_hold_cagr": 0.1241786374669378,
+      "alpha_cagr_vs_buy_hold": 0.15086790025901742,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.24434715857751235,
+        0.5273868202788742
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    }
+  },
+  {
+    "variant": "sma60_smoothed_exit_same_close_optimistic",
+    "smoothing": "sma",
+    "exit": "smoothed",
+    "fill": "same_close",
+    "delay_days": 0,
+    "full": {
+      "start": "2019-01-01",
+      "end": "2026-11-19",
+      "days": 2880,
+      "total_return": 12.304483857820161,
+      "cagr": 0.388667341311574,
+      "ann_vol": 0.3717720776987736,
+      "sharpe_vs_cash": 0.9454492490477797,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 15.304997530074218,
+      "buy_hold_cagr": 0.4249625670407793,
+      "alpha_cagr_vs_buy_hold": -0.036295225729205294,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.3575147172321737,
+        0.32824386405752143
+      ],
+      "trade_actions": 14,
+      "round_trips": 6
+    },
+    "dev": {
+      "start": "2019-01-01",
+      "end": "2023-12-31",
+      "days": 1826,
+      "total_return": 5.277860395544304,
+      "cagr": 0.4443472538348132,
+      "ann_vol": 0.40366273730213204,
+      "sharpe_vs_cash": 1.0035575020368293,
+      "max_drawdown": -0.5359790262519866,
+      "buy_hold_total_return": 10.135638928245998,
+      "buy_hold_cagr": 0.6198933171664236,
+      "alpha_cagr_vs_buy_hold": -0.17554606333161038,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.5855894418713005,
+        0.3547584593420562
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    },
+    "oos": {
+      "start": "2024-01-01",
+      "end": "2026-11-19",
+      "days": 1054,
+      "total_return": 1.0283217118511372,
+      "cagr": 0.2780132507838802,
+      "ann_vol": 0.30804434540429054,
+      "sharpe_vs_cash": 0.7902118604599428,
+      "max_drawdown": -0.2852417649348188,
+      "buy_hold_total_return": 0.40138046497408886,
+      "buy_hold_cagr": 0.1241786374669378,
+      "alpha_cagr_vs_buy_hold": 0.15383461331694237,
+      "alpha_log_return_bootstrap_95pct": [
+        -0.24739023781926328,
+        0.5303748270715636
+      ],
+      "trade_actions": 7,
+      "round_trips": 3
+    }
+  }
+]

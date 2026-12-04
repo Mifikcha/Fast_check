@@ -1,0 +1,20 @@
+{
+  "source": "E:\\All\\Acheba\\Hope_2\\Fast_test\\funding_carry_probe\\data\\raw\\spy_stocks_sample_2022H2.zip",
+  "source_dates": [
+    "2022-07-01",
+    "2022-12-30"
+  ],
+  "complete_sessions": 126,
+  "skipped_sessions": [
+    "2022-11-25"
+  ],
+  "tested_sessions": 112,
+  "first_test_date": "2022-07-22",
+  "last_test_date": "2022-12-30",
+  "trades": 104,
+  "dividend_dates": {
+    "2022-09-16": 1.596398,
+    "2022-12-16": 1.7814
+  },
+  "cost_bp_roundtrip": 0.24
+}

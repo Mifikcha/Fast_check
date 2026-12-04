@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "BTCUSDT",
+    "data_start": "2025-04-01 00:00:00+00:00",
+    "data_end": "2026-10-23 23:59:00+00:00",
+    "minutes": 822240,
+    "sessions": 409,
+    "tested_sessions": 395,
+    "funding_rows": 7210,
+    "trades": 568
+  },
+  {
+    "symbol": "ETHUSDT",
+    "data_start": "2025-04-01 00:00:00+00:00",
+    "data_end": "2026-10-23 23:59:00+00:00",
+    "minutes": 822240,
+    "sessions": 409,
+    "tested_sessions": 395,
+    "funding_rows": 6581,
+    "trades": 537
+  },
+  {
+    "symbol": "SOLUSDT",
+    "data_start": "2025-04-01 00:00:00+00:00",
+    "data_end": "2026-10-23 23:59:00+00:00",
+    "minutes": 822240,
+    "sessions": 409,
+    "tested_sessions": 395,
+    "funding_rows": 6188,
+    "trades": 551
+  }
+]

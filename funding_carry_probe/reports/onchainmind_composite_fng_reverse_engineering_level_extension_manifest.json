@@ -1,0 +1,8 @@
+{
+  "config_sha256": "c205626e2fe0176ffe3b4a86949a2b553ddf948e07f5da8ce79779edbc9f3398",
+  "input_fng_sha256": "4173f66caf5dd31f71f977276c22ca4a582c1786755f733a9dedb49df0f317f6",
+  "input_price_sha256": "189debb04346c12f1a505ba7a5b11df7f4502c0437f77cc58f798309e5290ae1",
+  "grid_rows": 19440,
+  "article_target_multiple": 39.2,
+  "not_a_validation": true
+}

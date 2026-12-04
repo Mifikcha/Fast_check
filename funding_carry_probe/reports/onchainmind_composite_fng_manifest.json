@@ -1,0 +1,11 @@
+{
+  "config_sha256": "d11a2e55ef7a2f2cf88e63fd6042b46c73e1b04abc332ed386cfb66b213d8cf1",
+  "fg_file": "E:\\All\\Acheba\\Hope_2\\Fast_test\\funding_carry_probe\\data\\raw\\onchainmind_fng_20261120.json",
+  "fg_sha256": "bed5f00945eadf3efb213555702324fbc8692089a288647ab8ed902dff91d512",
+  "price_file": "E:\\All\\Acheba\\Hope_2\\Fast_test\\funding_carry_probe\\data\\raw\\onchainmind_binance_spot_btcusdt_20261120.csv",
+  "price_sha256": "189debb04346c12f1a505ba7a5b11df7f4502c0437f77cc58f798309e5290ae1",
+  "rows": 2880,
+  "start": "2019-01-01 00:00:00+00:00",
+  "end": "2026-11-19 00:00:00+00:00",
+  "self_check": "passed"
+}

@@ -1,0 +1,42 @@
+# Source-aligned correction frozen before its P&L on 2026-11-20.
+# The published OCM September-2025 exit is produced by smoothed, not raw, Cadence.
+study:
+  name: onchainmind_composite_fng_source_aligned
+  output_stem: onchainmind_composite_fng_source_aligned
+  start: "2019-01-01"
+  end_exclusive: "2026-11-20"
+  dev_end: "2023-12-31"
+  seed: 20261120
+data:
+  fear_greed_url: "https://api.alternative.me/fng/?limit=0&format=json"
+  binance_spot_klines_url: "https://api.binance.com/api/v3/klines"
+  symbol: BTCUSDT
+  interval: 1d
+  missing_fear_greed_policy: "linear interpolate a single internal missing score; raw response remains immutable"
+signal:
+  cadence_lag_days: 90
+  smoothing_days: 60
+  smoothing_primary: sma
+  ema_filter_days: 200
+  fear_greed_min: 20
+  entry_cross: "smoothed cadence crosses from <= 0 to > 0"
+  exit_primary: "smoothed cadence < 0"
+execution:
+  instrument: spot
+  signal_time: "after UTC close of signal date"
+  primary_fill: "next UTC daily open"
+  primary_delay_days: 1
+  fee_bp_per_side: 10.0
+  slippage_bp_per_side: 2.0
+  close_terminal_position: true
+cash:
+  apr: 0.05
+sensitivities:
+  - {name: sma60_raw_exit_next_open, smoothing: sma, exit: raw, fill: next_open, delay_days: 1}
+  - {name: ema60_smoothed_exit_next_open, smoothing: ema, exit: smoothed, fill: next_open, delay_days: 1}
+  - {name: sma60_smoothed_exit_two_day_open, smoothing: sma, exit: smoothed, fill: next_open, delay_days: 2}
+  - {name: sma60_smoothed_exit_same_close_optimistic, smoothing: sma, exit: smoothed, fill: same_close, delay_days: 0}
+go_no_go:
+  oos_cagr_min: 0.05
+  oos_alpha_cagr_vs_buy_hold_min: 0.0
+  bootstrap_ci_alpha_log_return_lower_min: 0.0
