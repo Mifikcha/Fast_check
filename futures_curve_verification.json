@@ -1,0 +1,33 @@
+{
+  "futures_curve_probe.py": {
+    "sha256": "0a4f81a60c4855b620ae4900c644bf228123ad35fa3b117c1cfe2f95d334408e",
+    "syntax": "OK"
+  },
+  "futures_curve_diagnostics.py": {
+    "sha256": "859d8eb22a03e9550d84222c4e25e9091261cde1ba718cfe1809fe0ed1338522",
+    "syntax": "OK"
+  },
+  "futures_curve_report.py": {
+    "sha256": "17571a9a92d940a9a64436c0108c573196c441954c42d5917c455a2564a55fc5",
+    "syntax": "OK"
+  },
+  "raw_sha256_verified": 102,
+  "feature_dates": [
+    "2018-01-02",
+    "2025-12-31"
+  ],
+  "fly_mr_independent_cost_check": {
+    "gross_usd": 4326,
+    "sides": 464,
+    "cost_usd": 6960,
+    "net_usd": -2634
+  },
+  "all_main_fills_signal_delay": "OK",
+  "independent_ledgers": 9,
+  "report": {
+    "images_present": 8,
+    "characters": 45170,
+    "request_characters": 8538
+  },
+  "verification_code_sha256": "b3f896da6b032ad7230d875941a7b5e88e7bda2aa6fa2ea88f1e9a429c2d2cea"
+}
