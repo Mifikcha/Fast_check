@@ -1,0 +1,201 @@
+{
+  "reviewer": "independent subagent v2_e1",
+  "scope": "E3 decomposition, E4 SC/SPY execution and accounting, chronological boundaries; E1 rerun and raw-path cases",
+  "reviewed_sha256": {
+    "futures_curve_v2.py": "f7607a4f9ffbe34cb661a759039228020451d2fc2726e1e3cab7b430c973ba00",
+    "futures_curve_v2_e34.py": "fecb6346d1580d8acfe0900f0263055e0a77c7d7e462f3840e50ce9118bc257b",
+    "futures_curve_v2_e1.py": "f87bc62e05eb542cfc45d95783b5748b6e9641cd7cbc285b5ffeaef0a0d9ca76",
+    "futures_curve_v2_tests.py": "a7453ccbe5beb08a708e7c36be4ac46502b10f508ebbddd6f40d80470957ae08"
+  },
+  "confirmed_issues_fixed": [
+    {
+      "issue": "Daily builder allowed final-segment entry with cross-segment displayed exit",
+      "fix": "Require bounded(signal,entry,next-session exit)"
+    },
+    {
+      "issue": "NaN liquidity passed less-than threshold comparison",
+      "fix": "Require volume>=100 AND OI>=100"
+    },
+    {
+      "issue": "SPY hedge scaling could retain ETF when VX was rounded to zero",
+      "fix": "Choose integer VX count inside joint gross budget, derive ETF shares from retained VX, skip insufficient training"
+    },
+    {
+      "issue": "SPY episode reconstruction omitted distributions, borrow and actual exit equity fee",
+      "fix": "Episode net is sum of actual daily accounting, with reconciliation assertion"
+    },
+    {
+      "issue": "Fallback hedge maturity used current rank and subsequently inconsistent calendar/business-day units",
+      "fix": "Use actual previously held ID and shared business_days convention"
+    },
+    {
+      "issue": "VIX-close-based signals were timestamped at settlement",
+      "fix": "Conservative +15 minute signal availability timestamp"
+    },
+    {
+      "issue": "Futures cost headroom ignored ETF expenses",
+      "fix": "Core metrics subtract other_cost before dividing by VX contract sides"
+    },
+    {
+      "issue": "Fractional risk benchmark was not an integer execution backtest",
+      "fix": "Dev-only scale applied to actual integer benchmark target positions and full accounting"
+    },
+    {
+      "issue": "SC normalization remaining-business-day count truncated at data END for later expirations",
+      "fix": "Use shared business_days helper for exit threshold; final archive code SHA256 matches source."
+    },
+    {
+      "issue": "Benchmark provenance still described fractional execution",
+      "fix": "Final provenance describes the actual integer benchmark ledger."
+    },
+    {
+      "issue": "E3 baseline previously represented roll-down only through constant-maturity carry proxy",
+      "fix": "Both baseline and curvature model now explicitly include current-curve roll_down feature, using signal-date prices/spot and calendar interval only."
+    }
+  ],
+  "checks_run": [
+    {
+      "check": "futures_curve_v2_tests.py",
+      "result": "10 tests passed"
+    },
+    {
+      "check": "E1 frozen-core rerun",
+      "result": "all strategy metric cells exactly equal prior core run"
+    },
+    {
+      "check": "E1 original-run preservation",
+      "result": "futures_curve_v2_e1_intermediate_247bd10a0138.zip"
+    },
+    {
+      "check": "E1 independent raw source reconstruction",
+      "result": "three real decisions: dev2019-05-07, seen2023-02-21, new2026-01-20; criterion, identifiers, size, timestamps, prices, fees and net all pass"
+    },
+    {
+      "check": "Ridge source review",
+      "result": "training uses dev and bounded signal-entry-exit observations; no control outcomes detected in fitted targets"
+    },
+    {
+      "check": "E3 attribution source review",
+      "result": "discrete identity asserted and aggregate gross matched to executed short_front by segment"
+    },
+    {
+      "check": "Final E34 source and archive provenance",
+      "result": "ZIP integrity and SHA256 exact match; SC_normalize new net USD 8530.500000000055"
+    },
+    {
+      "check": "Explicit roll_down future-price/spot/CM mutation",
+      "result": "100x future futures prices,20x future spot and30x future CM values leave all earlier roll_down features identical."
+    }
+  ],
+  "limitations": [
+    "E3 tau0 observed VIX anchor is a representation assumption, not an executable future; spot close follows settlement. Decomposition identity is accounting and does not prove unique economic attribution.",
+    "Pure-futures interpolation cannot identify front-edge roll-down without extrapolation; preserve and report coverage.",
+    "Monthly blocks and nonoverlapping trades are not automatically statistically independent crisis episodes.",
+    "Dev-only risk scaling is capped and integer rounded; report realized volatility differences rather than claiming exact risk matching.",
+    "Daily settlements and unsynchronized opens remain price proxies, not verified executable multi-leg quotes.",
+    "Historical broker margin, impact, borrow availability and point-in-time price revisions are not reconstructed.",
+    "E1 roll-neighborhood concentration diagnostic joins E2 source-rank roll flags ex post; it is not an ex-ante trading filter.",
+    "roll_down uses the next source-session date as scheduled calendar metadata; actual future price or spot values are not used. Unexpected missing quote sessions would require an independently published calendar."
+  ],
+  "open_findings": [],
+  "late_correction_impact": {
+    "strategy": "SC_normalize",
+    "segment": "new",
+    "initial_net_usd": 6642.900000000049,
+    "corrected_net_usd": 8530.500000000055,
+    "delta_usd": 1887.6000000000058,
+    "reason": "Use remaining business days beyond sample END in normalization threshold",
+    "prior_preserved": "futures_curve_v2_e34_initial_results.zip"
+  },
+  "e1_roll_concentration_diagnostic": [
+    {
+      "segment": "dev",
+      "condition": "roll_day",
+      "trades": 0,
+      "net_usd": 0.0,
+      "all_trades": 14,
+      "all_net_usd": 15584.79999999999,
+      "matched_flags": 14
+    },
+    {
+      "segment": "dev",
+      "condition": "near_roll_1",
+      "trades": 0,
+      "net_usd": 0.0,
+      "all_trades": 14,
+      "all_net_usd": 15584.79999999999,
+      "matched_flags": 14
+    },
+    {
+      "segment": "dev",
+      "condition": "near_roll_5",
+      "trades": 5,
+      "net_usd": 6491.2999999999865,
+      "all_trades": 14,
+      "all_net_usd": 15584.79999999999,
+      "matched_flags": 14
+    },
+    {
+      "segment": "new",
+      "condition": "roll_day",
+      "trades": 0,
+      "net_usd": 0.0,
+      "all_trades": 4,
+      "all_net_usd": 5619.399999999996,
+      "matched_flags": 4
+    },
+    {
+      "segment": "new",
+      "condition": "near_roll_1",
+      "trades": 1,
+      "net_usd": 3719.599999999997,
+      "all_trades": 4,
+      "all_net_usd": 5619.399999999996,
+      "matched_flags": 4
+    },
+    {
+      "segment": "new",
+      "condition": "near_roll_5",
+      "trades": 3,
+      "net_usd": 3487.1999999999935,
+      "all_trades": 4,
+      "all_net_usd": 5619.399999999996,
+      "matched_flags": 4
+    },
+    {
+      "segment": "seen",
+      "condition": "roll_day",
+      "trades": 0,
+      "net_usd": 0.0,
+      "all_trades": 11,
+      "all_net_usd": 8034.7000000000235,
+      "matched_flags": 11
+    },
+    {
+      "segment": "seen",
+      "condition": "near_roll_1",
+      "trades": 1,
+      "net_usd": 547.4000000000078,
+      "all_trades": 11,
+      "all_net_usd": 8034.7000000000235,
+      "matched_flags": 11
+    },
+    {
+      "segment": "seen",
+      "condition": "near_roll_5",
+      "trades": 4,
+      "net_usd": -3974.9999999999864,
+      "all_trades": 11,
+      "all_net_usd": 8034.7000000000235,
+      "matched_flags": 11
+    }
+  ],
+  "roll_feature_correction": {
+    "prior_archive": "futures_curve_v2_e34_before_roll_feature.zip",
+    "new_risk_gate_net_usd": -3958.4000000000015,
+    "previous_risk_gate_net_usd": -9379.59999999998,
+    "new_short_front_net_usd": -7740.29999999999,
+    "net_delta_vs_short": 3781.8999999999887,
+    "timing": "Feature added after initial V2 run to satisfy explicit roll-down control; new2026 is not a fresh independent confirmation of this revision."
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "checked_utc_date": "2026-12-08",
+  "cboe_settlement_change": {
+    "confirmed": true,
+    "effective_trade_date": "2024-09-09",
+    "reference_id": "C2024072401",
+    "url": "https://cdn.cboe.com/resources/release_notes/2024/Update-CFE-Updates-VX-and-VXM-Futures-Daily-Settlement-Process.pdf",
+    "full_text_read": true,
+    "pages": [
+      1,
+      2
+    ],
+    "steps": [
+      "60-second simple-VX-trade VWAP, >=1trade and >=50contracts",
+      "60-second TWAP BBO midpoint, spread<=0.10 for>=50%interval",
+      "last two-sided BBO; unavailable for SIX nearest monthly contracts",
+      "DSP nearest expiration, earlierexpiry wins distance tie"
+    ],
+    "normal_time": "15:00 America/Chicago",
+    "TAS": "DSP sets TAS price; not proof orders can be entered after DSP known",
+    "caveat": "Implementation triangulated with CFTC filing p7 and currentrulebook amendmentnote; no F3-specific rule.",
+    "implementation_confirmation": {
+      "url": "https://www.cftc.gov/sites/default/files/filings/orgrules/24/09/rules0912245852.pdf",
+      "page": 7,
+      "finding": "Official CFE September12filing says updatedRule1202p implemented September9 2024; indexedprimarytextread, directPDFfetch403"
+    },
+    "original_vs_new": {
+      "filing_url": "https://cdn.cboe.com/resources/regulation/rule_filings/pending/2024/24-013-VX-Daily-Settlement-Price.pdf",
+      "full_pages_read": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        10,
+        11
+      ],
+      "old": "30second VWAP minimum1equivalentVXcontract includingVXM1/10weight; else lasttwosidedBBO; else nearestexpiryDSP; override",
+      "new": "60secondsminimum1simpletradeAND50contracts VXonly, newTWAP fallback; nearestexpiry rulesretained",
+      "caveat": "FilingJulyversion doesnotdescribe laternotice SIXnearestmonthlyrestriction; use updatedAugustnotice forimplementation details"
+    }
+  },
+  "papers": [
+    {
+      "title": "The VIX Futures Basis: Evidence and Trading Strategies",
+      "authors": "Simon & Campasano",
+      "journal_year": 2014,
+      "doi": "10.3905/jod.2014.21.3.054",
+      "full_text_read": "June27 2012 working paper, 41PDF pages, relevant pp7,11,14–17,19–20,24,29",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2094510",
+      "retrieved_mirror": "https://raw.githubusercontent.com/emintham/Papers/master/Simon%2CCampasano-%20The%20VIX%20Futures%20Basis%3A%20Evidence%20and%20Trading%20Strategies.pdf",
+      "rules": {
+        "contract": "nearest>=10 business days to settlement",
+        "daily_roll": "(F-front minus spotVIX)/businessdays_to_settlement",
+        "entry_short": ">0.10 VIXpoints/businessday",
+        "entry_long": "<-0.10 VIXpoints/businessday",
+        "baseline_hold_businessdays": 5,
+        "early_exit_short": "dailyroll<0.05",
+        "early_exit_long": "dailyroll>−0.05",
+        "hedge": "annual expanding fit ΔVX=β0+β1*ES_return_percent+β2*ES_return_percent*TTS; qES=−qVX*(β1+β2*TTS)*1000/(0.01*ES*50); fixedentryhedge",
+        "execution": "first synchronous quote after15:00CT with VXspread<=0.10, elseclosingBBO; pay bid/ask plusbrokerage",
+        "costs": "EShalfspread$6.25/side, brokerage$3/contractroundtrip, VXactualquotes",
+        "adaptation_limits": "daily nextday execution not original synchronousintraday; SPY not ES; integerlotrounding unlike original fractionalES; laterEFMA2013 max9dayversion mustnotmix"
+      }
+    },
+    {
+      "title": "Risk Premia and the VIX Term Structure",
+      "authors": "Travis L. Johnson",
+      "journal_year": 2017,
+      "doi": "10.1017/S0022109017000825",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2548050",
+      "author_site": "https://www.travislakejohnson.com/data.html",
+      "full_text_read": "Author-hosted final journal fullPDF retrieved; methods/results pp4–9,15–18 read; notallappendix",
+      "finding": "secondPC slope predicts variance-asset excessreturns; simpleVIX meanreversion does not exhaust riskpremiumforecast. Do not equate VIX-index maturitytermstructure with rankVXfutures",
+      "replication_limit": "requires 1–12monthVIX variance maturitytermstructure/options data; monthlyVX5points not exact",
+      "author_pdf": "https://www.travislakejohnson.com/pdfs/Johnson%20VIXTS%202017%20%28JFQA%29.pdf"
+    },
+    {
+      "title": "The VIX Premium",
+      "authors": "Ing-Haw Cheng",
+      "journal_year": 2019,
+      "doi": "10.1093/rfs/hhy062",
+      "url": "https://academic.oup.com/rfs/article/32/1/180/5017289?guestAccessKey=990507a1-0bd6-4d55-a47a-5ccdaa6b4955",
+      "author_code": "https://github.com/inghawcheng/vixpremium",
+      "full_text_read": "Full primary web sections1.2–1.3,5; appendix primary PDFavailable; not alltables independently read",
+      "formula": "VIXP=21/h*(F_t^T−forecast_spotVIX_t^T)",
+      "ARMA22_pre2004": {
+        "mean": 20.083,
+        "ar": [
+          1.651,
+          -0.654
+        ],
+        "ma": [
+          -0.714,
+          -0.064
+        ]
+      },
+      "roll": "lasttradingdaymonth switch fromnextmonth tosecondnextmonth; often34TD to13TD expiry",
+      "replication_limit": "forecast physicalVIX using pre2004train; genericbasis F−VIX is not samepremium"
+    },
+    {
+      "title": "VIX futures term structure and the expectations hypothesis",
+      "authors": "Ivan Oscar Asensio",
+      "journal_year": 2020,
+      "doi": "10.1080/14697688.2019.1684549",
+      "url": "https://repository.usfca.edu/fe/16/",
+      "full_text_read": "institutionalprimary abstract; PDF403 despite visible download; relevant publishertextfootnotes accessible",
+      "finding": "slope predictsdirection notmagnitude shortend; beta-neutral relativevalue spreads vsETNvolwriting; 32spreadvariants historical",
+      "replication_limit": "full strategyweights andsynchronousmarkethedge notverified; not claimreplication"
+    },
+    {
+      "title": "Short-Term VIX Futures",
+      "authors": "Guanglian Hu & Rui Liu",
+      "journal_year": 2026,
+      "doi": "10.1093/jjfinec/nbag027",
+      "url": "https://academic.oup.com/jfec/article/24/5/nbag027/9027850",
+      "full_text_read": "primaryfullweb sections2,controls/results excerpts; not complete modelappendix",
+      "data": "monthly+WEEKLY VX maturities<=42days;2015-07-23 through2021-12-31",
+      "finding": "dynamictermstructure latent factors2/3 predictdailyweeklyreturns; thirdfactor relatedrisk,riskaversion,OI",
+      "replication_limit": "V1onlymonthly>=10calendardays removesmuchshortsection; PCA onmonthlyVX notpaperdynamicmodel"
+    }
+  ],
+  "E5": {
+    "original_source": "https://conference.nber.org/confer/2016/CEMf16/Boons_Prado.pdf",
+    "pages_read": [
+      8,
+      11,
+      13,
+      14
+    ],
+    "original_rules": {
+      "hold": "monthly samecontract returns F_t+1^T/F_t^T−1; choose expirymonth strictly after t+2",
+      "basis": "F2/F1−1",
+      "momentum": "prod12(1+R1)−1",
+      "basis_momentum": "prod12(1+R1)−prod12(1+R2)",
+      "cross_section": "High4 minusLow4, equalweighted, compare nearby and spreading(R1−R2)",
+      "cost_author_example": "4.4bp effectivehalfspread; illustrativeannualturnover12*2*2*4.4=211.2bp, not guarantee modernSHFEexecution"
+    },
+    "data_candidates": [
+      {
+        "source": "SHFE official",
+        "url": "https://www.shfe.com.cn/reports/tradedata/datadownload/",
+        "api_js": "https://www.shfe.com.cn/images/api.js",
+        "daily_url_template": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kxYYYYMMDD.dat",
+        "verified_dates": [
+          "2022-12-30",
+          "2023-12-29",
+          "2024-12-31"
+        ],
+        "fields": [
+          "PRODUCTID",
+          "DELIVERYMONTH",
+          "SETTLEMENTPRICE",
+          "CLOSEPRICE",
+          "OPENPRICE",
+          "VOLUME",
+          "OPENINTEREST"
+        ],
+        "status": "HTTP200 actualindividualcontracts; Chinaadaptation, notoriginalUSsample",
+        "price": "free noauthentication",
+        "expiry_metadata": "https://www.shfe.com.cn/data/busiparamdata/future/ContractBaseInfoYYYYMMDD.dat"
+      },
+      {
+        "source": "CME DataMine",
+        "url": "https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html",
+        "status": "login/APIid/licensing required; noaccountcreated",
+        "price": "FAQ lists ongoingEndMarketSummary$105/month,$105/DCM/month,or$2100/month; historicalbulkquote dependsdatasetperiod; not price estimate for thisstudy"
+      },
+      {
+        "source": "Databento",
+        "url": "https://databento.com/pricing/",
+        "docs": "https://www.databento.tech/docs/quickstart?lang=python",
+        "status": "APIkey/signuprequired; noaccountcreated",
+        "price": "historicalusagebased; advertised$125newaccountcredits; get_cost estimatorbeforepurchase; not assume datasetfree"
+      },
+      {
+        "source": "HistoricalFuturesData",
+        "url": "https://historicalfuturesdata.com/en/pricing",
+        "status": "accountrequired forfreedaily; claims percontract; datasetquality notverified",
+        "price": "freeCME/COMEXdailywithaccount; Standard$59Everything$129one-time list; no purchase"
+      },
+      {
+        "source": "MOEX ISS",
+        "url": "https://www.moex.com/a8531",
+        "status": "free delayedindividualhistorical API; limitedcommoditycrosssection/russianmarketlimits; differentoriginalUSuniverse"
+      }
+    ],
+    "multipliers_source": {
+      "url": "https://www.shfe.com.cn/eng/reports/StatisticalData/DailyData/",
+      "date": "2026-12-07",
+      "multipliers": {
+        "cu": 5,
+        "al": 5,
+        "zn": 5,
+        "pb": 5,
+        "ni": 1,
+        "sn": 1,
+        "au": 1000,
+        "ag": 15,
+        "rb": 10,
+        "hc": 10,
+        "ru": 10,
+        "bu": 10
+      },
+      "quote_currency": "CNY",
+      "historical_crosscheck": "https://www.shfe.com.cn/upload/20180502/1525244776532.pdf p3 confirms sameunits forselected12 throughout2018; fuel oil omittedbecausehistoricalunitsdiffer"
+    }
+  }
+}

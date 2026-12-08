@@ -1,0 +1,78 @@
+{
+  "decisions": [
+    {
+      "experiment": "E1",
+      "verdict": "CONDITIONAL GO",
+      "confirmation": "INSUFFICIENT DATA",
+      "reason": "positive primary rule on seen and new, cost reserve and leave-one-crisis-out; short-only spread beta and settlement execution unresolved",
+      "evidence": {
+        "new_net_usd": 5619.399999999996,
+        "new_breakeven": 190.60624999999987,
+        "new_crises": 4,
+        "new_loeo_min": 1899.7999999999988
+      },
+      "next_test": "Lock the same shock rule; synchronized executable legs, measured spread/fees, at least frozen minimum new independent crises; ordinary and beta hedge reported together; reject if net or LOEO loses after costs."
+    },
+    {
+      "experiment": "E2",
+      "verdict": "NO GO",
+      "reason": "even unattainable matched-factor fractional ceiling has insufficient per-side cost reserve",
+      "evidence": {
+        "best_ceiling_breakeven_usd_side": 10.845240723817328
+      },
+      "next_test": "Close daily F2/F3 monetization; do not purchase intraday solely on these correlations."
+    },
+    {
+      "experiment": "E3",
+      "verdict": "NO GO",
+      "reason": "tested deformation gate remains unprofitable on new data; loss reduction alone is insufficient economic continuation evidence",
+      "evidence": {
+        "new_gate_net": -3958.4000000000015,
+        "new_short_net": -7740.29999999999,
+        "incremental_net": 3781.8999999999887
+      },
+      "next_test": "Keep decomposition as an attribution tool; no further model expansion on the tested risk gate. Spot-anchor boundary model must not be presented as unique roll-down."
+    },
+    {
+      "experiment": "E4",
+      "verdict": "NO GO",
+      "original_replication": "NOT TESTED",
+      "reason": "daily literature adaptations fail robust profit criterion; exact intraday/options-based papers remain unreplicated",
+      "evidence": {
+        "normalize_new_net": 8530.500000000055,
+        "normalize_new_loeo": -3703.8999999999432
+      },
+      "next_test": "Do not select the profitable 2026 Ridge year as a validated strategy; require a new locked period and crisis-robust, risk-matched incremental P&L before allocation."
+    },
+    {
+      "experiment": "E5",
+      "verdict": "NO GO",
+      "scope": "SHFE adaptation only",
+      "original_US": "NOT TESTED",
+      "reason": "both BM12 baskets on new SHFE months lose before costs",
+      "evidence": [
+        {
+          "basket": "nearby",
+          "gross_cny": -288355.0,
+          "net_cny": -369125.1950000001,
+          "execution_complete": true
+        },
+        {
+          "basket": "spreading",
+          "gross_cny": -31915.0,
+          "net_cny": -105926.8698,
+          "execution_complete": true
+        }
+      ],
+      "next_test": "Original US replication requires individual-contract coverage and licensed access; no spending authorized, do not infer US failure from China."
+    }
+  ],
+  "criteria": {
+    "minimum_new_independent_episodes": 5,
+    "minimum_breakeven_usd_side": 30,
+    "positive_leave_one_episode_out": true,
+    "minimum_net_sharpe": 0.5
+  },
+  "scope": "No full-direction GO. Conditional continuation is a small specific E1 execution/independence test, not a multiyear commitment.",
+  "code_sha256": "4757412a1cf0d753e9760f9b020951ec00958c8f2af9ecd2506bbddac6062c65"
+}

@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "boundary_purge": true,
+    "future_mutation_does_not_change_factors": true,
+    "integer_gross_cap": true,
+    "fixed_id_roll_no_fake_return": true
+  },
+  "trim": {
+    "source_abs_cutoff": 0.16240719379243787,
+    "target_abs_cutoff": 0.14445888223244763,
+    "fit_segment": "dev",
+    "quantile": 0.995
+  },
+  "portfolio": {
+    "target": "F3 minus beta3 times mean return of other four same-ID contracts",
+    "beta3_loo": 0.8922821705799823,
+    "ideal_dollar_weights": [
+      -0.22307054264499557,
+      -0.22307054264499557,
+      1.0,
+      -0.22307054264499557,
+      -0.22307054264499557
+    ],
+    "integer_sizing": "round known-signal-price dollar exposures; cap gross; report residual hedge error",
+    "factor": "dev-regression mean-of-five market loadings; USD exposure not claimed exactly zero",
+    "independent_units": "21-session accounting blocks, not proven independent episodes",
+    "intraday": "not available; next-open prices are nonsynchronous first-trade diagnostics, not simultaneous executable leg quotes"
+  },
+  "images": [
+    "2026-12-08 futures_curve_v2_e2_lags.png",
+    "2026-12-08 futures_curve_v2_e2_methods.png",
+    "2026-12-08 futures_curve_v2_e2_delay.png",
+    "2026-12-08 futures_curve_v2_e2_ceiling.png"
+  ],
+  "source_code_sha256": "1a840c930ca33f28de2b17d8d380f65a5a00a1ef88c8dba64a0cd7efe1d5f14f",
+  "core_code_sha256": "f7607a4f9ffbe34cb661a759039228020451d2fc2726e1e3cab7b430c973ba00",
+  "scope": "E2; full statistics retain same IDs, full future window within each segment; raw daily Open lacks exact synchronized timestamps",
+  "cboe_change_date": "2024-09-09",
+  "dev_is_in_sample": true,
+  "pair_excluded_factor": "mean of F1,F4,F5; excludes BOTH source F2 and target F3",
+  "fractional_ceiling": "fully netted coincident transactions; fractional legs are analytical, not executable lots"
+}

@@ -1,0 +1,10 @@
+{
+  "futures_curve_probe.py": "0a4f81a60c4855b620ae4900c644bf228123ad35fa3b117c1cfe2f95d334408e",
+  "futures_curve_diagnostics.py": "859d8eb22a03e9550d84222c4e25e9091261cde1ba718cfe1809fe0ed1338522",
+  "futures_curve_report.py": "17571a9a92d940a9a64436c0108c573196c441954c42d5917c455a2564a55fc5",
+  "futures_curve_verify.py": "b3f896da6b032ad7230d875941a7b5e88e7bda2aa6fa2ea88f1e9a429c2d2cea",
+  "futures_curve_raw.zip": "15dbe600fa1b1178d47af664eb5f930ef0b6d77d9bfcfa2616c234214ea9217f",
+  "futures_curve_results.zip": "51f3a112c9e180931c741c3179f3b641b1835d1de8cbeaa80697147ddf53102e",
+  "futures_curve_diagnostics.zip": "930ba877f97d3b5226166d9cf2f2a645fe53cf20a7666b0ef6dc9dc8ba244dcd",
+  "futures_curve_summary.json": "e100cee63351b3313c1420ac756ee28bf1be3cd3255cfcadebd6540810bdc5dc"
+}

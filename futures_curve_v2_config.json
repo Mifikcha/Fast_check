@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "frozen_before_results": "2026-12-08",
+  "segments": {"dev": ["2019-01-01", "2022-12-31"], "seen": ["2023-01-01", "2025-12-31"], "new": ["2026-01-01", "2026-12-07"]},
+  "capital_usd": 1000000, "target_gross_usd": 100000,
+  "costs_usd_contract_side": [0,5,15,30,60],
+  "margin_stress_usd_contract": 25000,
+  "minimum_days_to_expiry": 10,
+  "volume_min": 100, "oi_min": 100,
+  "constant_maturity_days": [30,60,90,120],
+  "event_z_window": 60, "event_z_threshold": 2,
+  "relative_shock_window": 5, "event_cluster_sessions": 21,
+  "event_fixed_hold_sessions": 5, "event_max_hold_sessions": 20,
+  "e2_lags_sessions": [1,2,3,5],
+  "ridge_penalty": 10,
+  "verdict": {"minimum_new_independent_episodes": 5,"minimum_breakeven_usd_side":30,"positive_leave_one_episode_out":true,"minimum_net_sharpe":0.5},
+  "notes": "V1 files immutable. All 2023-2025 hypotheses exploratory. New data not examined before this specification. Settlement is a price proxy, not guaranteed TAS execution. Margins are conservative stress assumptions, not reconstructed historical broker requirements."
+}
