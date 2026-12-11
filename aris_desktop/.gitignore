@@ -1,0 +1,9 @@
+local.json
+vendor/
+runs/
+.aris/
+*.lock
+*.stop
+STOP
+__pycache__/
+.pytest_cache/
