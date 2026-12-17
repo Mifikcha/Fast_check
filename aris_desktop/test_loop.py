@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 import subprocess
 import sys
@@ -9,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from research_loop import parse_control, parse_copied_reply, parse_human_summary, packet, relay_wire_message, safe_artifacts, validate_artifact_package, prepare_attachments, RunLock, approved_classic_request, CLASSIC_APP, Controller, budget_status, active_deadline, final_summary_reserve, chat_identity, remaining_compute_seconds, artifact_receipt_expectation, validate_artifact_receipt, terminate_process_tree, issue_execution_permit, consume_execution_permit, REQUIRED_SUPERVISOR_PROJECT_ID, REQUIRED_SUPERVISOR_CONVERSATION_ID
+from research_loop import parse_control, parse_copied_reply, parse_human_summary, packet, relay_wire_message, safe_artifacts, validate_artifact_package, prepare_attachments, RunLock, approved_classic_request, CLASSIC_APP, Controller, budget_status, active_deadline, final_summary_reserve, chat_identity, remaining_compute_seconds, artifact_receipt_expectation, validate_artifact_receipt, terminate_process_tree, run_managed_child, issue_execution_permit, consume_execution_permit, REQUIRED_SUPERVISOR_PROJECT_ID, REQUIRED_SUPERVISOR_CONVERSATION_ID
 import aris_science
 import research_loop
 import relay_smoke_test
@@ -23,6 +24,20 @@ def test_control_is_only_from_latest_assistant_and_bound_to_request():
     assert parse_control('ChatGPT сказал:\n'+packet(value)[:-20], 'r1') is None
     assert parse_control('Вы сказали:\n'+packet(value), 'r1') is None
     assert parse_control(text+'\nВы сказали:\nnew goal', 'r1') is None
+
+
+def test_supervisor_identity_accepts_new_thread_only_inside_saved_project():
+    controller=Controller.__new__(Controller)
+    controller.config={'supervisor_project_id':REQUIRED_SUPERVISOR_PROJECT_ID,
+        'supervisor_conversation_id':'6b1c201c-3b9c-83eb-b72c-525b0bd0dc24'}
+    controller.validate_supervisor_identity()
+    assert controller.supervisor_identity_matches({'url':
+        'https://chatgpt.com/g/'+REQUIRED_SUPERVISOR_PROJECT_ID+'/c/'+controller.config['supervisor_conversation_id']})
+    assert not controller.supervisor_identity_matches({'url':
+        'https://chatgpt.com/g/other-project/c/'+controller.config['supervisor_conversation_id']})
+    controller.config['supervisor_conversation_id']='invalid'
+    with pytest.raises(RuntimeError,match='identity mismatch'):
+        controller.validate_supervisor_identity()
 
 
 def test_control_accepts_markdown_escaped_app_history():
@@ -321,9 +336,16 @@ def test_resume_rejects_conflicting_rounds_and_expired_runs(monkeypatch,tmp_path
     assert controller.state['max_rounds']==12
     assert controller.state['absolute_deadline']==saved['absolute_deadline']
     assert controller.state['task_compute_used_seconds']==47.5
-    saved['science_deadline']=time.time()-1
+    terminal_state=controller.run('saved-research')
+    assert terminal_state['phase']=='technical_fix_required'
+    assert terminal_state['lifecycle_closed'] is True
+    expired_root=tmp_path/'expired-run-root'
+    expired_root.mkdir()
+    monkeypatch.setattr(research_loop,'ROOT',expired_root)
+    expired_saved=dict(saved,science_deadline=time.time()-1,phase='plan')
+    controller.rs=State(); controller.rs.value={'controller':expired_saved}
     with pytest.raises(TimeoutError,match='original deadline'):
-        controller.run('saved-research')
+        controller.run('expired-research')
     assert saved['task_compute_used_seconds']==47.5
 
 
@@ -814,6 +836,7 @@ def test_stop_runs_one_human_summary_phase_then_stays_terminal(monkeypatch,tmp_p
         def open(self): return {'url':f'https://chatgpt.com/g/{REQUIRED_SUPERVISOR_PROJECT_ID}-pvgus/c/{REQUIRED_SUPERVISOR_CONVERSATION_ID}','projectId':REQUIRED_SUPERVISOR_PROJECT_ID,'conversationId':REQUIRED_SUPERVISOR_CONVERSATION_ID,'text':transcript,'tree':'','draft':'','generating':False}
         def read(self): return self.open()
         def js(self,*args): self.sent+=1; raise AssertionError('The already delivered final request must not be sent twice')
+        def close(self,timeout=5): return None
     class State:
         value={'controller':{'goal':'goal','round':1,'max_rounds':12,'deadline':time.time()+600,
             'absolute_deadline':time.time()+600,'science_deadline':time.time()+300,'phase':'human_summary_pending',
@@ -826,14 +849,18 @@ def test_stop_runs_one_human_summary_phase_then_stays_terminal(monkeypatch,tmp_p
         def _save(self,root,ident,value): self.value=value
     controller=Controller.__new__(Controller)
     controller.config={'supervisor_project_id':REQUIRED_SUPERVISOR_PROJECT_ID,'supervisor_conversation_id':REQUIRED_SUPERVISOR_CONVERSATION_ID,'infrastructure_ready':True}
-    controller.rs=State(); controller.wiki=None; controller.desktop=Desktop()
+    desktop=Desktop()
+    controller.rs=State(); controller.wiki=None; controller.desktop=desktop
     controller.worker=lambda: pytest.fail('A stopped scientific cycle must not launch another executor')
     controller.ask=lambda *args: pytest.fail('A final human answer must not re-enter ARIS_CONTROL exchange')
     result=controller.run(run_id)
     assert result['phase']=='human_summary_complete'
     assert (tmp_path/'runs'/run_id/'SUPERVISOR_HUMAN_SUMMARY.md').read_text(encoding='utf-8')==answer
-    assert controller.desktop.sent==0
-    assert controller.run(run_id)['phase']=='human_summary_complete'
+    assert desktop.sent==0 and controller.desktop is None
+    resumed=Controller.__new__(Controller)
+    resumed.config=controller.config; resumed.rs=controller.rs; resumed.wiki=None; resumed.desktop=None
+    resumed.worker=lambda: pytest.fail('A fresh controller must not reopen a terminal run')
+    assert resumed.run(run_id)['phase']=='human_summary_complete'
 
 
 def test_missed_absolute_deadline_records_not_received_without_faking_a_summary(tmp_path):
@@ -976,6 +1003,273 @@ def test_terminal_run_resumes_without_launching_a_model(monkeypatch, tmp_path):
     controller.rs = State()
     assert controller.run('stopped-run')['completed'] == 1
     assert controller.desktop is None
+
+
+def _run_managed_lifecycle_fixture(tmp_path, run_id, close_failure):
+    script=tmp_path/'synthetic_child.py'
+    source='''import sys,time
+from pathlib import Path
+import json
+sys.path.insert(0, __import__('os').getcwd())
+from research_loop import Controller, _clock_contract_from_env
+run_id,directory,fail=sys.argv[1],Path(sys.argv[2]),sys.argv[3]=='True'
+c=Controller.__new__(Controller)
+def save():
+ data=json.dumps(c.state['result'],sort_keys=True,separators=(',',':')).encode('utf-8')
+ (directory/'result.json').write_bytes(data)
+c.save=save
+class Desktop:
+ def close(self,timeout=5):
+  if fail: raise OSError('injected close failure')
+c.desktop=Desktop()
+s={'phase':'human_summary_complete','absolute_deadline':float(__import__('os').environ['ARIS_PARENT_EPOCH_DEADLINE']),
+   'clock_contract':_clock_contract_from_env(),
+   'result':{'raw_metrics':'{"synthetic": 1}'},'report':'synthetic/report.md'}
+def body(ident,*args):
+ c.run_id=ident; c.directory=directory; c.state=s; c._run_started=True; return s
+c._run=body; c.run(run_id)
+try: c.worker()
+except RuntimeError: pass
+else: raise AssertionError('worker started after finalization')
+'''
+    script.write_text(source,encoding='utf-8')
+    return run_managed_child([sys.executable,str(script),run_id,str(tmp_path),str(close_failure)],
+                             run_id,tmp_path,time.time()+20,cwd=Path(__file__).parent)
+
+
+def test_lifecycle_publishes_success_only_after_resource_close(tmp_path):
+    watchdog=_run_managed_lifecycle_fixture(tmp_path,'synthetic-normal',False)
+    lifecycle=json.loads((tmp_path/'lifecycle_terminal.json').read_text(encoding='utf-8'))
+    result=(tmp_path/'result.json').read_bytes()
+    expected=b'{"raw_metrics":"{\\"synthetic\\": 1}"}'
+    assert watchdog['status']=='NORMAL_OBSERVED'
+    assert watchdog['child_exit_code']==0 and watchdog['lifecycle_receipt_valid'] is True
+    assert lifecycle['status']=='PASS' and lifecycle['result_preserved'] is True
+    assert lifecycle['task_execution_status']=='COMPLETED' and lifecycle['continuation_eligible'] is False
+    assert json.loads(result)=={'raw_metrics':'{"synthetic": 1}'}
+    assert hashlib.sha256(result).digest()==hashlib.sha256(expected).digest()
+    assert (tmp_path/'watchdog_terminal.json').is_file()
+
+
+def test_lifecycle_finalizer_failure_preserves_result_and_blocks_workers(tmp_path):
+    watchdog=_run_managed_lifecycle_fixture(tmp_path,'synthetic-finalizer-failure',True)
+    lifecycle=json.loads((tmp_path/'lifecycle_terminal.json').read_text(encoding='utf-8'))
+    result=(tmp_path/'result.json').read_bytes()
+    expected=b'{"raw_metrics":"{\\"synthetic\\": 1}"}'
+    assert watchdog['status']=='CHILD_EXIT_OR_LIFECYCLE_VALIDATION_FAIL'
+    assert watchdog['child_exit_code']==0 and watchdog['lifecycle_receipt_valid'] is False
+    assert lifecycle['phase']=='technical_fix_required' and lifecycle['status']=='FAIL'
+    assert lifecycle['error']=='injected close failure' and lifecycle['result_preserved'] is True
+    assert lifecycle['task_execution_status']=='FAILED' and lifecycle['continuation_eligible'] is False
+    assert json.loads(result)=={'raw_metrics':'{"synthetic": 1}'}
+    assert hashlib.sha256(result).digest()==hashlib.sha256(expected).digest()
+    assert json.loads((tmp_path/'watchdog_terminal.json').read_text(encoding='utf-8'))['lifecycle_status']=='FAIL'
+
+
+def test_lifecycle_receipt_rejects_out_of_order_or_inconsistent_fields():
+    from research_loop import _valid_managed_lifecycle
+    invocation={'invocation_id':'i1','start_qpc_ns':100,'cutoff_qpc_ns':120,'deadline_qpc_ns':130,
+                'start_epoch':10.0,'deadline_epoch':13.0}
+    good={'run_id':'r1','status':'PASS','task_execution_status':'COMPLETED','task_success':True,
+          'continuation_eligible':False,'finalized_at_epoch':12.0,'finalized_at_qpc_ns':110,
+          'invocation_id':'i1','start_qpc_ns':100,'cutoff_qpc_ns':120,'deadline_qpc_ns':130,
+          'start_epoch':10.0,'deadline_epoch':13.0}
+    assert _valid_managed_lifecycle(good,'r1',10.5,105,13.0,invocation)
+    for key,value in [('finalized_at_epoch',9.0),('finalized_at_qpc_ns',99),('deadline_epoch',12.0),
+                      ('deadline_qpc_ns',129),('task_success',False),('task_execution_status','FAILED')]:
+        candidate=dict(good); candidate[key]=value
+        assert not _valid_managed_lifecycle(candidate,'r1',10.5,105,13.0,invocation), key
+    assert not _valid_managed_lifecycle(good,'other',10.5,105,13.0,invocation)
+    assert not _valid_managed_lifecycle(good,'r1',10.5,105,14.0,invocation)
+
+
+@pytest.mark.parametrize('field,value', [
+    ('finalized_at_epoch', float('nan')),
+    ('finalized_at_epoch', float('inf')),
+    ('phase', 'budget_exhausted'),
+    ('phase', 'technical_fix_required'),
+    ('error', 'close failed'),
+])
+def test_lifecycle_receipt_rejects_nonfinite_or_contradictory_success(field,value):
+    from research_loop import _valid_managed_lifecycle
+    invocation={'invocation_id':'i1','start_qpc_ns':100,'cutoff_qpc_ns':120,'deadline_qpc_ns':130,
+                'start_epoch':10.0,'deadline_epoch':13.0}
+    good={'run_id':'r1','status':'PASS','phase':'complete','error':None,
+          'task_execution_status':'COMPLETED','task_success':True,'continuation_eligible':False,
+          'finalized_at_epoch':12.0,'finalized_at_qpc_ns':110,**invocation}
+    good[field]=value
+    assert not _valid_managed_lifecycle(good,'r1',10.5,105,13.0,invocation)
+
+
+def test_expired_clock_contract_rejects_before_popen(tmp_path,monkeypatch):
+    now_qpc=time.perf_counter_ns(); now_epoch=time.time(); calls=[]
+    contract={'invocation_id':'expired','start_qpc_ns':now_qpc-2_000_000_000,
+        'cutoff_qpc_ns':now_qpc-1_500_000_000,'deadline_qpc_ns':now_qpc-1_000_000_000,
+        'start_epoch':now_epoch-2.0,'deadline_epoch':now_epoch-1.0,'clock_source':'MONOTONIC_PERF_COUNTER'}
+    monkeypatch.setattr(research_loop.subprocess,'Popen',lambda *a,**k:calls.append((a,k)))
+    receipt=run_managed_child(['must-not-launch'],'expired-run',tmp_path,contract['deadline_epoch'],
+                              cwd=tmp_path,clock_contract=contract)
+    assert calls==[]
+    assert receipt['status']=='HARD_DEADLINE_BEFORE_START'
+    assert receipt['child_pid'] is None
+
+
+def test_delayed_launch_uses_remaining_time_and_original_contract(tmp_path,monkeypatch):
+    from research_loop import _make_clock_contract
+    now_qpc=time.perf_counter_ns(); now_epoch=time.time()
+    contract={'invocation_id':'delayed','start_qpc_ns':now_qpc-1_000_000_000,
+        'cutoff_qpc_ns':now_qpc+3_000_000_000,'deadline_qpc_ns':now_qpc+4_000_000_000,
+        'start_epoch':now_epoch-1.0,'deadline_epoch':now_epoch+4.0,'clock_source':'MONOTONIC_PERF_COUNTER'}
+    observed={}
+    class FakeProcess:
+        pid=123
+        returncode=0
+        def wait(self,timeout=None):
+            observed['wait_timeout']=timeout
+            return 0
+    def fake_popen(argv,**kwargs):
+        observed.update(kwargs['env'])
+        receipt={'schema_version':2,'run_id':'delayed-run','status':'PASS','phase':'complete','error':None,
+            'task_execution_status':'COMPLETED','task_success':True,'continuation_eligible':False,
+            'finalized_at_epoch':time.time(),'finalized_at_qpc_ns':time.perf_counter_ns(),
+            'invocation_id':contract['invocation_id'],'start_qpc_ns':contract['start_qpc_ns'],
+            'cutoff_qpc_ns':contract['cutoff_qpc_ns'],'deadline_qpc_ns':contract['deadline_qpc_ns'],
+            'start_epoch':contract['start_epoch'],'deadline_epoch':contract['deadline_epoch']}
+        (tmp_path/'lifecycle_terminal.json').write_text(json.dumps(receipt),encoding='utf-8')
+        marker={'run_id':'delayed-run','invocation_id':contract['invocation_id'],'status':'CLOSED',
+            'task_execution_status':'COMPLETED','finalized_at_qpc_ns':receipt['finalized_at_qpc_ns'],
+            'deadline_qpc_ns':contract['deadline_qpc_ns'],'terminal_hash':research_loop._receipt_hash(receipt)}
+        (tmp_path/'terminal_execution.json').write_text(json.dumps(marker),encoding='utf-8')
+        return FakeProcess()
+    monkeypatch.setattr(research_loop.subprocess,'Popen',fake_popen)
+    monkeypatch.setattr(research_loop,'_windows_job',lambda *args:(None,None))
+    result=run_managed_child(['synthetic'],'delayed-run',tmp_path,contract['deadline_epoch'],
+                             cwd=tmp_path,clock_contract=contract)
+    assert result['status']=='NORMAL_OBSERVED'
+    assert observed['ARIS_INVOCATION_ID']=='delayed'
+    assert observed['ARIS_PARENT_QPC_DEADLINE_NS']==str(contract['deadline_qpc_ns'])
+    assert 0 < observed['wait_timeout'] < 4.1
+
+
+@pytest.mark.parametrize('marker_mode,expected', [
+    ('missing','CHILD_EXIT_OR_LIFECYCLE_VALIDATION_FAIL'),
+    ('mismatch','CHILD_EXIT_OR_LIFECYCLE_VALIDATION_FAIL'),
+    ('valid','NORMAL_OBSERVED'),
+])
+def test_managed_child_requires_matching_terminal_pair(tmp_path,monkeypatch,marker_mode,expected):
+    from research_loop import _make_clock_contract
+    contract=_make_clock_contract(time.time()+5,0)
+    class FakeProcess:
+        pid=123
+        returncode=0
+        def wait(self,timeout=None): return 0
+    def fake_popen(argv,**kwargs):
+        lifecycle={'schema_version':2,'run_id':'pair-run','status':'PASS','phase':'complete','error':None,
+            'task_execution_status':'COMPLETED','task_success':True,'continuation_eligible':False,
+            'finalized_at_epoch':time.time(),'finalized_at_qpc_ns':time.perf_counter_ns(),
+            'invocation_id':contract['invocation_id'],'start_qpc_ns':contract['start_qpc_ns'],
+            'cutoff_qpc_ns':contract['cutoff_qpc_ns'],'deadline_qpc_ns':contract['deadline_qpc_ns'],
+            'start_epoch':contract['start_epoch'],'deadline_epoch':contract['deadline_epoch']}
+        (tmp_path/'lifecycle_terminal.json').write_text(json.dumps(lifecycle),encoding='utf-8')
+        if marker_mode!='missing':
+            terminal={'run_id':'pair-run','invocation_id':contract['invocation_id'],'status':'CLOSED',
+                'task_execution_status':'COMPLETED','finalized_at_qpc_ns':lifecycle['finalized_at_qpc_ns'],
+                'deadline_qpc_ns':contract['deadline_qpc_ns'],'terminal_hash':research_loop._receipt_hash(lifecycle)}
+            if marker_mode=='mismatch': terminal['terminal_hash']='bad-hash'
+            (tmp_path/'terminal_execution.json').write_text(json.dumps(terminal),encoding='utf-8')
+        return FakeProcess()
+    monkeypatch.setattr(research_loop.subprocess,'Popen',fake_popen)
+    monkeypatch.setattr(research_loop,'_windows_job',lambda *args:(None,None))
+    receipt=run_managed_child(['synthetic'],'pair-run',tmp_path,contract['deadline_epoch'],
+                              cwd=tmp_path,clock_contract=contract)
+    assert receipt['status']==expected
+    assert receipt['terminal_pair_valid'] is (marker_mode=='valid')
+
+
+def test_lifecycle_finalization_is_idempotent_and_preserves_receipt_pair(tmp_path):
+    controller=Controller.__new__(Controller)
+    controller.run_id='idempotent-run'; controller.directory=tmp_path; controller.desktop=None
+    from research_loop import _make_clock_contract
+    deadline=time.time()+20
+    clock=_make_clock_contract(deadline,0)
+    controller.state={'phase':'human_summary_complete','absolute_deadline':deadline,
+        'clock_contract':clock,'result':{'raw_metrics':'{"synthetic": 2}'},'report':'synthetic/report.md'}
+    saves=[]
+    def save():
+        saves.append(dict(controller.state))
+        (tmp_path/'saved-state.json').write_text(json.dumps(controller.state,sort_keys=True),encoding='utf-8')
+    controller.save=save
+    first=controller.finalize_lifecycle()
+    before=[(tmp_path/name).read_bytes() for name in ('lifecycle_terminal.json','terminal_execution.json')]
+    second=controller.finalize_lifecycle()
+    after=[(tmp_path/name).read_bytes() for name in ('lifecycle_terminal.json','terminal_execution.json')]
+    assert first==second and before==after and len(saves)==1
+    assert json.loads(after[1])['terminal_hash']==research_loop._receipt_hash(first)
+    corrupt=dict(first,status='FAIL')
+    (tmp_path/'lifecycle_terminal.json').write_text(json.dumps(corrupt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    corrupt_bytes=(tmp_path/'lifecycle_terminal.json').read_bytes()
+    with pytest.raises(RuntimeError,match='Terminal marker and immutable lifecycle receipt disagree'):
+        controller.finalize_lifecycle()
+    assert (tmp_path/'lifecycle_terminal.json').read_bytes()==corrupt_bytes
+    assert (tmp_path/'terminal_execution.json').read_bytes()==after[1]
+
+
+def test_deadline_during_physical_state_save_cannot_leave_task_success(tmp_path):
+    controller=Controller.__new__(Controller)
+    controller.run_id='save-deadline-run'; controller.directory=tmp_path; controller.desktop=None
+    from research_loop import _make_clock_contract
+    deadline=time.time()+0.12
+    clock=_make_clock_contract(deadline,0)
+    controller.state={'phase':'human_summary_complete','absolute_deadline':deadline,
+        'clock_contract':clock,'result':{'raw_metrics':'{"synthetic": 3}'},'report':'synthetic/report.md'}
+    calls=[]
+    def save():
+        calls.append(1)
+        if len(calls)==1: time.sleep(.18)
+        (tmp_path/'saved-state.json').write_text(json.dumps(controller.state,sort_keys=True),encoding='utf-8')
+    controller.save=save
+    receipt=controller.finalize_lifecycle()
+    saved=json.loads((tmp_path/'saved-state.json').read_text(encoding='utf-8'))
+    assert receipt['status']=='FAIL'
+    assert receipt['task_execution_status']=='FAILED' and receipt['task_success'] is False
+    assert saved['task_execution_status']=='FAILED' and saved['task_success'] is False
+    assert receipt['finalized_at_qpc_ns']>clock['deadline_qpc_ns']
+
+
+@pytest.mark.skipif(os.name!='nt',reason='Windows Job Object integration is platform-specific')
+def test_windows_job_kills_parent_and_live_descendant_tree(tmp_path):
+    ready=tmp_path/'pids.json'
+    child_script=tmp_path/'tree_child.py'
+    child_script.write_text('''import json,subprocess,sys,time
+from pathlib import Path
+ready=Path(sys.argv[1])
+desc=subprocess.Popen([sys.executable,'-c',"import time; time.sleep(120)"])
+ready.write_text(json.dumps({'parent':__import__('os').getpid(),'descendant':desc.pid}),encoding='utf-8')
+time.sleep(120)
+''',encoding='utf-8')
+    receipt=run_managed_child([sys.executable,str(child_script),str(ready)],'windows-tree-run',tmp_path,time.time()+3,
+                              cwd=Path(__file__).parent,finalization_reserve_seconds=.5)
+    pids=json.loads(ready.read_text(encoding='utf-8'))
+    import ctypes
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    kernel.OpenProcess.restype=ctypes.c_void_p
+    kernel.OpenProcess.argtypes=[ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
+    kernel.GetExitCodeProcess.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_ulong)]
+    kernel.CloseHandle.argtypes=[ctypes.c_void_p]
+    for pid in (pids['parent'],pids['descendant']):
+        handle=kernel.OpenProcess(0x1000,False,pid)
+        if not handle:
+            assert ctypes.get_last_error()==87, f'could not verify PID {pid}'
+            continue
+        code=ctypes.c_ulong()
+        try:
+            assert kernel.GetExitCodeProcess(handle,ctypes.byref(code))
+            assert code.value!=259, f'process {pid} still active'
+        finally: kernel.CloseHandle(handle)
+    assert receipt['status']=='HARD_DEADLINE_TERMINATED'
+    assert receipt['job_object_assigned'] is True
+    assert receipt['descendant_tree_terminated'] is True
+    assert receipt['job_active_processes_after_termination']==0
 
 
 def test_status_is_printable_in_windows_legacy_console(monkeypatch, tmp_path, capsys):

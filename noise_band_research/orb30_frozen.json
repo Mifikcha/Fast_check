@@ -1,0 +1,53 @@
+{
+  "frozen_at": "2026-11-20T10:49:01.308738+05:00",
+  "strategy": "Algovibes 8wJQrfn_otM original 30m ORB",
+  "range": "09:30 <= bar_open < 10:00 America/New_York",
+  "signal": "first 1-minute close strictly outside range; bar_open >=10:00",
+  "entry": "next minute open; no entry at session close",
+  "stop": "opposite range edge; active from entry; gap uses adverse open",
+  "exit": "last minute close at cash-session end, 16:00 or official 13:00 early close",
+  "max_trades_per_day": 1,
+  "calendar": "existing verified NYSE cash-session calendar; explicitly an assumption for NQ",
+  "end": "2026-09-30",
+  "nq_start": "2024-06-21",
+  "nq_secondary_start": "2023-01-01",
+  "crypto_start": "2020-01-01",
+  "crypto_symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "crypto_primary": "NYSE dates and cash close",
+  "crypto_sensitivity": "all calendar dates, same 09:30–16:00 NY clock; no optimization",
+  "nq_multiplier": 20,
+  "nq_tick": 0.25,
+  "nq_fee_side_usd": 2.24,
+  "nq_slippage_side_ticks": [
+    0,
+    1,
+    4
+  ],
+  "crypto_taker_side_bps": 5,
+  "crypto_slippage_side_bps": [
+    0,
+    1,
+    3
+  ],
+  "crypto_sizing": "fixed $10000 entry notional per trade, no compounding/leverage",
+  "crypto_funding": "historical Binance rates; settlement mark when returned, otherwise same-boundary 8h mark-kline open proxy",
+  "diagnostics": [
+    "2020–2023 vs 2024–2026",
+    "long/short contribution",
+    "annual PnL",
+    "top10pct concentration",
+    "remove top3 trades"
+  ],
+  "unknown_author_inputs": [
+    "exact cutoff",
+    "data vendor",
+    "contract rolls",
+    "entry fill convention",
+    "holiday treatment",
+    "cost amounts"
+  ],
+  "not_a_new_oos": "markets and historical dates already seen in other research; no post-result changes"
+}

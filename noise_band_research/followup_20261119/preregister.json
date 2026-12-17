@@ -1,0 +1,102 @@
+{
+  "created_local": "2026-11-19 18:56 Asia/Yekaterinburg",
+  "status": "frozen before continuation calculations",
+  "parent_config_sha256": "653c94933d093be14a998316eb571ae0bce60e734fd9dc802e4572ce151a3e6b",
+  "scope": [
+    "H1 BTCUSDT TOKYO_MON rvol versus unchanged base",
+    "H2 ETHUSDT US base and descriptive market regimes"
+  ],
+  "forbidden": [
+    "new entry thresholds or trading variants",
+    "opening prospective November control",
+    "claiming Binance zero-fee results are Lighter execution",
+    "order-book collection",
+    "neural networks"
+  ],
+  "sources": {
+    "binance": "cached minute bars/funding and immutable v2 trades/events, 2020-01-01 through 2026-09-30",
+    "bybit": "cached minute bars/funding and immutable v2 trades/events, 2025-04-01 through 2026-10-23",
+    "rules": "noise_band_research/research.py revision v2"
+  },
+  "costs_bp_per_side": {
+    "binance_standard": {"fee": 5.0, "half_spread": 0.5, "slippage": 1.0},
+    "bybit_vip0": {"fee": 5.5, "half_spread": 0.5, "slippage": 1.0},
+    "zero_fee": {"fee": 0.0, "half_spread": 0.5, "slippage": 1.0},
+    "stress_nonfee": {"half_spread": 1.0, "slippage": 2.0, "latency_minutes": 5}
+  },
+  "periods": {
+    "full": ["2020-01-01", "2026-09-30"],
+    "chronological_descriptive": {
+      "early": ["2020-01-01", "2021-12-31"],
+      "middle": ["2022-01-01", "2024-12-31"],
+      "recent": ["2025-01-01", "2026-09-30"]
+    },
+    "matched_2025_2026_binance": ["04-22", "09-30"],
+    "matched_2025_2026_bybit": ["04-22", "10-23"],
+    "independence": "none of 2020-2026 is an untouched holdout"
+  },
+  "h1": {
+    "strategy": "v2 Binance BTCUSDT TOKYO_MON rvol L1, rvol threshold 1.5 fixed by parent research",
+    "comparators": ["v2 Binance BTCUSDT TOKYO_MON base L1", "same base L5/rvol L5 stress execution", "matched random base-trade subsets"],
+    "matched_random": {
+      "reps": 10000,
+      "seed": 4824172,
+      "strata": ["calendar_year_quarter", "side"],
+      "sample_size": "rvol strategy trade count in each stratum, capped only if base has fewer; any cap is a data-quality failure",
+      "statistics": ["gross bp per trade", "net bp per trade", "gross bp per turnover", "net total bp", "daily Sharpe"]
+    },
+    "tail_stress": [5, 10, 20],
+    "regime_variables": ["realized_volatility", "kaufman_er_30", "adx_14", "relative_volume", "breakout_amplitude_bp"],
+    "regime_use": "descriptive terciles fixed from pooled available observations; never a new trading filter",
+    "primary_question": "rvol net bp per trade and gross bp per turnover exceed matched random base subsets",
+    "multiplicity": "Holm across the five matched-control primary statistics; annual/quarter/tail/regime tables descriptive"
+  },
+  "h2": {
+    "strategy": "v2 ETHUSDT US base L1; BTCUSDT US base L1 is the prespecified cross-asset degradation control",
+    "trend_features": {
+      "kaufman_er_30": "absolute 30-minute close displacement divided by sum of 30 absolute one-minute close changes, completed bars only",
+      "adx_14": "Wilder alpha=1/14 recursive smoothing of TR and directional movement, available after 28 completed session bars",
+      "realized_volatility": "sqrt(sum of squared one-minute log returns from session open through completed signal bar)",
+      "relative_volume": "last 30 completed minutes volume divided by same-slot mean in prior 14 sessions, existing engine definition",
+      "breakout_amplitude_bp": "directional distance of completed close beyond the applicable Noise Area boundary, divided by close"
+    },
+    "outcomes": [
+      "follow-through 30/60/120 minutes",
+      "false breakout rate at 30/60/120 minutes",
+      "positive-direction duration until first nonpositive cumulative return, capped by horizon/session end",
+      "minutes to first VWAP cross against direction",
+      "minutes to first return inside Noise Area",
+      "session target-position reversals",
+      "actual trade gross/net outcome and holding time"
+    ],
+    "period_difference": "2026 minus 2025, with 14-calendar-day block bootstrap and matched calendar windows",
+    "multiple_testing": "Holm family across ER, ADX, realized volatility, false-breakout-60, follow-through-60, VWAP-cross frequency, reversal count, return-inside time for ETH; BTC comparisons descriptive corroboration",
+    "pre_entry_association_test": "for each of ER, ADX, realized volatility, relative volume and breakout amplitude: standardized mean feature in future standard-cost net-positive versus nonpositive trades; two-sided 14-calendar-day block permutation, 10000 reps, Holm across five; same raw difference sign required in Binance 2020-2024 and 2025-2026",
+    "predictive_model_gate": "run one ridge logistic model only if at least one pre-entry feature (ER, ADX, RV, rvol, amplitude) has Holm-adjusted p<0.05 for future net-positive trade outcome AND same coefficient sign in Binance 2020-2024 and 2025-2026",
+    "predictive_model_if_gated": {
+      "model": "LogisticRegression L2, C=1, standardized using training data only, class_weight none, seed 4824172",
+      "train": "Binance 2020-2023",
+      "validation": "Binance 2024",
+      "historically_seen_confirmation": "Binance 2025-2026 and Bybit available history",
+      "threshold": "0.5 fixed",
+      "target": "future trade net PnL > 0 under venue standard all-in costs",
+      "comparison": "original strategy versus trades admitted before entry",
+      "no_retraining_or_threshold_search": true
+    }
+  },
+  "statistics": {
+    "bootstrap_reps": 10000,
+    "block_calendar_days": 14,
+    "confidence_interval": 0.95,
+    "multiple_testing": "Holm within explicitly named families",
+    "sharpe_annualization": "sqrt(365) on calendar daily returns with zero non-session days",
+    "max_drawdown": "compounded daily equity",
+    "profit_factor": "sum positive trade PnL divided by absolute sum negative trade PnL"
+  },
+  "verdicts": {
+    "GO": "positive net evidence after standard costs, stable in recent years and not tail-dominated; sufficient only for a future independent frozen test",
+    "RESEARCH_ONLY": "interesting descriptive/predictive association without robust standard-cost profitability or independence",
+    "NO_GO": "no reliable incremental information, unstable/tail-dominated result, or recent standard/zero-fee economics do not justify further development"
+  },
+  "preserve_parent_artifacts": true
+}

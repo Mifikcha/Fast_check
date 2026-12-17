@@ -1,0 +1,96 @@
+# Stage X1 — frozen before the first calculation on market data. Any change: run_x1.py freeze --reason "...".
+stageX1:
+  symbols_table: configs/symbols_X1.csv          # venue x coin -> Tardis symbol (hash is part of the config hash)
+  coins:
+    t1: [BTC, ETH]
+    t2: [SOL, XRP, DOGE, BNB, ADA, LINK, AVAX, TRX]
+    t3: [NEAR, ZEC, STRK, HYPE, ENA, W, WLD, SUI, RSR, ONDO, PEPE, ZRO, UNI, TIA, OGN, TAO, INJ, STX, ARB, HBAR]
+  usd_rate: {venue: coinbase, symbol: USDT-USD}  # USD per USDT; USD and USDC quotes are divided by it (USDC = USD)
+  # fee_bp: taker, % x 100, conservative value from reports/doc_check.md
+  # latency_ms: WS delivery median + keep-alive REST RTT/2 (no WS: keep-alive RTT); Lighter +300 ms taker delay (logs/latency.csv)
+  venues:
+    binance:              {kind: spot, accessible: false, fee_bp: 10,  latency_ms: 906}
+    binance-futures:      {kind: perp, accessible: false, fee_bp: 5,   latency_ms: 680}
+    bybit-spot:           {kind: spot, accessible: true,  fee_bp: 10,  latency_ms: 263}
+    bybit:                {kind: perp, accessible: true,  fee_bp: 5.5, latency_ms: 263}
+    okex:                 {kind: spot, accessible: true,  fee_bp: 10,  latency_ms: 349}
+    okex-swap:            {kind: perp, accessible: true,  fee_bp: 5,   latency_ms: 349}
+    bitget:               {kind: spot, accessible: true,  fee_bp: 10,  latency_ms: 338}
+    bitget-futures:       {kind: perp, accessible: true,  fee_bp: 6,   latency_ms: 338}
+    gate-io:              {kind: spot, accessible: true,  fee_bp: 20,  latency_ms: 454}
+    gate-io-futures:      {kind: perp, accessible: true,  fee_bp: 5,   latency_ms: 454}
+    kucoin:               {kind: spot, accessible: true,  fee_bp: 10,  latency_ms: 337}
+    kucoin-futures:       {kind: perp, accessible: true,  fee_bp: 6,   latency_ms: 337}
+    mexc:                 {kind: spot, accessible: true,  fee_bp: 5,   latency_ms: 327}
+    mexc-futures:         {kind: perp, accessible: true,  fee_bp: 10,  fee_bp_coin: {BTC: 2, ETH: 2}, latency_ms: 327}
+    huobi:                {kind: spot, accessible: true,  fee_bp: 20,  latency_ms: 309}
+    huobi-dm-linear-swap: {kind: perp, accessible: true,  fee_bp: 6,   latency_ms: 309}
+    coinbase:             {kind: spot, accessible: false, fee_bp: 90,  latency_ms: 208}
+    kraken:               {kind: spot, accessible: false, fee_bp: 80,  latency_ms: 151}
+    bitfinex:             {kind: spot, accessible: false, fee_bp: 20,  latency_ms: 102}
+    bitstamp:             {kind: spot, accessible: false, fee_bp: 40,  latency_ms: 89}
+    crypto-com:           {kind: spot, accessible: false, fee_bp: 50,  latency_ms: 344}
+    hyperliquid:          {kind: perp, dex: true, accessible: true, fee_bp: 4.5, latency_ms: 941}
+    dydx-v4:              {kind: perp, dex: true, accessible: true, fee_bp: 5,   latency_ms: 334}
+    lighter:              {kind: perp, dex: true, accessible: true, fee_bp: 0,   latency_ms: 618}
+  days:
+    dev: [2023-01-01, 2023-02-01, 2023-03-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-07-01, 2023-08-01, 2023-09-01,
+          2023-10-01, 2023-11-01, 2023-12-01, 2024-01-01, 2024-02-01, 2024-03-01, 2024-04-01, 2024-05-01, 2024-06-01,
+          2024-07-01, 2024-08-01, 2024-09-01, 2024-10-01, 2024-11-01, 2024-12-01, 2025-01-01, 2025-02-01, 2025-03-01,
+          2025-04-01, 2025-05-01, 2025-06-01]
+    holdout: [2025-07-01, 2025-08-01, 2025-09-01, 2025-10-01, 2025-11-01, 2025-12-01, 2026-01-01, 2026-02-01, 2026-03-01,
+              2026-04-01, 2026-05-01, 2026-06-01, 2026-07-01, 2026-08-01, 2026-09-01, 2026-10-01, 2026-11-01]
+    ceiling: [2020-01-01, 2020-04-01, 2020-07-01, 2020-10-01, 2021-01-01, 2021-04-01, 2021-07-01, 2021-10-01,
+              2022-01-01, 2022-04-01, 2022-07-01, 2022-10-01]   # oracle by year only
+  grid:
+    dt_ms: 10                 # as-of grid on exchange timestamps
+    chunk_steps: 360000       # one hour per chunk
+    tail_steps: 1500          # 15 s look-ahead for execution lookups (never used for decisions)
+    stale_ms: 60000           # a quote older than 60 s is invalid (feed gap, not a price)
+    rate_stale_ms: 3600000
+    sanity_frac: 0.02         # venue median mid off the cross-venue median by > 2%: other token or unit, dropped
+  ha:                         # H-A and H-C1
+    thetas: [0, 2, 5, 10]     # entry threshold on gap_net, bp; chosen on dev only
+    L_ms: [0, 20, 50, 100, 200, 500]   # plus Lm = measured latency of each leg's venue
+    closed_withdrawal_min: 30 # an episode this long is flagged "deposit/withdrawal probably closed"
+    cost_mult: 1.5
+  hb:                         # H-B lead-lag
+    coins: [BTC, ETH, SOL, XRP, DOGE, BNB, ADA, LINK, AVAX, TRX]
+    leaders: [binance-futures, binance, bybit, okex-swap]   # rule is traded on every other venue as the lagger
+    k_bp: [2, 5, 10]
+    h_s: [0.5, 1, 5]
+    move_ms: 100
+    lagger_frac: 0.5          # "the lagger did not move": its same-direction 100 ms move < 0.5 k
+    hy_lags_ms: [0, 10, 25, 50, 100, 250, 500, 1000, 2000, 5000]   # both signs
+    grid_lags_ms: [0, 10, 20, 50, 100, 250, 500, 1000, 2000, 5000] # 25 ms is not on the 10 ms grid: 20 used
+  model:
+    capital: [100, 1000, 10000, 100000, 1000000]
+    cap_ref: 10000
+    leverage: [1, 2, 3]       # perp legs: position within +-margin x leverage (margin = capital / 2 per venue)
+    trigger: 0.2              # transfer when a spot inventory falls below 20% of its start
+    usdt_cost: 1              # USD per USDT withdrawal (TRC20), not confirmed
+    usdt_min: 5
+    coin_cost_frac: 0.0002    # coin withdrawal: 0.02% of amount, at least coin_min USD; not confirmed
+    coin_min: 1
+    coin_transit_min: 30
+    btc_transit_min: 60
+    funding_bp_8h: 1.0        # charged on |perp position| held (both legs); not traded for (F1/F2 already did that)
+    one_trade_per_episode: true
+  depth:                      # book_snapshot_25 subsample, run only if the dev oracle at cap_ref reaches 5% (could change C2)
+    run_if_oracle_at_least: 0.05
+    coins: [BTC, ETH]
+    days: [2023-01-01, 2023-07-01, 2024-01-01, 2024-07-01, 2025-01-01, 2025-06-01]
+  criteria:
+    c1_days: 20
+    c1_venues: 5
+    c1_symbols: 10
+    c2_ceiling: 0.15          # oracle, dev, taker fees, cap_ref, best accessible cell
+    c2_alive: 0.20            # share of that cell's episodes still alive at the measured latency
+    c3_return: 0.08
+    alternative: 0.05
+    min_cell_days: 10         # a cell needs data on >= 10 dev days to be ranked
+    screen_frac: 0.1          # cells whose no-inventory bound < 10% of c2_ceiling are not simulated (bound >= result)
+    hb_t: 3.0                 # Harvey-Liu-Zhu bar for H-B
+  disk:
+    reserve_gb: 25
+    day_gb: 7

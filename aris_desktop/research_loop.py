@@ -7,6 +7,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import queue
@@ -58,14 +59,20 @@ def budget_status(state, now=None):
     unlimited = state.get('calendar_time_unlimited') is True
     deadline = None if unlimited else state.get('absolute_deadline', state.get('deadline', now))
     science_deadline = state.get('science_deadline', deadline)
+    clock = state.get('clock_contract') or {}
+    mono_now = time.perf_counter_ns()
+    mono_deadline = clock.get('deadline_qpc_ns')
+    mono_cutoff = clock.get('cutoff_qpc_ns')
+    remaining = max(0, (mono_deadline-mono_now)/1e9) if isinstance(mono_deadline, int) else (max(0, deadline-now) if deadline is not None else None)
+    science_remaining = max(0, (mono_cutoff-mono_now)/1e9) if isinstance(mono_cutoff, int) else (max(0, science_deadline-now) if science_deadline is not None else None)
     return {
         'started_at_utc': datetime.fromtimestamp(started, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'absolute_deadline_utc': datetime.fromtimestamp(deadline, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if deadline is not None else None,
         'current_time_utc': datetime.fromtimestamp(now, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'elapsed_calendar_seconds': max(0, round(now-started)),
-        'remaining_seconds': max(0, round(deadline-now)) if deadline is not None else None,
+        'remaining_seconds': round(remaining) if remaining is not None else None,
         'science_deadline_utc': datetime.fromtimestamp(science_deadline, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if science_deadline is not None else None,
-        'science_remaining_seconds': max(0, round(science_deadline-now)) if science_deadline is not None else None,
+        'science_remaining_seconds': round(science_remaining) if science_remaining is not None else None,
         'human_summary_reserve_seconds': max(0, round(deadline-science_deadline)) if deadline is not None and science_deadline is not None else 0,
     }
 
@@ -73,9 +80,100 @@ def budget_status(state, now=None):
 def active_deadline(state):
     if state.get('calendar_time_unlimited') is True:
         return float('inf')
+    clock = state.get('clock_contract') or {}
+    mono_key = 'deadline_qpc_ns' if state.get('phase') in ('human_summary', 'human_summary_pending') else 'cutoff_qpc_ns'
+    mono = clock.get(mono_key)
+    if isinstance(mono, int):
+        return time.time() + max(0.0, (mono-time.perf_counter_ns())/1e9)
     if state.get('phase') in ('human_summary', 'human_summary_pending'):
         return state.get('absolute_deadline', state.get('deadline'))
     return state.get('science_deadline', state.get('deadline'))
+
+
+def _clock_contract_from_env():
+    keys = ('ARIS_INVOCATION_ID', 'ARIS_PARENT_QPC_START_NS', 'ARIS_PARENT_QPC_DEADLINE_NS',
+            'ARIS_PARENT_QPC_CUTOFF_NS', 'ARIS_PARENT_EPOCH_START', 'ARIS_PARENT_EPOCH_DEADLINE')
+    values = {key: os.environ.get(key) for key in keys}
+    if not any(values.values()):
+        return None
+    if not all(values.values()):
+        raise ValueError('Incomplete parent clock contract')
+    contract = {
+        'invocation_id': values[keys[0]], 'start_qpc_ns': int(values[keys[1]]),
+        'deadline_qpc_ns': int(values[keys[2]]), 'cutoff_qpc_ns': int(values[keys[3]]),
+        'start_epoch': float(values[keys[4]]), 'deadline_epoch': float(values[keys[5]]),
+        'clock_source': 'QPC_PERF_COUNTER' if os.name == 'nt' else 'MONOTONIC_PERF_COUNTER',
+    }
+    if not contract['start_qpc_ns'] < contract['cutoff_qpc_ns'] <= contract['deadline_qpc_ns']:
+        raise ValueError('Invalid parent clock contract')
+    return contract
+
+
+def _terminal_path(directory):
+    return Path(directory)/'terminal_execution.json'
+
+
+def _write_once_json(path, value):
+    path = Path(path)
+    payload = json.dumps(value, ensure_ascii=False, indent=2)+'\n'
+    with path.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(payload)
+
+
+def _receipt_hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode('utf-8')).hexdigest()
+
+
+def _valid_managed_lifecycle(lifecycle, run_id, started_epoch, started_qpc, deadline_epoch, invocation):
+    finalized_epoch = lifecycle.get('finalized_at_epoch')
+    finalized_qpc = lifecycle.get('finalized_at_qpc_ns')
+    phase = lifecycle.get('phase')
+    successful_phases = ('complete', 'stopped', 'human_summary_complete', 'human_summary_unavailable')
+    if (lifecycle.get('run_id') != run_id or lifecycle.get('status') != 'PASS'
+            or lifecycle.get('task_execution_status') != 'COMPLETED'
+            or lifecycle.get('task_success') is not True
+            or lifecycle.get('continuation_eligible') is not False
+            or not isinstance(finalized_epoch, (int, float)) or isinstance(finalized_epoch, bool)
+            or not math.isfinite(finalized_epoch)
+            or not isinstance(finalized_qpc, int) or isinstance(finalized_qpc, bool)
+            or (phase is not None and phase not in successful_phases)
+            or lifecycle.get('error') not in (None, '')
+            or not isinstance(started_epoch, (int, float)) or isinstance(started_epoch, bool)
+            or not math.isfinite(started_epoch)
+            or (deadline_epoch is not None and (not isinstance(deadline_epoch, (int, float))
+                or isinstance(deadline_epoch, bool) or not math.isfinite(deadline_epoch)))
+            or finalized_epoch < started_epoch
+            or (deadline_epoch is not None and finalized_epoch > deadline_epoch)
+            or finalized_qpc < started_qpc):
+        return False
+    if invocation is None:
+        return lifecycle.get('deadline_epoch') == deadline_epoch
+    if (not isinstance(invocation.get('invocation_id'), str) or not invocation['invocation_id']
+            or any(not isinstance(invocation.get(key), int) or isinstance(invocation.get(key), bool)
+                   for key in ('start_qpc_ns', 'cutoff_qpc_ns', 'deadline_qpc_ns'))
+            or any(not isinstance(invocation.get(key), (int, float)) or isinstance(invocation.get(key), bool)
+                   or not math.isfinite(invocation.get(key)) for key in ('start_epoch', 'deadline_epoch'))):
+        return False
+    expected = ('invocation_id', 'start_qpc_ns', 'deadline_qpc_ns', 'cutoff_qpc_ns',
+                'start_epoch', 'deadline_epoch')
+    if any(lifecycle.get(key) != invocation.get(key) for key in expected):
+        return False
+    start = invocation['start_qpc_ns']
+    cutoff = invocation['cutoff_qpc_ns']
+    deadline = invocation['deadline_qpc_ns']
+    return (start < cutoff <= deadline and started_qpc >= start
+            and start <= finalized_qpc <= deadline
+            and invocation['deadline_epoch'] == deadline_epoch)
+
+
+def _valid_terminal_pair(lifecycle, terminal, run_id):
+    if not isinstance(lifecycle, dict) or not isinstance(terminal, dict) or lifecycle.get('run_id') != run_id:
+        return False
+    expected = {'run_id': run_id, 'invocation_id': lifecycle.get('invocation_id'), 'status': 'CLOSED',
+        'task_execution_status': lifecycle.get('task_execution_status'),
+        'finalized_at_qpc_ns': lifecycle.get('finalized_at_qpc_ns'),
+        'deadline_qpc_ns': lifecycle.get('deadline_qpc_ns'), 'terminal_hash': _receipt_hash(lifecycle)}
+    return terminal == expected
 
 
 def remaining_compute_seconds(state):
@@ -108,19 +206,238 @@ def consume_execution_permit(state, task, request_id, iteration):
     return permit['token']
 
 
-def terminate_process_tree(process):
-    if process.poll() is not None:
-        return
-    if os.name == 'nt':
-        subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,
-                       creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    else:
-        process.terminate()
+def _windows_job(process):
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    class Basic(ctypes.Structure):
+        _fields_ = [('PerProcessUserTimeLimit', ctypes.c_longlong), ('PerJobUserTimeLimit', ctypes.c_longlong),
+            ('LimitFlags', wintypes.DWORD), ('MinimumWorkingSetSize', ctypes.c_size_t),
+            ('MaximumWorkingSetSize', ctypes.c_size_t), ('ActiveProcessLimit', wintypes.DWORD),
+            ('Affinity', ctypes.c_size_t), ('PriorityClass', wintypes.DWORD), ('SchedulingClass', wintypes.DWORD)]
+    class Io(ctypes.Structure):
+        _fields_ = [(name, ctypes.c_ulonglong) for name in ('ReadOperationCount','WriteOperationCount','OtherOperationCount',
+            'ReadTransferCount','WriteTransferCount','OtherTransferCount')]
+    class Extended(ctypes.Structure):
+        _fields_ = [('BasicLimitInformation', Basic), ('IoInfo', Io), ('ProcessMemoryLimit', ctypes.c_size_t),
+            ('JobMemoryLimit', ctypes.c_size_t), ('PeakProcessMemoryUsed', ctypes.c_size_t), ('PeakJobMemoryUsed', ctypes.c_size_t)]
+    kernel.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+    kernel.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.ResumeThread.argtypes = [wintypes.HANDLE]
+    kernel.OpenThread.restype = wintypes.HANDLE
+    kernel.OpenThread.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    job = kernel.CreateJobObjectW(None, None)
+    if not job:
+        raise ctypes.WinError(ctypes.get_last_error())
+    info = Extended()
+    info.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not kernel.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)):
+        kernel.CloseHandle(job); raise ctypes.WinError(ctypes.get_last_error())
+    proc = kernel.OpenProcess(0x0100|0x0001|0x0400, False, process.pid)
+    if not proc or not kernel.AssignProcessToJobObject(job, proc):
+        err=ctypes.get_last_error()
+        if proc: kernel.CloseHandle(proc)
+        kernel.CloseHandle(job); process.kill(); process.wait()
+        raise ctypes.WinError(err)
+    kernel.CloseHandle(proc)
+    # Popen created the primary thread suspended. Find and resume it only after job assignment.
+    class ThreadEntry(ctypes.Structure):
+        _fields_ = [('dwSize',wintypes.DWORD),('cntUsage',wintypes.DWORD),('th32ThreadID',wintypes.DWORD),
+            ('th32OwnerProcessID',wintypes.DWORD),('tpBasePri',ctypes.c_long),('tpDeltaPri',ctypes.c_long),('dwFlags',wintypes.DWORD)]
+    kernel.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    kernel.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+    kernel.Thread32First.argtypes=[wintypes.HANDLE,ctypes.POINTER(ThreadEntry)]
+    kernel.Thread32Next.argtypes=[wintypes.HANDLE,ctypes.POINTER(ThreadEntry)]
+    entry=ThreadEntry(); entry.dwSize=ctypes.sizeof(entry)
+    snap=kernel.CreateToolhelp32Snapshot(0x00000004,0)
+    resumed=False
     try:
-        process.wait(timeout=5)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        process.wait(timeout=5)
+        if snap and kernel.Thread32First(snap,ctypes.byref(entry)):
+            while True:
+                if entry.th32OwnerProcessID==process.pid:
+                    thread=kernel.OpenThread(0x0002,False,entry.th32ThreadID)
+                    if thread:
+                        try: resumed=kernel.ResumeThread(thread)!=0xFFFFFFFF
+                        finally: kernel.CloseHandle(thread)
+                    if resumed: break
+                if not kernel.Thread32Next(snap,ctypes.byref(entry)): break
+    finally:
+        if snap: kernel.CloseHandle(snap)
+    if not resumed:
+        kernel.TerminateJobObject(job, 1); kernel.CloseHandle(job); process.wait()
+        raise RuntimeError('Could not resume job-contained child process')
+    return job, kernel
+
+
+def _job_active_processes(job, kernel):
+    import ctypes
+    class Accounting(ctypes.Structure):
+        _fields_=[('TotalUserTime',ctypes.c_longlong),('TotalKernelTime',ctypes.c_longlong),
+            ('ThisPeriodTotalUserTime',ctypes.c_longlong),('ThisPeriodTotalKernelTime',ctypes.c_longlong),
+            ('TotalPageFaultCount',ctypes.c_ulong),('TotalProcesses',ctypes.c_ulong),
+            ('ActiveProcesses',ctypes.c_ulong),('TotalTerminatedProcesses',ctypes.c_ulong)]
+    info=Accounting()
+    kernel.QueryInformationJobObject.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p,ctypes.c_ulong,ctypes.c_void_p]
+    if not kernel.QueryInformationJobObject(job,1,ctypes.byref(info),ctypes.sizeof(info),None):
+        return None
+    return int(info.ActiveProcesses)
+
+
+def terminate_process_tree(process, job=None, kernel=None):
+    if job is not None and kernel is not None:
+        import ctypes
+        if not kernel.TerminateJobObject(job, 124):
+            raise ctypes.WinError(ctypes.get_last_error())
+    elif process.poll() is None:
+        if os.name == 'nt':
+            subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,
+                           creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        else:
+            process.terminate()
+    try: process.wait(timeout=5)
+    except subprocess.TimeoutExpired: process.kill(); process.wait(timeout=5)
+    if job is not None and kernel is not None:
+        until=time.monotonic()+5
+        active=_job_active_processes(job,kernel)
+        while active not in (0,None) and time.monotonic()<until:
+            time.sleep(.05)
+            active=_job_active_processes(job,kernel)
+        return active
+    return 0 if process.poll() is not None else None
+
+
+def _make_clock_contract(deadline_epoch, reserve_seconds=90):
+    if deadline_epoch is None:
+        return None
+    epoch_start=time.time(); qpc_start=time.perf_counter_ns()
+    budget=max(0.0, float(deadline_epoch)-epoch_start)
+    end=qpc_start+int(budget*1e9)
+    reserve=min(max(0.0,float(reserve_seconds)),max(0.0,budget*0.25))
+    cutoff=end-int(reserve*1e9)
+    if cutoff<=qpc_start: cutoff=end
+    return {'invocation_id':str(uuid.uuid4()),'start_qpc_ns':qpc_start,'deadline_qpc_ns':end,
+        'cutoff_qpc_ns':cutoff,'start_epoch':epoch_start,'deadline_epoch':float(deadline_epoch),
+        'clock_source':'QPC_PERF_COUNTER' if os.name=='nt' else 'MONOTONIC_PERF_COUNTER'}
+
+
+def run_managed_child(argv, run_id, run_directory, deadline_epoch, cwd=None, clock_contract=None,
+                      finalization_reserve_seconds=90):
+    """Keep the external controller alive through child exit and receipt validation."""
+    directory = Path(run_directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    invocation=clock_contract or _make_clock_contract(deadline_epoch,finalization_reserve_seconds)
+    started=invocation['start_epoch'] if invocation else time.time()
+    started_qpc=invocation['start_qpc_ns'] if invocation else time.perf_counter_ns()
+    marker=_terminal_path(directory)
+    if marker.is_file():
+        lifecycle={}; process=None; returncode=None; exited=time.time(); exited_qpc=time.perf_counter_ns()
+        status='TERMINAL_STATE_ALREADY_CLOSED'
+    else:
+        lifecycle={}; process=None; returncode=None; exited=None; exited_qpc=None
+        status=None
+    remaining = None if invocation is None else max(0.0,(invocation['deadline_qpc_ns']-time.perf_counter_ns())/1e9)
+    process = None
+    job=kernel=None
+    termination_error=None
+    active_after_kill=None
+    if status is not None:
+        pass
+    elif remaining is not None and remaining <= 0:
+        status, returncode = 'HARD_DEADLINE_BEFORE_START', None
+    else:
+        env=os.environ.copy()
+        if invocation:
+            env.update({'ARIS_INVOCATION_ID':invocation['invocation_id'],
+                'ARIS_PARENT_QPC_START_NS':str(invocation['start_qpc_ns']),
+                'ARIS_PARENT_QPC_DEADLINE_NS':str(invocation['deadline_qpc_ns']),
+                'ARIS_PARENT_QPC_CUTOFF_NS':str(invocation['cutoff_qpc_ns']),
+                'ARIS_PARENT_EPOCH_START':str(invocation['start_epoch']),
+                'ARIS_PARENT_EPOCH_DEADLINE':str(invocation['deadline_epoch'])})
+        flags=(subprocess.CREATE_NO_WINDOW|getattr(subprocess,'CREATE_SUSPENDED',0)) if os.name=='nt' else 0
+        remaining = None if invocation is None else max(0.0,(invocation['deadline_qpc_ns']-time.perf_counter_ns())/1e9)
+        if remaining is not None and remaining <= 0:
+            status, returncode = 'HARD_DEADLINE_BEFORE_START', None
+        else:
+            process = subprocess.Popen(argv, cwd=cwd or ROOT, env=env, creationflags=flags)
+            if os.name=='nt': job,kernel=_windows_job(process)
+            try:
+                remaining = None if invocation is None else max(0.0,(invocation['deadline_qpc_ns']-time.perf_counter_ns())/1e9)
+                returncode = process.wait(timeout=remaining)
+                exited = time.time()
+                exited_qpc=time.perf_counter_ns(); status = 'NORMAL_OBSERVED'
+            except subprocess.TimeoutExpired:
+                try:
+                    active_after_kill=terminate_process_tree(process,job,kernel)
+                except Exception as failure:
+                    termination_error=str(failure)
+                    active_after_kill=_job_active_processes(job,kernel) if job is not None else None
+                returncode = process.returncode
+                exited = time.time(); exited_qpc=time.perf_counter_ns()
+                status = ('HARD_DEADLINE_TERMINATED' if (active_after_kill==0 or job is None)
+                          else 'HARD_DEADLINE_TREE_TERMINATION_UNVERIFIED')
+    if job is not None and status=='NORMAL_OBSERVED':
+        active_after_kill=_job_active_processes(job,kernel)
+        if active_after_kill is None:
+            status='NORMAL_EXIT_DESCENDANT_COUNT_UNAVAILABLE'
+        elif active_after_kill > 0:
+            try:
+                active_after_kill=terminate_process_tree(process,job,kernel)
+            except Exception as failure:
+                termination_error=str(failure)
+                active_after_kill=_job_active_processes(job,kernel)
+            if active_after_kill != 0:
+                status='NORMAL_EXIT_WITH_DESCENDANTS_UNVERIFIED'
+    if job is not None:
+        kernel.CloseHandle(job); job=None
+
+    lifecycle_path = directory/'lifecycle_terminal.json'
+    lifecycle = {}
+    if lifecycle_path.is_file():
+        with contextlib.suppress(OSError, json.JSONDecodeError):
+            lifecycle = json.loads(lifecycle_path.read_text(encoding='utf-8'))
+    lifecycle_ok = _valid_managed_lifecycle(lifecycle,run_id,started,started_qpc,deadline_epoch,invocation)
+    terminal_ok = False
+    if lifecycle_ok:
+        try:
+            terminal_ok = _valid_terminal_pair(lifecycle,
+                json.loads(marker.read_text(encoding='utf-8')),run_id) if marker.is_file() else False
+        except (OSError, json.JSONDecodeError):
+            terminal_ok = False
+    if status == 'NORMAL_OBSERVED' and (returncode != 0 or not lifecycle_ok or not terminal_ok):
+        status = 'CHILD_EXIT_OR_LIFECYCLE_VALIDATION_FAIL'
+    receipt = {'schema_version': 2, 'run_id': run_id, 'invocation_id':invocation.get('invocation_id') if invocation else None, 'status': status,
+        'controller_pid': os.getpid(), 'child_pid': process.pid if process else None,
+        'child_exit_code': returncode, 'started_at_epoch': started,'started_at_qpc_ns':started_qpc,
+        'child_exit_observed_at_epoch': exited if process else None,
+        'child_exit_observed_at_qpc_ns':exited_qpc,'deadline_epoch': deadline_epoch,
+        'start_qpc_ns':invocation.get('start_qpc_ns') if invocation else None,
+        'deadline_qpc_ns':invocation.get('deadline_qpc_ns') if invocation else None,
+        'cutoff_qpc_ns':invocation.get('cutoff_qpc_ns') if invocation else None,
+        'job_object_assigned':kernel is not None,
+        'job_active_processes_after_termination':active_after_kill,
+        'descendant_tree_terminated':active_after_kill==0 if active_after_kill is not None else None,
+        'termination_error':termination_error,
+        'lifecycle_receipt_valid': lifecycle_ok, 'terminal_pair_valid': terminal_ok,
+        'task_execution_status':lifecycle.get('task_execution_status'),
+        'continuation_eligible':lifecycle.get('continuation_eligible'),
+        'lifecycle_status': lifecycle.get('status'),
+        'lifecycle_finalized_at_epoch': lifecycle.get('finalized_at_epoch'),
+        'lifecycle_finalized_at_qpc_ns':lifecycle.get('finalized_at_qpc_ns')}
+    receipt_path = directory/'watchdog_terminal.json'
+    if receipt_path.exists():
+        receipt_path = directory/f'watchdog_terminal_{int(started*1000)}_{os.getpid()}.json'
+    receipt['receipt_path'] = str(receipt_path)
+    aris_science.atomic_json(receipt_path, receipt)
+    if invocation and time.perf_counter_ns() > invocation['deadline_qpc_ns'] and receipt['status'] == 'NORMAL_OBSERVED':
+        receipt.update(status='HARD_DEADLINE_CLOSEOUT_OVERRUN',
+                       watchdog_receipt_written_after_deadline=True)
+        aris_science.atomic_json(receipt_path, receipt)
+    return receipt
 
 
 def final_summary_reserve(total_seconds):
@@ -432,8 +749,8 @@ class Desktop:
     """Standard MCP client for the installed official node_repl (not a native pipe client)."""
     def __init__(self, config):
         if (config.get('supervisor_project_id') != REQUIRED_SUPERVISOR_PROJECT_ID or
-                config.get('supervisor_conversation_id') != REQUIRED_SUPERVISOR_CONVERSATION_ID):
-            raise RuntimeError('Supervisor identity mismatch: expected the saved project and conversation IDs')
+                not re.fullmatch(r'[A-Fa-f0-9-]{36}',str(config.get('supervisor_conversation_id','')))):
+            raise RuntimeError('Supervisor identity mismatch: expected the saved project and a verified conversation ID')
         settings = tomllib.loads((Path.home()/'.codex/config.toml').read_text(encoding='utf-8-sig'))
         server = settings['mcp_servers']['node_repl']
         env = os.environ.copy(); env.update(server.get('env', {}))
@@ -500,10 +817,15 @@ class Desktop:
             if value is not None:
                 state['text']='ChatGPT сказал:\n'+block
         return state
-    def close(self):
+    def close(self, timeout=5):
         with contextlib.suppress(OSError): self.process.stdin.close()
-        try: self.process.wait(timeout=5)
-        except subprocess.TimeoutExpired: self.process.terminate()
+        try: self.process.wait(timeout=max(0, timeout))
+        except subprocess.TimeoutExpired:
+            self.process.terminate()
+            try: self.process.wait(timeout=.2)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                with contextlib.suppress(subprocess.TimeoutExpired): self.process.wait(timeout=.2)
 
 
 PROTOCOL = '''Ты остаёшься научным руководителем в этом же ChatGPT Classic-диалоге.
@@ -548,6 +870,136 @@ class Controller:
         state = self.rs.load_run(str(ROOT), self.run_id)
         state['controller'] = self.state
         self.rs._save(str(ROOT), self.run_id, state)
+
+    def finalize_lifecycle(self, error=None):
+        """Close run resources before publishing the durable terminal receipt."""
+        lifecycle_path = self.directory/'lifecycle_terminal.json'
+        terminal_path = _terminal_path(self.directory)
+        if lifecycle_path.exists() or terminal_path.exists():
+            if not lifecycle_path.is_file():
+                raise RuntimeError('Terminal marker exists without its immutable lifecycle receipt')
+            existing=json.loads(lifecycle_path.read_text(encoding='utf-8'))
+            if existing.get('schema_version') != 2 or existing.get('run_id') != self.run_id:
+                raise RuntimeError('Existing lifecycle receipt is legacy or belongs to another run')
+            marker={'run_id':existing['run_id'],'invocation_id':existing.get('invocation_id'),
+                'status':'CLOSED','task_execution_status':existing['task_execution_status'],
+                'finalized_at_qpc_ns':existing['finalized_at_qpc_ns'],
+                'deadline_qpc_ns':existing.get('deadline_qpc_ns'),'terminal_hash':_receipt_hash(existing)}
+            if terminal_path.exists():
+                stored=json.loads(terminal_path.read_text(encoding='utf-8'))
+                if stored != marker:
+                    raise RuntimeError('Terminal marker and immutable lifecycle receipt disagree')
+            else:
+                _write_once_json(terminal_path,marker)
+            self._lifecycle_closed=True
+            return existing
+
+        close_error = None
+        clock=self.state.get('clock_contract') or {}
+        mono_deadline=clock.get('deadline_qpc_ns'); mono_cutoff=clock.get('cutoff_qpc_ns')
+        deadline=(float('inf') if not getattr(self,'state',None) or self.state.get('calendar_time_unlimited') is True
+                  else self.state.get('absolute_deadline',self.state.get('deadline',float('inf'))))
+        cutoff=(float('inf') if mono_cutoff is None else time.time()+max(0,(mono_cutoff-time.perf_counter_ns())/1e9))
+        if mono_deadline is not None: deadline=clock.get('deadline_epoch',deadline)
+        if deadline is None: deadline = float('inf')
+        if self.desktop:
+            try:
+                remaining = max(0, min(deadline-time.time(), cutoff-time.time()))
+                self.desktop.close(timeout=min(5, remaining))
+            except Exception as failure:
+                close_error = failure
+            finally:
+                self.desktop = None
+
+        failure = error or close_error
+
+        def refresh_status():
+            expired_now=(time.perf_counter_ns() >= mono_deadline) if mono_deadline is not None else time.time() >= deadline
+            cutoff_expired_now=(time.perf_counter_ns() >= mono_cutoff) if mono_cutoff is not None else time.time() >= cutoff
+            if expired_now:
+                previous=self.state.get('phase')
+                if previous in ('human_summary','human_summary_pending'):
+                    self.state.update(phase='human_summary_unavailable',human_summary_status='not_received',
+                                      reason='absolute_deadline_during_lifecycle_finalization')
+                else:
+                    self.state.update(phase='budget_exhausted',reason='deadline_during_lifecycle_finalization')
+                self.state['phase_before_lifecycle_override']=previous
+                self.state['local_status']='LIFECYCLE_DEADLINE_EXCEEDED'
+            if failure:
+                previous=self.state.get('phase')
+                self.state.update(phase='technical_fix_required',phase_before_lifecycle_failure=previous,
+                                  local_status='LIFECYCLE_FINALIZATION_FAILED',lifecycle_error=str(failure))
+            phase=self.state.get('phase')
+            execution=('FAILED' if expired_now or failure or phase in ('budget_exhausted','technical_fix_required','not_ready')
+                       else 'COMPLETED' if phase in ('complete','stopped','human_summary_complete') and not cutoff_expired_now
+                       else 'INCOMPLETE')
+            lifecycle='FAIL' if expired_now or failure else 'PASS'
+            self.state.update(lifecycle_status=lifecycle,task_execution_status=execution,
+                task_success=execution=='COMPLETED',
+                scientific_acceptance=bool(self.state.get('scientific_acceptance',False)),
+                continuation_eligible=bool(execution=='COMPLETED' and self.state.get('continuation_authorized') is True),
+                lifecycle_finalized_at=time.time(),lifecycle_closed=True)
+            self._lifecycle_closed=True
+            return expired_now,cutoff_expired_now
+
+        expired,cutoff_expired=refresh_status()
+        self.save()
+        # A slow state write can cross the deadline; make failure durable before issuing receipts.
+        expired_after_save,cutoff_after_save=refresh_status()
+        if expired_after_save or (cutoff_after_save and not cutoff_expired):
+            self.save()
+        expired=expired or expired_after_save
+        cutoff_expired=cutoff_expired or cutoff_after_save
+
+        # Re-evaluate after the final write so a deadline crossing cannot leave success fields set.
+        expired_after_final_save=(time.perf_counter_ns() >= mono_deadline) if mono_deadline is not None else time.time() >= deadline
+        if expired_after_final_save and self.state.get('lifecycle_status') != 'FAIL':
+            refresh_status()
+            self.save()
+            expired=True
+        receipt = {
+            'schema_version': 2, 'run_id': self.run_id,
+            'status': self.state['lifecycle_status'], 'phase': self.state['phase'],
+            'phase_before_lifecycle_override': self.state.get('phase_before_lifecycle_override'),
+            'phase_before_lifecycle_failure': self.state.get('phase_before_lifecycle_failure'),
+            'start_epoch':clock.get('start_epoch'),
+            'deadline_epoch': None if deadline == float('inf') else deadline,
+            'finalized_at_epoch': time.time(), 'finalized_at_qpc_ns':time.perf_counter_ns(),
+            'invocation_id':clock.get('invocation_id'), 'start_qpc_ns':clock.get('start_qpc_ns'),
+            'deadline_qpc_ns':clock.get('deadline_qpc_ns'), 'cutoff_qpc_ns':clock.get('cutoff_qpc_ns'),
+            'task_execution_status':self.state['task_execution_status'],'task_success':self.state['task_success'],
+            'scientific_acceptance':self.state['scientific_acceptance'],
+            'continuation_eligible':self.state['continuation_eligible'],
+            'error': str(failure) if failure else None,
+            'result_preserved': bool(self.state.get('result') or self.state.get('report')),
+        }
+        terminal={'run_id':self.run_id,'invocation_id':clock.get('invocation_id'),'status':'CLOSED',
+            'task_execution_status':self.state['task_execution_status'],'finalized_at_qpc_ns':receipt['finalized_at_qpc_ns'],
+            'deadline_qpc_ns':clock.get('deadline_qpc_ns'),'terminal_hash':_receipt_hash(receipt)}
+        _write_once_json(lifecycle_path,receipt)
+        _write_once_json(terminal_path,terminal)
+        return receipt
+
+    def run(self, run_id, goal=None, rounds=None, minutes=20, worker_timeout=180,
+            infrastructure_test=False, text_acceptance=False, calendar_unlimited=False):
+        self._lifecycle_closed = False
+        self._run_started = False
+        error = None
+        finalize = True
+        try:
+            result = self._run(run_id, goal, rounds, minutes, worker_timeout,
+                               infrastructure_test, text_acceptance, calendar_unlimited)
+            if isinstance(result, dict):
+                self.state = result
+                finalize = not result.get('lifecycle_closed', False)
+            return result
+        except BaseException as failure:
+            error = failure
+            raise
+        finally:
+            if (finalize and getattr(self, '_run_started', False) and getattr(self, 'state', None)
+                    and getattr(self, 'run_id', None) == run_id):
+                self.finalize_lifecycle(error)
 
     def science_state(self, value):
         record = self.state.setdefault('scientific_task', {
@@ -1062,15 +1514,17 @@ class Controller:
 
     def validate_supervisor_identity(self):
         conversation_id=(ACCEPTANCE_TEST_CONVERSATION_ID if getattr(self,'test_target_override',False)
-                         else REQUIRED_SUPERVISOR_CONVERSATION_ID)
+                         else self.config.get('supervisor_conversation_id'))
         if (self.config.get('supervisor_project_id') != REQUIRED_SUPERVISOR_PROJECT_ID or
+                not isinstance(conversation_id,str) or
+                not re.fullmatch(r'[A-Fa-f0-9-]{36}',conversation_id) or
                 self.config.get('supervisor_conversation_id') != conversation_id):
-            raise RuntimeError('Supervisor identity mismatch: expected the saved project and conversation IDs')
+            raise RuntimeError('Supervisor identity mismatch: expected the saved project and a verified conversation ID')
 
     def supervisor_identity_matches(self, ui):
         self.validate_supervisor_identity()
         return chat_identity(ui.get('url','')) == (REQUIRED_SUPERVISOR_PROJECT_ID,
-                                                    REQUIRED_SUPERVISOR_CONVERSATION_ID)
+                                                    self.config['supervisor_conversation_id'])
 
     def save_receipt(self, pending, **updates):
         record = {
@@ -1242,6 +1696,9 @@ class Controller:
         return False
 
     def worker(self):
+        if (getattr(self, '_lifecycle_closed', False)
+                or (getattr(self,'directory',None) and _terminal_path(self.directory).is_file())):
+            raise RuntimeError('Cannot start a worker after lifecycle finalization')
         folder = self.directory/f'iteration-{self.state["round"]}'
         folder.mkdir(exist_ok=True)
         output = folder/'executor-report.json'
@@ -1465,16 +1922,40 @@ raw_metrics как JSON-строку, фактические commands и limitat
         if len(evidence)>60000: raise ValueError('Evidence packet too large; refusing silent truncation')
         return result, evidence, output
 
-    def run(self, run_id, goal=None, rounds=None, minutes=20, worker_timeout=180,
+    def _run(self, run_id, goal=None, rounds=None, minutes=20, worker_timeout=180,
             infrastructure_test=False, text_acceptance=False, calendar_unlimited=False):
         self.run_id = run_id
         self.directory = ROOT/'runs'/run_id
         self.directory.mkdir(parents=True,exist_ok=True)
+        terminal_exists=_terminal_path(self.directory).is_file()
+        inherited_clock=_clock_contract_from_env()
         try:
             state = self.rs.load_run(str(ROOT),run_id)
         except FileNotFoundError:
             state = None
         existing_controller = (state or {}).get('controller') or {}
+        if terminal_exists:
+            lifecycle_path=self.directory/'lifecycle_terminal.json'
+            terminal_path=_terminal_path(self.directory)
+            if not existing_controller or not lifecycle_path.is_file():
+                raise PermissionError('Terminal marker exists without a saved terminal controller state')
+            stored_receipt=json.loads(lifecycle_path.read_text(encoding='utf-8'))
+            terminal=json.loads(terminal_path.read_text(encoding='utf-8'))
+            expected={'run_id':stored_receipt.get('run_id'),'invocation_id':stored_receipt.get('invocation_id'),
+                'status':'CLOSED','task_execution_status':stored_receipt.get('task_execution_status'),
+                'finalized_at_qpc_ns':stored_receipt.get('finalized_at_qpc_ns'),
+                'deadline_qpc_ns':stored_receipt.get('deadline_qpc_ns'),'terminal_hash':_receipt_hash(stored_receipt)}
+            terminal_phases=('complete','stopped','budget_exhausted','technical_fix_required',
+                             'human_summary_complete','human_summary_unavailable')
+            if (terminal!=expected or stored_receipt.get('run_id')!=run_id
+                    or existing_controller.get('phase') not in terminal_phases
+                    or existing_controller.get('lifecycle_closed') is not True
+                    or existing_controller.get('task_execution_status')!=stored_receipt.get('task_execution_status')
+                    or existing_controller.get('task_success')!=stored_receipt.get('task_success')
+                    or existing_controller.get('lifecycle_status')!=stored_receipt.get('status')
+                    or existing_controller.get('continuation_eligible')!=stored_receipt.get('continuation_eligible')):
+                raise PermissionError('Persisted terminal execution state is inconsistent')
+            return existing_controller
         if existing_controller:
             saved_rounds = existing_controller.get('max_rounds')
             if not isinstance(saved_rounds,int) or saved_rounds < 1:
@@ -1510,9 +1991,9 @@ raw_metrics как JSON-строку, фактические commands и limitat
         if is_infrastructure_test:
             if not run_id.startswith('ARIS-INFRA-TEST-') or rounds!=1:
                 raise ValueError('Infrastructure acceptance requires its own one-iteration Test ID')
-        now = time.time()
-        absolute_deadline = None if calendar_unlimited else now+minutes*60
-        reserve = 0 if calendar_unlimited else final_summary_reserve(minutes*60)
+        now = inherited_clock['start_epoch'] if inherited_clock else time.time()
+        absolute_deadline = None if calendar_unlimited else (inherited_clock['deadline_epoch'] if inherited_clock else now+minutes*60)
+        reserve = 0 if calendar_unlimited else (max(0,round((inherited_clock['deadline_qpc_ns']-inherited_clock['cutoff_qpc_ns'])/1e9)) if inherited_clock else final_summary_reserve(minutes*60))
         self.state = state.get('controller') or {'goal':goal,'round':1,'max_rounds':rounds,
             'deadline':absolute_deadline,'absolute_deadline':absolute_deadline,
             'science_deadline':None if calendar_unlimited else absolute_deadline-reserve,
@@ -1520,6 +2001,12 @@ raw_metrics как JSON-строку, фактические commands и limitat
             'worker_timeout':worker_timeout,'phase':'plan','completed':0,
             'calendar_time_unlimited':calendar_unlimited,
             'infrastructure_test':is_infrastructure_test}
+        if inherited_clock:
+            stored=self.state.get('clock_contract')
+            if stored and any(stored.get(k)!=inherited_clock.get(k) for k in ('invocation_id','start_qpc_ns','deadline_qpc_ns','cutoff_qpc_ns')):
+                raise PermissionError('Parent clock contract mismatch on resume')
+            self.state['clock_contract']=inherited_clock
+            self.state['science_deadline']=inherited_clock['start_epoch']+(inherited_clock['cutoff_qpc_ns']-inherited_clock['start_qpc_ns'])/1e9
         self.state['text_acceptance']=bool(text_acceptance or existing_controller.get('text_acceptance'))
         if calendar_unlimited:
             self.state.update(calendar_time_unlimited=True,deadline=None,absolute_deadline=None,
@@ -1546,6 +2033,7 @@ raw_metrics как JSON-строку, фактические commands и limitat
         if self.state['phase'] in ('complete','stopped','budget_exhausted','technical_fix_required',
                                   'human_summary_complete','human_summary_unavailable','not_ready'):
             return self.state
+        self._run_started = True
         self.save()
         try:
             if self.desktop is None and self.config.get('text_transport') != 'app-file-relay':
@@ -1784,10 +2272,22 @@ raw_metrics как JSON-строку, фактические commands и limitat
                     value = json.loads(path.read_text(encoding='utf-8'))
                     state = value.get('controller',{})
                     if (state.get('phase') in ('plan','execute','review','wiki','human_summary_pending')
+                            and not state.get('lifecycle_closed')
                             and not value['run_id'].startswith('ARIS-VOLHYBRID')):
+                        if _terminal_path(ROOT/'runs'/value['run_id']).is_file(): continue
+                        receipts=sorted((ROOT/'runs'/value['run_id']).glob('watchdog_terminal*.json'),
+                                        key=lambda path:path.stat().st_mtime,reverse=True)
+                        if receipts and json.loads(receipts[0].read_text(encoding='utf-8')).get('status')!='NORMAL_OBSERVED':
+                            continue
                         active.append((value['created'],value['run_id']))
                 if active:
-                    self.run(max(active)[1])
+                    run_id=max(active)[1]
+                    saved=self.rs.load_run(str(ROOT),run_id)['controller']
+                    if self.desktop: self.desktop.close(); self.desktop=None
+                    run_managed_child([sys.executable,str(Path(__file__).resolve()),
+                        '--_managed-child','resume',run_id],run_id,ROOT/'runs'/run_id,
+                        saved.get('absolute_deadline',saved.get('deadline')),cwd=ROOT,
+                        clock_contract=saved.get('clock_contract'))
                 else:
                     ui = self.desktop.read()
                     users = [body for role,body in messages(ui['text']) if role=='user']
@@ -1801,7 +2301,11 @@ raw_metrics как JSON-строку, фактические commands и limitat
                         cursor['last_goal'] = user
                         cursor_path.write_text(json.dumps(cursor,ensure_ascii=False),encoding='utf-8')
                         ident = time.strftime('run-%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
-                        self.run(ident,command.get('goal') or user[5:],rounds,minutes)
+                        if self.desktop: self.desktop.close(); self.desktop=None
+                        run_managed_child([sys.executable,str(Path(__file__).resolve()),
+                            '--_managed-child','start','--run-id',ident,'--goal',
+                            command.get('goal') or user[5:],'--rounds',str(rounds),
+                            '--minutes',str(minutes)],ident,ROOT/'runs'/ident,time.time()+minutes*60,cwd=ROOT)
                 time.sleep(3)
             except Exception as error:
                 with (ROOT/'.aris/watch.log').open('a',encoding='utf-8') as file:
@@ -1813,12 +2317,13 @@ raw_metrics как JSON-строку, фактические commands и limitat
 def main():
     if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--_managed-child', action='store_true', help=argparse.SUPPRESS)
     sub = parser.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor')
     sub.add_parser('configure')
     sub.add_parser('watch')
     sub.add_parser('install-startup')
-    sub.add_parser('acceptance')
+    acceptance = sub.add_parser('acceptance'); acceptance.add_argument('--run-id', help=argparse.SUPPRESS)
     text_acceptance=sub.add_parser('text-acceptance'); text_acceptance.add_argument('--run-id')
     start = sub.add_parser('start'); start.add_argument('--goal',required=True); start.add_argument('--run-id')
     start.add_argument('--supervisor-conversation-id')
@@ -1829,6 +2334,7 @@ def main():
     resume = sub.add_parser('resume'); resume.add_argument('run_id')
     continuation=sub.add_parser('continue');continuation.add_argument('run_id')
     continuation.add_argument('--rounds',type=int,default=2);continuation.add_argument('--minutes',type=int,default=20)
+    continuation.add_argument('--new-run-id', help=argparse.SUPPRESS)
     continuation.add_argument('--unlimited-calendar',action='store_true')
     continuation.add_argument('--worker-timeout',type=int,default=600)
     stop = sub.add_parser('stop'); stop.add_argument('run_id')
@@ -1846,8 +2352,45 @@ def main():
         if not re.fullmatch(r'[A-Fa-f0-9-]{36}',args.supervisor_conversation_id):
             raise ValueError('Invalid existing supervisor conversation ID')
         config['supervisor_conversation_id'] = args.supervisor_conversation_id
-        if args.supervisor_conversation_id != REQUIRED_SUPERVISOR_CONVERSATION_ID:
-            raise ValueError('This workflow is pinned to the existing ARIS supervisor conversation')
+    if args.command=='resume':
+        saved = Controller(config).rs.load_run(str(ROOT), args.run_id)
+        saved_controller = saved.get('controller') or {}
+        saved_project = saved_controller.get('supervisor_project_id')
+        saved_conversation = saved_controller.get('supervisor_conversation_id')
+        if (saved_project != config.get('supervisor_project_id')
+                or not re.fullmatch(r'[A-Fa-f0-9-]{36}', str(saved_conversation or ''))):
+            raise ValueError('Saved run supervisor identity is missing or belongs to a different project')
+        config['supervisor_conversation_id'] = saved_conversation
+    managed_commands = ('start', 'resume', 'continue', 'acceptance', 'text-acceptance')
+    if not args._managed_child and args.command in managed_commands:
+        child_args = list(sys.argv[1:])
+        clock_contract=None
+        if args.command == 'start':
+            run_id = args.run_id or time.strftime('run-%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
+            if not args.run_id: child_args += ['--run-id', run_id]
+            deadline = None if args.unlimited_calendar else time.time()+args.minutes*60
+        elif args.command == 'resume':
+            run_id = args.run_id
+            deadline = saved_controller.get('absolute_deadline', saved_controller.get('deadline'))
+            clock_contract=saved_controller.get('clock_contract')
+        elif args.command == 'continue':
+            run_id = args.new_run_id or time.strftime('run-%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
+            if not args.new_run_id: child_args += ['--new-run-id', run_id]
+            deadline = None if args.unlimited_calendar else time.time()+args.minutes*60
+        elif args.command == 'acceptance':
+            run_id = args.run_id or 'ARIS-INFRA-TEST-'+time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
+            if not args.run_id: child_args += ['--run-id', run_id]
+            deadline = time.time()+30*60
+        else:
+            run_id = args.run_id or 'ARIS-INFRA-TEST-TEXT-'+time.strftime('%Y%m%dT%H%M%S')
+            if not args.run_id: child_args += ['--run-id', run_id]
+            deadline = time.time()+10*60
+        command = [sys.executable, str(Path(__file__).resolve()), '--_managed-child', *child_args]
+        receipt = run_managed_child(command, run_id, ROOT/'runs'/run_id, deadline, cwd=ROOT,
+                                    clock_contract=clock_contract)
+        print(json.dumps({'run_id':run_id,'watchdog':receipt},ensure_ascii=False))
+        if receipt['status'] != 'NORMAL_OBSERVED': raise SystemExit(1)
+        return
     if args.command=='install-startup':
         import winreg
         pythonw = str(Path(sys.executable).with_name('pythonw.exe'))
@@ -1860,7 +2403,7 @@ def main():
     controller = Controller(config)
     if args.command=='text-acceptance': controller.test_target_override=True
     if args.command=='acceptance':
-        run_id='ARIS-INFRA-TEST-'+time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
+        run_id=args.run_id or 'ARIS-INFRA-TEST-'+time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
         goal=('Инфраструктурная проверка коммуникации ARIS, а не научный эксперимент. '
               'Самостоятельно назначь одну небольшую синтетическую вычислительную задачу с точным, '
               'проверяемым ответом; не поручай анализ рынков или финансовых данных. После ревью '
@@ -1941,7 +2484,7 @@ def main():
                 old=controller.rs.load_run(str(ROOT),args.run_id)['controller']
                 if controller.desktop:controller.desktop.close();controller.desktop=None
             if not old.get('review') or old['review']['action']=='stop':raise ValueError('Prior run has no next supervisor task')
-            ident=time.strftime('run-%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
+            ident=args.new_run_id or time.strftime('run-%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
             first=old['round'];maximum=first+args.rounds-1
             controller.rs.start_run(str(ROOT),ident,[f'iteration-{i}' for i in range(1,maximum+1)],executor='codex-gpt')
             controller.run_id=ident;controller.directory=ROOT/'runs'/ident;controller.directory.mkdir(parents=True,exist_ok=True)

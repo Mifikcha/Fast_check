@@ -1,0 +1,3 @@
+display_name: Watch Video
+short_description: Analyze YouTube or local videos with transcripts, frames, timeline reports, and optional Obsidian export.
+default_prompt: Use /watch to analyze a YouTube URL or quoted local video path, then save the summary to Obsidian when useful.

@@ -36,12 +36,20 @@ def exact_message_text(value: str) -> str:
                   lambda match: match.group(1)+'\\'+match.group(3)+'\\'+match.group(5), value)
 
 
-def valid_thread_identity(thread: dict, state: dict) -> bool:
+def valid_thread_identity(thread: dict, state: dict, project_evidence: dict | None = None) -> bool:
     if thread.get("id") != state["thread_id"] or thread.get("kind") != "chatgpt":
         return False
     project_id = thread.get("projectId")
     if project_id is not None:
         return project_id == state["project_id"]
+    # App history omits projectId on some reads. Accept only an explicit,
+    # separately captured list_threads record for this exact thread/project.
+    if isinstance(project_evidence, dict):
+        record = project_evidence.get("thread_record", {})
+        return (project_evidence.get("source") == "list_threads"
+                and record.get("id") == state["thread_id"] == thread.get("id")
+                and record.get("kind") == "chatgpt"
+                and record.get("projectId") == state["project_id"])
     return PINNED_CHAT_PROJECTS.get(state["thread_id"]) == state["project_id"]
 
 
@@ -121,6 +129,51 @@ def renew_read_window(path: Path, budget_seconds: int = 300,
     state["recovery_windows"] = state.get("recovery_windows", 0) + 1
     state.setdefault("events", []).append({"phase": state["phase"],
         "event": "read_only_recovery_window", "at": now,
+        "deadline": state["deadline"], "window": state["recovery_windows"]})
+    atomic_json(path, state)
+    return state
+
+
+def recover_expired_read_window(path: Path, receipt: dict, budget_seconds: int = 300,
+                                now: float | None = None) -> dict:
+    """Close an expired, consumed stale READ and open a bounded read-only window."""
+    state = _read_state(path)
+    now = time.time() if now is None else now
+    command = state.get("pending_command") or {}
+    if (state.get("phase") != "RESPONSE_PENDING" or state.get("send_calls") != 1
+            or command.get("operation") != "READ"
+            or command.get("operation_id") not in state.get("executed_operation_ids", [])
+            or now < state["deadline"]):
+        raise RuntimeError("recovery requires an expired, consumed READ")
+    if (receipt.get("operation") != "READ"
+            or receipt.get("operation_id") != command.get("operation_id")
+            or receipt.get("request_id") != state["request_id"]
+            or receipt.get("thread_id") != state["thread_id"]
+            or receipt.get("project_id") != state["project_id"]):
+        raise ValueError("expired READ receipt does not match pending command")
+    snapshot = receipt.get("snapshot", {})
+    outer = json.loads(snapshot["content"][0]["text"]) if snapshot.get("content") else snapshot
+    if not valid_thread_identity(outer.get("thread", {}), state,
+                                 receipt.get("thread_project_evidence")):
+        raise ValueError("expired READ history is from the wrong conversation or Project")
+    marker = state.get("match_marker", f"ARIS_RELAY_PROBE {state['request_id']}")
+    matching = [turn for turn in outer.get("turns", []) if any(
+        item.get("type") == "userMessage" and marker in markdown_text(
+            item.get("text") or "".join(c.get("text", "") for c in item.get("content", [])))
+        for item in turn.get("items", []))]
+    if matching:
+        raise RuntimeError("expired READ contains the request; preserve it for review, do not discard")
+    if state.get("recovery_windows", 0) >= 5:
+        raise RuntimeError("read recovery limit reached")
+    old_deadline = state["deadline"]
+    state["pending_command"] = None
+    state["expired_deadlines"] = [*state.get("expired_deadlines", []), old_deadline]
+    state["deadline"] = now + min(300, max(60, int(budget_seconds)))
+    state["recovery_windows"] = state.get("recovery_windows", 0) + 1
+    state["read_calls"] = state.get("read_calls", 0) + 1
+    state.setdefault("events", []).append({"phase": state["phase"],
+        "event": "expired_stale_read_recovered", "at": now,
+        "operation_id": command["operation_id"], "old_deadline": old_deadline,
         "deadline": state["deadline"], "window": state["recovery_windows"]})
     atomic_json(path, state)
     return state
@@ -290,7 +343,7 @@ def accept_read(path: Path, receipt: dict, now: float | None = None) -> dict:
     snapshot = receipt["snapshot"]
     outer = json.loads(snapshot["content"][0]["text"]) if snapshot.get("content") else snapshot
     thread = outer.get("thread", {})
-    if not valid_thread_identity(thread, state):
+    if not valid_thread_identity(thread, state, receipt.get("thread_project_evidence")):
         raise ValueError("READ history is from the wrong ChatGPT conversation or Project")
     messages = extract_messages(snapshot)
     matching = [i for i, (role, text) in enumerate(messages)
@@ -343,7 +396,7 @@ def accept_history(path: Path, receipt: dict, now: float | None = None) -> dict:
     snapshot = receipt["snapshot"]
     outer = json.loads(snapshot["content"][0]["text"]) if snapshot.get("content") else snapshot
     thread = outer.get("thread", {})
-    if not valid_thread_identity(thread, state):
+    if not valid_thread_identity(thread, state, receipt.get("thread_project_evidence")):
         raise ValueError("READ history is from the wrong conversation or Project")
     marker = state.get("match_marker", f"ARIS_RELAY_PROBE {state['request_id']}")
     matching = [turn for turn in outer.get("turns", []) if any(

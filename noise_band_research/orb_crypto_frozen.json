@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-11-19T23:22:23+05:00",
+  "data": "noise_band_research/binance_{symbol}.parquet",
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "period": ["2020-01-01", "2026-09-30"],
+  "sessions": {
+    "NY": {"timezone": "America/New_York", "open": "09:30", "close": "16:00"},
+    "UTC": {"timezone": "UTC", "open": "00:00", "close": "24:00"}
+  },
+  "opening_range_minutes": 5,
+  "atr_sessions": 14,
+  "stop_atr_fraction": 0.10,
+  "risk_fraction": 0.01,
+  "max_leverage": 4.0,
+  "rvol_sessions": 14,
+  "cost_round_trip_bps": [0, 10, 15, 20],
+  "primary_cost_bps": 15,
+  "resolutions_minutes": [1, 5],
+  "oos_start": "2024-01-01",
+  "coin_flip_simulations": 1000,
+  "seed": 20261119,
+  "notes": [
+    "All crypto calendar days are eligible; NY is a clock-time proxy, not an exchange open.",
+    "RVOL and ATR use only the preceding 14 completed sessions.",
+    "A trigger and stop inside the same bar is resolved against the strategy (stop assumed hit).",
+    "The primary execution resolution is 1 minute; 5 minutes is a conservative ambiguity sensitivity.",
+    "The 15 bp round trip scenario represents 10 bp taker fees plus 2 bp spread and 3 bp slippage."
+  ]
+}
