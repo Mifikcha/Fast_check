@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "analysis_transport": "codex_files",
+  "legacy_chatgpt_enabled": false,
+  "max_candidates": 100,
+  "max_papers": 10,
+  "max_depth": 1,
+  "task_seconds": 600,
+  "max_pdf_bytes": 78643200,
+  "ragflow_url": "http://127.0.0.1:9380",
+  "ragflow_dataset": "",
+  "llm_url": "http://127.0.0.1:11434/api/chat",
+  "llm_model": "",
+  "llm_protocol": "ollama",
+  "mineru_tier": "basic"
+}

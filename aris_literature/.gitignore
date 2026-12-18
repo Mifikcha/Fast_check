@@ -1,0 +1,6 @@
+.venv/
+ragflow/
+data/
+__pycache__/
+local.json
+*.log

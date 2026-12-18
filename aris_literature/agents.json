@@ -1,0 +1,21 @@
+{
+  "workspace": "../aris_workspace",
+  "backend": "app_server",
+  "agents": {
+    "Executor": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    },
+    "Supervisor": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high"
+    }
+  },
+  "task_seconds": 600,
+  "max_calls": 9,
+  "max_iterations": 2,
+  "max_total_tokens": 3000000,
+  "sandbox": "read-only",
+  "service_tier": "default",
+  "legacy_chatgpt_enabled": false
+}

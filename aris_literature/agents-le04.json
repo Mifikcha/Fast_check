@@ -1,0 +1,25 @@
+{
+  "workspace": "../aris_workspace_le04",
+  "backend": "app_server",
+  "agents": {
+    "Executor": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "task_policy": "LE04 explicitly authorizes you to perform STANDARD scientific literature extraction and write the full Russian source report. Extract source facts, methods, mathematics and limitations; final scientific acceptance, principal research decisions, DEEP leadership and synthesis remain with Supervisor. Routine technical work is deterministic Python, never an extra AI task."
+    },
+    "Supervisor": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high"
+    }
+  },
+  "session_policy": "task",
+  "inline_science": true,
+  "task_seconds": 600,
+  "max_calls": 34,
+  "max_iterations": 2,
+  "max_total_tokens": 3200000,
+  "sandbox": "read-only",
+  "service_tier": "default",
+  "legacy_chatgpt_enabled": false,
+  "inline_only": true
+}
